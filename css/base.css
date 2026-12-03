@@ -1,0 +1,45 @@
+/* VOICE: warm, magical, festive; premium enough for a company campaign, built for one hand on a phone
+   IDEA: a moonlit Christmas card you dress with your own tree, lights and wish, revealed as a short film
+   PICTURE: the tree filling the stage above a glassy bottom tool sheet; the finished card plays in the same stage
+   COLOUR and TYPE: midnight teal sky, snow white, berry red, candle gold; Great Vibes + Playfair Display + Nunito, Noto Sinhala/Tamil
+   LAYOUT: fixed 100dvh app: header, stage, bottom sheet; sheet moves to the right on wide screens */
+:root{color-scheme:dark;--ink:#fdf8ee;--mute:#b9cfc8;--red:#d62839;--gold:#f7c95c;--line:#ffffff1f;--glass:#0a2430e6;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--wa:linear-gradient(135deg,#2bd174,#128c4a)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:#061a26}
+html,body{margin:0;height:100%}
+body{color:var(--ink);font:16px/1.5 Nunito,"Noto Sans Sinhala","Noto Sans Tamil",system-ui,sans-serif;overflow:hidden;background:linear-gradient(180deg,#061a26 0%,#0b2b3a 48%,#123f39 100%)}
+.hills{position:fixed;left:0;bottom:0;width:100%;height:30vh;z-index:0}
+.homebg{position:fixed;inset:0;z-index:0;background:url(../assets/home.jpg) center/cover no-repeat;opacity:0;transition:opacity .6s}
+.homebg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#061a2600 30%,#061a26aa 100%)}
+body.home .homebg{opacity:1}body.home .hills{display:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.app{position:relative;z-index:2;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + var(--st)) 14px 4px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.brand img{height:48px;width:auto;object-fit:contain}.brand svg{width:30px;height:30px}
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view.on{display:flex;animation:fade .45s ease}
+@keyframes fade{from{opacity:0}}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:999px;min-height:46px;padding:10px 18px;cursor:pointer;color:var(--ink);background:#ffffff14;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,background .15s,opacity .2s;position:relative;overflow:hidden;white-space:nowrap}
+button:active,.btn:active{transform:scale(.96)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.primary{background:linear-gradient(180deg,#e8394a,#b8182b);box-shadow:0 8px 24px #d6283966}
+.gold{background:linear-gradient(180deg,#ffe39c,#e9b23f);color:#2b1d00;box-shadow:0 8px 24px #f7c95c44}
+.wa{background:var(--wa);box-shadow:0 8px 26px #15a35a44}
+.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffff38}
+.icon{width:46px;padding:0;flex:none}.icon svg{width:22px;height:22px}
+.big{min-height:56px;font-size:18px;width:100%;max-width:380px}
+.grow{flex:1}
+/* hero */
+.hero{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:2px 20px calc(16px + var(--sb))}
+.script{font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(30px,8vw,46px);line-height:1;margin:0;text-shadow:0 0 24px #f7c95c66}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,7.6vw,56px);line-height:1.06;margin:2px 0 6px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 auto;font-size:15px;max-width:30em}
+.hp{flex:1;min-height:0;width:100%;position:relative;margin:4px 0 8px}
+.treebox{position:absolute;inset:0 0 44px;z-index:1}
+.treebox svg{width:100%;height:100%;display:block;overflow:visible}
+.hc{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.small{font-size:13px;color:var(--mute);margin:0}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061a26">
+<title>SLIC Christmas Magic</title>
+<meta name="description" content="Decorate your own Christmas tree, string the lights, write a wish and share it as an animated video greeting.">
+<meta property="og:title" content="Light up your Christmas wish">
+<meta property="og:description" content="Decorate a Christmas tree and send a video greeting to the people you love.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,600&family=Nunito:wght@400;600;800&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/share.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="preload" as="image" href="assets/backgrounds/landing.jpg">
+</head><body class="home">
+
+<svg class="hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q70 25 140 50 T280 40 T400 50 V120 H0Z" fill="#cfe2ee" opacity=".18"/><path d="M0 85 Q90 55 190 78 T400 70 V120 H0Z" fill="#dcecf6" opacity=".28"/></svg>
+<div class="homebg" id="homebg" aria-hidden="true"><div class="hb-blur"></div><div class="hb-img" id="hbImg"></div><div class="hb-shade"></div></div>
+<div class="scene" id="scene" aria-hidden="true"><div class="bgl"></div><div class="bgl"></div></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="app">
+<header>
+  <div class="brand" id="brand"></div>
+  <button class="mus" id="mus" data-state="waiting" aria-pressed="true" aria-label="Christmas music" title="Music">
+    <svg class="mi-note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.3L9 8.7z"/></svg>
+    <svg class="mi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+</header>
+<main>
+  <section class="view on" id="vIntro">
+    <div class="hero" id="hero">
+      <div class="ht">
+        <p class="kick">The Magic of Christmas</p>
+        <p class="script"><span class="mc">Merry Christmas</span><i class="spk k1"></i><i class="spk k2"></i><i class="spk k3"></i></p>
+        <h1><span class="l1">A little magic.</span><span class="l2">A wish from the heart.</span></h1>
+        <p class="lead">Decorate your tree, write a wish and share the magic with someone you love.</p>
+      </div>
+      <div class="hp" id="hp"><canvas id="heroCv" role="img" aria-label="A beautifully decorated Christmas tree"></canvas></div>
+      <div class="hc">
+        <button class="cta-gold" id="start"><svg class="wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 11-11"/><path d="M15 4v2M15 10v2M11 8h2M17 8h2"/><path d="M19.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></svg><span>Create Your Christmas Wish</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="tag">Create <i>·</i> Celebrate <i>·</i> Share</p>
+        <p class="langs-ind" aria-label="Greetings available in English, Sinhala and Tamil"><span>English</span><span>සිංහල</span><span>தமிழ்</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="vStudio">
+    <div class="stage" id="stage">
+      <div class="aura"></div>
+      <div class="frame" id="frame" hidden></div>
+      <div class="treebox" id="tb"></div>
+      <canvas class="media" id="pv" role="img" aria-label="Your Christmas greeting card" hidden></canvas>
+      <video class="media" id="vid" playsinline muted loop autoplay hidden></video>
+      <button class="icon replay" id="replay" aria-label="Replay the animation" title="Replay" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 7"/><path d="M20 4v7h-7"/></svg></button>
+      <button class="side l" id="back2" aria-label="Edit greeting" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5L8 21H3v-5zM12 7l5 5"/></svg></i>Edit</button>
+      <button class="side r" id="again" aria-label="Create another tree" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l4 6h-2.5l3.5 5h-3l3 4H7l3-4H7l3.5-5H8z"/><path d="M12 18v3"/></svg></i>New tree</button>
+      <div class="gen" id="gen" role="status" aria-live="polite" hidden>
+        <svg class="gstar" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d0"/><stop offset=".45" stop-color="#f7c95c"/><stop offset="1" stop-color="#b9821f"/></linearGradient></defs><path d="M32 4l7.6 17.4L58 23.6 44.2 36l4 18.6L32 45l-16.2 9.6 4-18.6L6 23.6l18.4-2.2z" fill="url(#gsg)" stroke="#fff3c4" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <p id="genMsg">Preparing your Christmas magic…</p>
+        <div class="gbar"><i id="genBar"></i></div>
+        <b id="genPct">0%</b>
+        <small>Keep this screen open while your video is made</small>
+      </div>
+      <div class="bubble" id="hint"></div>
+    </div>
+    <div class="sheet" id="sheet">
+      <div class="shead"><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><b id="stepName"></b><div class="seg mini" id="langs" role="group" aria-label="Greeting language" hidden></div><div class="meter" id="meterBox" title="Christmas spirit"><i id="meter"></i></div></div>
+      <div id="s1">
+        <div class="tabs" id="tabs"><button data-t="0">Decorations</button><button data-t="1">Lights</button><button data-t="2">Tree</button></div>
+        <div id="p0"><div class="tray" id="types"></div><div class="sw" id="cols"></div></div>
+        <div id="p1" hidden><div class="tray" id="schemes"></div><div class="row"><button class="ghost grow" id="autoL">Add lights for me</button><button class="ghost grow" id="clearL">Clear lights</button></div></div>
+        <div id="p2" hidden><h4>Tree</h4><div class="seg" id="trees"></div><h4 style="margin-top:10px">Topper</h4><div class="seg" id="tops"></div></div>
+        <div class="actions">
+          <button class="icon ghost" id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+          <button class="icon ghost" id="clear" aria-label="Clear the tree" title="Clear the tree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          <button class="ghost" id="auto" title="Decorate for me"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg>Magic</button>
+          <button class="primary grow" id="to2">Next</button>
+        </div>
+      </div>
+      <div id="sS" hidden>
+        <div class="pick"><h4>Background</h4><b id="bgName"></b></div>
+        <div class="car"><button type="button" class="nav prev" data-for="bgs" data-d="-1" aria-label="Previous background"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><div class="bgs" id="bgs"></div><button type="button" class="nav next" data-for="bgs" data-d="1" aria-label="Next background"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+        <div class="pick"><h4>Greeting music <small>· tap to listen</small></h4></div>
+        <div class="car"><button type="button" class="nav prev" data-for="tracks" data-d="-1" aria-label="Previous music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><div class="tracks" id="tracks"></div><button type="button" class="nav next" data-for="tracks" data-d="1" aria-label="Next music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+        <div class="actions"><button class="ghost" id="backS">Back</button><button class="primary grow" id="toWish">Next</button></div>
+      </div>
+      <div id="s2" hidden>
+        <div class="two" style="margin-top:-8px"><div><label for="to">To</label><input id="to" maxlength="30" placeholder="Their name" autocomplete="off"></div><div><label for="from">From</label><input id="from" maxlength="30" placeholder="Your name" autocomplete="off"></div></div>
+        <label>Pick a wish</label><div class="tray" id="presets"></div>
+        <label for="msg">Or write your own</label><textarea id="msg" maxlength="160" rows="3"></textarea><div class="count" id="count">0 / 160</div>
+        <div class="actions stick"><button class="ghost" id="back1">Back</button><button class="primary grow" id="to3"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg>Generate</button></div>
+      </div>
+      <div id="s3" hidden>
+        <div id="pre">
+          <div class="share">
+            <button class="gold" id="imgShare"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><path d="m3 17 6-5 4 4 3-3 5 4"/></svg>Share Image</button>
+            <button class="ghost" id="imgSave"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Save Image</button>
+          </div>
+        </div>
+        <div id="post" hidden>
+          <button class="wa cta" id="vidShare"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-4.7A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M8.6 8.2c.2 3.4 3.6 6.8 7 7l1.2-1.6-2.2-1.2-1 1c-1.2-.5-2.3-1.6-2.8-2.8l1-1L10.6 7.4z" fill="currentColor" stroke="none"/></svg>Share Video on WhatsApp</button>
+          <div class="share">
+            <button class="ghost" id="vidSave"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Download Video</button>
+            <button class="ghost" id="imgShare2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><path d="m3 17 6-5 4 4 3-3 5 4"/></svg>Share Image</button>
+            <button class="ghost" id="imgSave2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Save Image</button>
+          </div>
+        </div>
+        <p class="warn" id="vidNote" hidden></p>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="vRecv">
+    <div class="stage"><canvas class="media" id="rCv" role="img" aria-label="A Christmas greeting card made for you. Tap to replay." title="Tap to replay"></canvas></div>
+    <div class="rbar"><button class="primary big" id="mine">Decorate your own tree</button></div>
+  </section>
+</main>
+</div>
+<div id="ghost"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/video.js"></script>
+<script src="js/studio.js"></script>
+<script src="js/main.js"></script>
+<script src="js/landing.js"></script>
+</body></html>

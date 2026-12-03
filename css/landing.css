@@ -1,0 +1,117 @@
+/* ================= Landing screen =================
+   Full-bleed Colombo background · compact floating header · animated headline · hero tree canvas · gold CTA.
+   Timeline (s): 0 bg + logo · .3 kicker + Merry Christmas · .6 headline · .8 tree (canvas) · 1.8 CTA */
+:root{--champ1:#fff3c9;--champ2:#f3cf7f;--champ3:#c99434;--ivory:#fff8ea}
+
+/* ---------- background: sharp portrait image, blurred fill on wide screens, readability shading ---------- */
+.homebg{background:none!important;overflow:hidden}
+.homebg::after{display:none}
+.homebg>div{position:absolute;inset:0}
+.hb-img{background:url(../assets/backgrounds/landing.jpg) no-repeat;background-size:100% 100%;will-change:transform;transform-origin:50% 66%}
+.hb-blur{display:none}
+.hb-shade{background:
+  linear-gradient(180deg,rgba(2,14,20,.55) 0,rgba(2,14,20,.18) 14%,rgba(2,14,20,0) 30%,rgba(2,14,20,0) 58%,rgba(2,14,20,.38) 80%,rgba(2,14,20,.78) 100%)}
+@media (min-aspect-ratio:4/5){
+ .hb-blur{display:block;background:url(../assets/backgrounds/landing.jpg) 50% 62%/cover no-repeat;filter:blur(28px) brightness(.62) saturate(1.1);transform:scale(1.12)}
+ .hb-img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+ .hb-shade{background:linear-gradient(90deg,rgba(2,14,20,.62),rgba(2,14,20,.15) 48%,rgba(2,14,20,0) 70%),linear-gradient(180deg,rgba(2,14,20,.4),transparent 22%,transparent 75%,rgba(2,14,20,.5))}
+}
+body.home{background:#04161d}
+
+/* ---------- header: floating logo + music control ---------- */
+body.home header{position:relative;z-index:3}
+.brand img{height:clamp(40px,6.2vh,52px);filter:drop-shadow(0 4px 12px #0007)}
+body.home .brand{animation:lFade .6s ease-out both}
+.mus{position:relative;width:46px;height:46px;min-height:0;padding:0;flex:none;border-radius:50%;color:var(--champ1);background:rgba(4,20,28,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.2px rgba(243,207,127,.55),0 6px 18px #0006;transition:box-shadow .3s,background .3s}
+.mus svg{width:20px;height:20px;position:absolute;inset:0;margin:auto;transition:opacity .25s}
+.mus .eq{position:absolute;right:7px;bottom:8px;display:flex;align-items:flex-end;gap:1.5px;height:10px;opacity:0;transition:opacity .25s}
+.mus .eq i{width:2px;height:100%;border-radius:2px;background:currentColor;transform-origin:50% 100%;animation:eq 1s ease-in-out infinite}
+.mus .eq i:nth-child(2){animation-delay:-.35s}.mus .eq i:nth-child(3){animation-delay:-.7s}.mus .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.mus .mi-off{opacity:0}
+.mus[data-state=playing]{box-shadow:inset 0 0 0 1.2px var(--champ2),0 0 18px rgba(247,201,92,.45),0 6px 18px #0006}
+.mus[data-state=playing] .eq{opacity:1}
+.mus[data-state=playing] .mi-note{transform:translate(-3px,-2px) scale(.86)}
+.mus[data-state=muted]{color:#d9e4e2;box-shadow:inset 0 0 0 1.2px #ffffff40,0 6px 18px #0006}
+.mus[data-state=muted] .mi-note{opacity:0}.mus[data-state=muted] .mi-off{opacity:1}
+.mus[data-state=waiting]{animation:musPulse 2.2s ease-in-out infinite}
+@keyframes musPulse{50%{box-shadow:inset 0 0 0 1.2px var(--champ2),0 0 0 7px rgba(247,201,92,.14),0 6px 18px #0006}}
+
+/* ---------- layout: four areas that share the viewport height ---------- */
+#vIntro{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+#vIntro::-webkit-scrollbar{display:none}
+#vIntro .hero{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:100%;padding:0 18px calc(14px + var(--sb));gap:0}
+#vIntro .ht{flex:none;width:100%;max-width:560px;margin-top:clamp(0px,1vh,10px)}
+#vIntro .hp{flex:1 1 auto;min-height:190px;width:calc(100% + 36px);margin:0 -18px;position:relative}
+#heroCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#vIntro .hc{flex:none;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:8px}
+
+/* ---------- typography ---------- */
+.kick{margin:0;font:800 clamp(10.5px,2.9vw,12.5px)/1 Nunito,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--champ2);text-shadow:0 2px 10px #0009}
+#vIntro .script{position:relative;display:inline-block;margin:clamp(4px,1vh,10px) 0 0;font-family:"Great Vibes",cursive;font-size:clamp(46px,13.5vw,84px);line-height:1;text-shadow:none;color:transparent}
+.mc{display:inline-block;padding:0 .12em .1em;background:linear-gradient(100deg,var(--champ3) 0%,var(--champ2) 22%,var(--champ1) 38%,#fffaf0 46%,var(--champ1) 54%,var(--champ2) 70%,var(--champ3) 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(247,201,92,.42)) drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+.spk{position:absolute;width:12px;height:12px;background:radial-gradient(circle,#fff 0 18%,transparent 19%),conic-gradient(from 45deg,transparent 0 10%,#fff6d0 11% 14%,transparent 15% 35%,#fff6d0 36% 39%,transparent 40% 60%,#fff6d0 61% 64%,transparent 65% 85%,#fff6d0 86% 89%,transparent 90%);opacity:0;pointer-events:none}
+.spk.k1{left:4%;top:8%}.spk.k2{right:2%;top:-4%;width:16px;height:16px}.spk.k3{right:24%;bottom:6%;width:9px;height:9px}
+#vIntro h1{margin:clamp(2px,.8vh,8px) 0 0;font:700 clamp(23px,6.6vw,44px)/1.12 "Playfair Display",Georgia,serif;color:var(--ivory);text-shadow:0 3px 18px rgba(0,0,0,.6);text-wrap:balance}
+#vIntro h1 span{display:block}
+#vIntro .lead{margin:clamp(6px,1.2vh,12px) auto 0;max-width:24em;font-size:clamp(13.5px,3.7vw,16px);line-height:1.45;color:#dbe8e4;text-shadow:0 2px 10px #000a}
+.tag{margin:2px 0 0;font:800 11.5px/1 Nunito,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e8d6a8}
+.tag i{font-style:normal;color:var(--champ2);margin:0 .35em}
+.langs-ind{display:flex;justify-content:center;gap:0;margin:0;font-size:12.5px;color:#c7d6d2}
+.langs-ind span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--champ2);opacity:.75;margin:0 10px 2px;vertical-align:middle}
+
+/* ---------- gold CTA ---------- */
+.cta-gold{position:relative;width:100%;min-height:58px;padding:14px 22px;border-radius:20px;gap:10px;font:800 clamp(16px,4.4vw,18px)/1.15 Nunito,sans-serif;color:#2b1c02;white-space:normal;overflow:hidden;
+ background:linear-gradient(180deg,#fff1c4 0%,#f6d27c 42%,#e3ad44 100%);box-shadow:inset 0 0 0 1px rgba(255,248,220,.85),inset 0 -3px 0 rgba(150,96,18,.35),0 0 0 1px rgba(170,118,30,.55),0 10px 28px rgba(0,0,0,.4),0 0 26px rgba(247,201,92,.38);animation:ctaGlow 3.6s ease-in-out infinite}
+.cta-gold svg{flex:none;width:21px;height:21px}
+.cta-gold .arr{transition:transform .25s}
+.cta-gold:hover .arr{transform:translateX(3px)}
+.cta-gold::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:ctaShine 4.8s ease-in-out 2.2s infinite}
+.cta-gold:active{transform:scale(.97)}
+@keyframes ctaShine{0%{left:-50%}22%,100%{left:130%}}
+@keyframes ctaGlow{50%{box-shadow:inset 0 0 0 1px rgba(255,248,220,.85),inset 0 -3px 0 rgba(150,96,18,.35),0 0 0 1px rgba(170,118,30,.55),0 10px 28px rgba(0,0,0,.4),0 0 38px rgba(247,201,92,.55)}}
+.cta-gold .burst{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe6a0 35%,rgba(247,201,92,0) 70%);transform:scale(0);animation:burst .6s ease-out forwards;pointer-events:none}
+@keyframes burst{to{transform:scale(40);opacity:0}}
+
+/* ---------- entrance timeline ---------- */
+@keyframes lFade{from{opacity:0}}
+@keyframes lRise{from{opacity:0;transform:translateY(14px)}}
+@keyframes lKick{from{opacity:0;letter-spacing:.6em;transform:translateY(6px)}}
+@keyframes lReveal{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 -10% 0 0);opacity:1}}
+@keyframes lShimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes lSpark{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+body.home .kick{animation:lKick .8s cubic-bezier(.2,.7,.2,1) .3s both}
+body.home .mc{animation:lReveal 1s cubic-bezier(.4,.1,.2,1) .4s both,lShimmer 2.4s ease-in-out 1.3s both}
+body.home .spk.k1{animation:lSpark 2.6s ease-in-out 1.4s infinite}
+body.home .spk.k2{animation:lSpark 3.1s ease-in-out 2s infinite}
+body.home .spk.k3{animation:lSpark 2.2s ease-in-out 2.6s infinite}
+body.home #vIntro h1 .l1{animation:lRise .7s ease-out .6s both}
+body.home #vIntro h1 .l2{animation:lRise .7s ease-out .78s both}
+body.home #vIntro .lead{animation:lRise .7s ease-out 1s both}
+body.home #vIntro .hc{animation:lRise .7s ease-out 1.5s both}
+
+/* ---------- transition into the decorating screen ---------- */
+#vIntro .ht,#vIntro .hc,#vIntro .hp{transition:opacity .45s ease,transform .6s cubic-bezier(.3,.6,.2,1)}
+body.leaving #vIntro .ht{opacity:0;transform:translateY(-14px)}
+body.leaving #vIntro .hc{opacity:0;transform:translateY(16px)}
+body.leaving #vIntro .hp{transform:scale(1.07)}
+body.leaving .homebg{transition:opacity .6s .2s;opacity:0}
+#vStudio.on .sheet{animation:sheetUp .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}}
+
+/* ---------- small and short screens ---------- */
+@media (max-height:700px){#vIntro .lead{display:none}.kick{letter-spacing:.26em}}
+@media (max-height:600px){.langs-ind{display:none}.cta-gold{min-height:52px;padding:11px 18px}}
+
+/* ---------- desktop: headline + CTA left, large tree right ---------- */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+ #vIntro .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:". p" "t p" "c p" ". p";text-align:left;align-items:start;column-gap:4vw;padding:0 6vw calc(24px + var(--sb))}
+ #vIntro .ht{grid-area:t;max-width:620px;margin:0}
+ #vIntro .hc{grid-area:c;align-items:flex-start;max-width:440px;margin-top:28px}
+ #vIntro .hp{grid-area:p;width:auto;margin:0;min-height:0;height:100%}
+ #vIntro .script{font-size:clamp(58px,5.4vw,90px);white-space:nowrap}
+ #vIntro h1{font-size:clamp(36px,3.6vw,56px)}
+ #vIntro .lead{margin-left:0;font-size:17px}
+ .langs-ind,.tag{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.cta-gold::after{display:none}}
