@@ -1,0 +1,200 @@
+/* ================= Desktop presentation layer =================
+   Everything here is scoped to html.desktop-mode (set by js/desktop.js) inside the desktop media query,
+   so phones and portrait tablets render exactly as before. The only global rule hides desktop-only extras. */
+.desktop-only{display:none!important}
+
+@media (min-width:1024px) and (orientation:landscape){
+html.desktop-mode{
+ --d-max:1560px;--d-pad:clamp(20px,3vw,48px);--d-gap:clamp(20px,3vw,44px);--d-radius:24px;
+ --d-panel:linear-gradient(180deg,rgba(9,36,48,.86),rgba(5,22,32,.92));--d-line:rgba(243,207,127,.22)}
+
+/* ---------- shared header ---------- */
+html.desktop-mode header{padding:calc(10px + var(--st)) var(--d-pad) 6px;gap:12px}
+html.desktop-mode body:not(.home) .d-mob-btn{display:inline-flex!important}
+html.desktop-mode .d-mob-btn{align-items:center;gap:7px;margin-left:auto;min-height:38px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#ecd9a8;background:rgba(4,20,28,.5);box-shadow:inset 0 0 0 1px var(--d-line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html.desktop-mode .d-mob-btn svg{width:17px;height:17px;color:var(--gold)}
+html.desktop-mode .d-mob-btn:hover{color:#fff3cf;box-shadow:inset 0 0 0 1px rgba(243,207,127,.5)}
+html.desktop-mode .d-mob-pop:not([hidden]){display:block!important;position:fixed;top:calc(64px + var(--st));right:var(--d-pad);z-index:40;width:250px;padding:16px 16px 18px;border-radius:18px;text-align:center;background:var(--d-panel);border:1px solid var(--d-line);box-shadow:0 18px 50px rgba(0,0,0,.55);animation:dIn .3s ease-out both}
+html.desktop-mode .d-mob-pop b{display:block;font-size:14px;color:#f3dfae}
+html.desktop-mode .d-mob-pop p{margin:4px 0 12px;font-size:12.5px;color:var(--mute)}
+html.desktop-mode .d-mob-pop .dmh-qr{width:150px;height:150px;margin:0 auto}
+html.desktop-mode .d-x{position:absolute;top:6px;right:6px;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;background:transparent;font-size:20px;line-height:1;color:var(--mute)}
+
+/* ---------- welcome screen ---------- */
+html.desktop-mode #vIntro .hero{width:100%;max-width:var(--d-max);margin:0 auto;padding-left:var(--d-pad);padding-right:var(--d-pad);box-sizing:border-box}
+html.desktop-mode #vIntro .h1,html.desktop-mode #vIntro h1{font-size:clamp(34px,3.4vw,56px)}
+html.desktop-mode .desktop-mobile-hint{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:min(100%,460px);margin-top:clamp(12px,2.4vh,24px);padding:12px 12px 12px 14px;border-radius:18px;text-align:left;
+ background:rgba(4,20,28,.55);border:1px solid rgba(243,207,127,.34);box-shadow:0 0 28px rgba(247,201,92,.08),0 10px 30px rgba(0,0,0,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:dIn .6s 1.4s ease-out both}
+html.desktop-mode .dmh-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(247,201,92,.12);color:var(--gold)}
+html.desktop-mode .dmh-ic svg{width:22px;height:22px}
+html.desktop-mode .dmh-tx b{display:block;font-size:14px;color:#f6e3b4}
+html.desktop-mode .dmh-tx p{margin:3px 0 2px;font-size:12.5px;line-height:1.4;color:#d6e2de}
+html.desktop-mode .dmh-tx small{font-size:11.5px;color:var(--mute)}
+html.desktop-mode .dmh-qr{width:84px;height:84px;padding:6px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(243,207,127,.5)}
+html.desktop-mode .dmh-qr svg{display:block;width:100%;height:100%}
+@media (max-height:700px){html.desktop-mode .desktop-mobile-hint .dmh-tx p{display:none}html.desktop-mode .dmh-qr{width:70px;height:70px}}
+
+/* ---------- studio: two-column workspace for every step ---------- */
+html.desktop-mode body.studio #vStudio{flex-direction:row;align-items:center;justify-content:center;gap:var(--d-gap);max-width:var(--d-max);margin:0 auto;padding:6px var(--d-pad) 20px;box-sizing:border-box}
+html.desktop-mode body.studio #vStudio .stage{flex:1 1 0;align-self:stretch;min-width:0;margin:0}
+html.desktop-mode body.studio #vStudio .sheet{flex:0 0 clamp(380px,36%,540px);width:auto;max-width:none;max-height:100%;margin:0;align-self:center;overflow-y:auto;overscroll-behavior:contain;
+ padding:16px 20px 18px;border-radius:var(--d-radius);border:1px solid var(--d-line);background:var(--d-panel);box-shadow:0 24px 70px rgba(0,0,0,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+html.desktop-mode #vStudio .sheet::-webkit-scrollbar{width:8px}html.desktop-mode #vStudio .sheet::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:8px}
+html.desktop-mode #vStudio .sheet>div:not([hidden]):not(.shead){animation:dIn .45s ease-out both}
+html.desktop-mode .shead b{font-size:16px}
+html.desktop-mode #vStudio .primary,html.desktop-mode #vStudio .ghost{min-height:48px}
+
+/* decorate: compact toolbox, natural height */
+html.desktop-mode #p0 .tray,html.desktop-mode #types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;overflow:visible;flex-wrap:wrap;padding:2px}
+html.desktop-mode #types>button{width:auto;height:auto;aspect-ratio:1;min-width:0}
+html.desktop-mode #cols{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+html.desktop-mode #schemes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible}
+html.desktop-mode #schemes>button{width:auto}
+html.desktop-mode #s1 .actions{margin-top:16px}
+html.desktop-mode .bubble{bottom:10px;font-size:13.5px}
+
+/* scene: large framed preview + gallery and soundtrack list */
+html.desktop-mode #sS .car{margin:0 0 14px}
+html.desktop-mode #sS .nav{display:none}
+html.desktop-mode #sS .car .bgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px;overflow:visible;padding:4px 2px;scroll-snap-type:none}
+html.desktop-mode #sS .car .bgc{position:relative;width:auto;gap:6px;transition:transform .2s}
+html.desktop-mode #sS .car .bgc .th{width:100%;height:auto;aspect-ratio:3/4;border-radius:12px;background-position:center 60%}
+html.desktop-mode #sS .car .bgc .nm{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.desktop-mode #sS .bgc:hover .th{border-color:rgba(243,207,127,.6);transform:translateY(-2px)}
+html.desktop-mode #sS .bgc.sel::after{content:"";position:absolute;top:7px;right:7px;width:20px;height:20px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5' fill='none' stroke='%232b1d00' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.4);animation:dPop .3s cubic-bezier(.3,1.6,.5,1)}
+html.desktop-mode #sS .car .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding:4px 2px;scroll-snap-type:none}
+html.desktop-mode #sS .car .trk{width:auto;min-height:54px;padding:7px 10px}
+html.desktop-mode #sS .car .trk b{white-space:normal;font-size:13.5px}
+html.desktop-mode #sS .trk:hover{background:rgba(255,255,255,.08)}
+html.desktop-mode #sS .trk.on::after{content:"";flex:none;width:15px;height:14px;margin-left:auto;
+ background:linear-gradient(var(--gold),var(--gold)) 0 100%/3px 40% no-repeat,linear-gradient(var(--gold),var(--gold)) 6px 100%/3px 90% no-repeat,linear-gradient(var(--gold),var(--gold)) 12px 100%/3px 60% no-repeat;animation:dEq .8s ease-in-out infinite alternate}
+html.desktop-mode #sS .actions{margin-top:6px}
+
+/* wish: live greeting preview beside a wider form */
+html.desktop-mode body.wish #stage{display:block}
+html.desktop-mode body.wish #stage>*:not(#dpv):not(.aura){display:none!important}
+html.desktop-mode #dpv{display:block!important;position:absolute;inset:0;margin:auto;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(243,207,127,.18);opacity:0;transition:opacity .35s}
+html.desktop-mode body.wish #dpv.ready{opacity:1}
+html.desktop-mode body:not(.wish) #dpv{display:none!important}
+html.desktop-mode body.wish #vStudio .sheet{flex:0 0 clamp(420px,40%,600px);max-width:none;margin:0;padding:0;display:flex;flex-direction:column;max-height:100%;overflow:hidden;border-radius:var(--d-radius);border:1px solid var(--d-line)}
+html.desktop-mode body.wish .wf{padding:18px 24px 10px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+html.desktop-mode body.wish .wf-bar{padding:12px 24px 16px}
+html.desktop-mode .wf-sec{margin-top:clamp(10px,1.8vh,16px)}
+html.desktop-mode #s2 .tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:2px 4px 2px 2px;max-height:calc(2 * 78px + 10px);overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+html.desktop-mode #s2 .chip{display:block;width:auto;height:78px;padding:10px 12px;font-size:12.5px;line-height:1.38;text-align:left}
+html.desktop-mode #s2 .chip .ct{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+html.desktop-mode #s2 .chip:hover{border-color:rgba(243,207,127,.45)}
+html.desktop-mode #s2 textarea{height:calc(1.5em * 3 + 26px)}
+html.desktop-mode .fmt{min-height:70px}
+
+/* share: big greeting beside a compact sharing panel */
+html.desktop-mode body.card #vStudio{flex-direction:row}
+html.desktop-mode body.card #vStudio .sheet{flex:0 0 clamp(360px,32%,460px);width:auto;padding:22px 24px 20px;border-radius:var(--d-radius);border:1px solid var(--d-line)}
+html.desktop-mode .desktop-share-head{display:block!important;margin-bottom:16px}
+html.desktop-mode .desktop-share-head small{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#e6c77f}
+html.desktop-mode .desktop-share-head h2{margin:6px 0 4px;font:700 clamp(24px,2.2vw,32px)/1.15 "Playfair Display",Georgia,serif;color:#fff6e4}
+html.desktop-mode .desktop-share-head p{margin:0;font-size:14px;line-height:1.45;color:var(--mute)}
+html.desktop-mode #s3 .sx-h{justify-content:flex-start;margin:4px 0 10px}
+html.desktop-mode .soc{gap:10px}
+html.desktop-mode .soc i{width:52px;height:52px;border-radius:16px}
+html.desktop-mode .dl button{min-height:46px}
+html.desktop-mode .sec{justify-content:space-between;margin-top:8px}
+html.desktop-mode .d-linkshare{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:var(--mute)}
+html.desktop-mode .d-linkshare span{flex:1 0 100%}
+html.desktop-mode .d-linkshare button{min-height:34px;padding:5px 12px;border-radius:10px;font-size:12.5px;font-weight:700;color:#ecd9a8;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+html.desktop-mode .d-linkshare button:hover{background:rgba(255,255,255,.11)}
+
+/* progress screen: keep the centre column a comfortable width */
+html.desktop-mode .g-main{max-width:640px;margin:0 auto;width:100%}
+html.desktop-mode .g-head{padding-left:var(--d-pad)}
+
+/* smaller laptops (e.g. 1024 x 768, 1280 x 720) */
+@media (max-height:760px){
+ html.desktop-mode body.studio #vStudio .sheet{padding:12px 16px 14px}
+ html.desktop-mode #sS .car .bgs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html.desktop-mode #sS .car .bgc .th{aspect-ratio:4/5}
+ html.desktop-mode #s2 .tray{max-height:calc(2 * 72px + 10px)}html.desktop-mode #s2 .chip{height:72px}
+ html.desktop-mode .desktop-share-head{margin-bottom:10px}html.desktop-mode .desktop-share-head p{display:none}
+}
+}
+@keyframes dIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes dPop{from{transform:scale(.3);opacity:0}}
+@keyframes dEq{to{background-size:3px 90%,3px 35%,3px 100%}}
+@media (min-width:1024px) and (orientation:landscape){
+ /* wish form: compact heading and fields so the formats and buttons fit on 768px-tall laptops */
+ html.desktop-mode body.wish .wf-h{font-size:clamp(22px,1.9vw,28px)}
+ html.desktop-mode body.wish .wf{padding-top:14px}
+ html.desktop-mode body.wish .wf-sec{margin-top:clamp(8px,1.5vh,16px)}
+ html.desktop-mode body.wish #s2 input{height:44px;padding:8px 12px}
+ html.desktop-mode body.wish #s2 textarea{height:calc(1.5em * 2.6 + 22px)}
+ html.desktop-mode body.wish .fmt{min-height:62px;padding:8px 26px 8px 10px}
+ html.desktop-mode body.wish .fmt small{font-size:11px}
+ html.desktop-mode body.wish .wf-bar{padding:10px 24px 14px}
+ html.desktop-mode body.wish .wf-bar #back1,html.desktop-mode body.wish .gen-btn{min-height:48px}
+}
+@media (min-width:1024px) and (orientation:landscape) and (min-height:860px){
+ html.desktop-mode body.wish #s2 textarea{height:calc(1.5em * 4 + 26px)}
+ html.desktop-mode #s2 .tray{max-height:calc(2 * 84px + 10px)}html.desktop-mode #s2 .chip{height:84px}
+}
+@media (min-width:1024px) and (orientation:landscape){
+ /* colour swatches always on one row */
+ html.desktop-mode #cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;justify-items:center}
+ html.desktop-mode #cols>button{width:100%;max-width:46px;height:auto;aspect-ratio:1;min-width:0;min-height:0}
+}
+/* short laptops (720-760px tall): fit the whole wish form without scrolling */
+@media (min-width:1024px) and (orientation:landscape) and (max-height:760px){
+ html.desktop-mode body.wish .wf{padding-top:10px}
+ html.desktop-mode body.wish .wf-h{font-size:22px}
+ html.desktop-mode body.wish .wf-sec{margin-top:8px}
+ html.desktop-mode body.wish #s2 input{height:40px}
+ html.desktop-mode #s2 .tray{max-height:calc(2 * 62px + 8px)}html.desktop-mode #s2 .chip{height:62px;padding:8px 11px;font-size:12px}
+ html.desktop-mode body.wish #s2 textarea{height:calc(1.5em * 2 + 22px)}
+ html.desktop-mode body.wish .fmt{min-height:50px}html.desktop-mode body.wish .fmt small:not(.ar){display:none}
+ html.desktop-mode body.wish .wf-bar{padding:8px 24px 12px}
+}
+/* narrow laptops (about 1024px wide): the format cards keep their name and ratio only */
+@media (min-width:1024px) and (max-width:1180px) and (orientation:landscape){
+ html.desktop-mode body.wish .fmt small:not(.ar){display:none}
+ html.desktop-mode body.wish .fmt{min-height:54px}
+}
+
+/* ================= desktop backgrounds: welcome + studio ================= */
+@media (min-width:1024px) and (orientation:landscape){
+ /* welcome: layer 1 = full-screen blurred copy; layer 3 = the sharper scene (framed in landing.js), feathered on every side */
+ html.desktop-mode .hb-blur{filter:blur(30px) brightness(.55) saturate(1.1);transform:scale(1.15)}
+ html.desktop-mode .hb-img{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 38%,#000 52%,#000 86%,transparent 98%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 26%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 38%,#000 52%,#000 86%,transparent 98%);mask-composite:intersect}
+ html.desktop-mode .hb-shade{background:
+  linear-gradient(90deg,rgba(2,14,20,.7) 0,rgba(2,14,20,.35) 34%,rgba(2,14,20,0) 58%),
+  radial-gradient(ellipse 120% 100% at 66% 55%,transparent 55%,rgba(2,12,18,.55) 100%),
+  linear-gradient(180deg,rgba(2,14,20,.35),transparent 18%,transparent 82%,rgba(2,14,20,.45))}
+
+ /* studio steps: the whole background softly blurred, tinted and vignetted; the tree and panels stay sharp */
+ html.desktop-mode body.studio:not(.framed):not(.wish):not(.card) .scene{filter:blur(9px) brightness(.74) saturate(1.08);transform:scale(1.06)}
+ html.desktop-mode body.studio:not(.card) .scene::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 55% at 34% 52%,rgba(255,206,130,.10),transparent 70%),
+   linear-gradient(180deg,rgba(6,22,46,.32),rgba(4,24,34,.18) 45%,rgba(3,16,26,.5)),
+   radial-gradient(ellipse 110% 95% at 50% 50%,transparent 55%,rgba(1,8,16,.6))}
+ html.desktop-mode body.studio:not(.wish):not(.card) .stage .aura{opacity:.9}
+
+ /* ambient layer: a few soft foreground flakes and warm bokeh (behind all controls, never clickable) */
+ html.desktop-mode body:not(.generating) .d-amb{display:block!important;position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+ html.desktop-mode .d-amb i{position:absolute;top:-30px;border-radius:50%;background:#fff;opacity:.35;filter:blur(2.5px);will-change:transform;animation:dFlake 16s linear infinite}
+ html.desktop-mode .d-amb i:nth-child(1){left:8%;width:10px;height:10px}
+ html.desktop-mode .d-amb i:nth-child(2){left:27%;width:7px;height:7px;animation-duration:12s;animation-delay:-5s}
+ html.desktop-mode .d-amb i:nth-child(3){left:46%;width:12px;height:12px;animation-duration:19s;animation-delay:-11s;opacity:.25}
+ html.desktop-mode .d-amb i:nth-child(4){left:63%;width:8px;height:8px;animation-duration:14s;animation-delay:-2s}
+ html.desktop-mode .d-amb i:nth-child(5){left:81%;width:11px;height:11px;animation-duration:17s;animation-delay:-8s;opacity:.28}
+ html.desktop-mode .d-amb i:nth-child(6){left:94%;width:6px;height:6px;animation-duration:11s;animation-delay:-6s}
+ html.desktop-mode .d-amb b{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,210,130,.34),rgba(255,190,100,0) 70%);animation:dBokeh 9s ease-in-out infinite alternate}
+ html.desktop-mode .d-amb b:nth-child(7){left:4%;top:62%;width:150px;height:150px}
+ html.desktop-mode .d-amb b:nth-child(8){left:40%;top:12%;width:90px;height:90px;animation-delay:-3s}
+ html.desktop-mode .d-amb b:nth-child(9){right:6%;top:30%;width:120px;height:120px;animation-delay:-6s}
+ html.desktop-mode .d-amb b:nth-child(10){right:24%;bottom:6%;width:170px;height:170px;animation-delay:-2s}
+ html.desktop-mode .d-amb b:nth-child(11){left:22%;bottom:18%;width:70px;height:70px;animation-delay:-7s}
+ html.desktop-mode body.card .d-amb b,html.desktop-mode body.wish .d-amb b{opacity:.5}
+}
+@keyframes dFlake{to{transform:translate3d(40px,calc(100vh + 60px),0)}}
+@keyframes dBokeh{from{opacity:.35;transform:scale(.9)}to{opacity:.85;transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){html.desktop-mode .d-amb{display:none!important}}

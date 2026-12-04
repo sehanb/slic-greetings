@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="css/gen.css">
 <link rel="stylesheet" href="css/landing.css">
 <link rel="stylesheet" href="css/wish.css">
+<link rel="stylesheet" href="css/desktop.css">
 <link rel="preload" as="image" href="assets/backgrounds/landing.jpg">
 </head><body class="home">
 
@@ -48,9 +49,11 @@
 <div class="homebg" id="homebg" aria-hidden="true"><div class="hb-blur"></div><div class="hb-img" id="hbImg"></div><div class="hb-shade"></div></div>
 <div class="scene" id="scene" aria-hidden="true"><div class="bgl"></div><div class="bgl"></div></div>
 <canvas id="snow" aria-hidden="true"></canvas>
+<div class="d-amb desktop-only" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b></div>
 <div class="app">
 <header>
   <a class="brand" id="brand" href="./" aria-label="Christmas Wish Tree home"></a>
+  <button type="button" class="d-mob-btn desktop-only" id="dMobBtn" aria-expanded="false" aria-controls="dMobPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg><span>On your phone</span></button>
   <button class="mus" id="mus" data-state="waiting" aria-pressed="true" aria-label="Christmas music" title="Music">
     <svg class="mi-note" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.3L9 8.7z"/></svg>
     <svg class="mi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
@@ -71,6 +74,7 @@
         <button class="cta-gold" id="start"><svg class="wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 11-11"/><path d="M15 4v2M15 10v2M11 8h2M17 8h2"/><path d="M19.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></svg><span>Create Your Christmas Wish</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <p class="tag">Create <i>·</i> Celebrate <i>·</i> Share</p>
         <p class="langs-ind" aria-label="Greetings available in English, Sinhala and Tamil"><span>English</span><span>සිංහල</span><span>தமிழ்</span></p>
+        <aside class="desktop-mobile-hint desktop-only" aria-label="Use your phone"><span class="dmh-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></span><div class="dmh-tx"><b>Christmas magic in your hands</b><p>For the best experience, create your Christmas greeting on your mobile phone.</p><small>Scan the QR code to get started.</small></div><div class="dmh-qr" data-qr></div></aside>
       </div>
     </div>
   </section>
@@ -80,6 +84,7 @@
       <div class="aura"></div>
       <div class="frame" id="frame" hidden></div>
       <div class="treebox" id="tb"></div>
+      <canvas class="desktop-preview desktop-only" id="dpv" role="img" aria-label="Live preview of your greeting"></canvas>
       <canvas class="media" id="pv" role="img" aria-label="Your Christmas greeting card" hidden></canvas>
       <div class="vbox" id="vbox" hidden>
         <div class="vwrap"><video id="vid" playsinline muted loop autoplay preload="auto"></video>
@@ -132,6 +137,7 @@
         <div class="wf-bar"><button class="ghost" id="back1">Back</button><button class="primary grow gen-btn" id="to3"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg>Generate My Greeting</button></div>
       </div>
       <div id="s3" hidden>
+        <div class="desktop-share-head desktop-only"><small>Your Christmas magic is ready</small><h2>Share a little Christmas joy.</h2><p>Your personalized greeting is ready to share with someone you love.</p></div>
         <div class="sx-h"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg>Share the Christmas magic</div>
         <div class="soc" id="soc">
           <button type="button" data-app="wa" aria-label="Share on WhatsApp"><i class="s-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-4.7A8.5 8.5 0 1 1 20.5 11.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.6 8.2c.2 3.4 3.6 6.8 7 7l1.2-1.6-2.2-1.2-1 1c-1.2-.5-2.3-1.6-2.8-2.8l1-1L10.6 7.4z" fill="currentColor"/></svg></i><span>WhatsApp</span></button>
@@ -148,6 +154,7 @@
           <button type="button" id="back2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4 5 5L8 21H3v-5zM12 7l5 5"/></svg>Edit Wish</button>
           <button type="button" id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l4 6h-2.5l3.5 5h-3l3 4H7l3-4H7l3.5-5H8z"/><path d="M12 18v3"/></svg>New Tree</button>
         </div>
+        <div class="d-linkshare desktop-only"><span>Or share the website link</span><button type="button" id="dWaLink">WhatsApp Web</button><button type="button" id="dCopySite">Copy website link</button></div>
       </div>
     </div>
   </section>
@@ -188,6 +195,7 @@
     </div>
   </div>
 </div>
+<div class="d-mob-pop desktop-only" id="dMobPop" role="dialog" aria-label="Create on your phone" hidden><button type="button" class="d-x" id="dMobX" aria-label="Close">×</button><b>Christmas magic in your hands</b><p>Scan to create your greeting on your phone.</p><div class="dmh-qr" data-qr></div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="pick-ov" id="pickOv" hidden>
   <div class="pick-sh" role="dialog" aria-modal="true" aria-labelledby="pickT">
@@ -212,4 +220,5 @@
 <script src="js/share.js"></script>
 <script src="js/gen.js"></script>
 <script src="js/landing.js"></script>
+<script src="js/desktop.js"></script>
 </body></html>

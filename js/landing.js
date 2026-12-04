@@ -13,6 +13,8 @@ const rnd=Math.random,clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* ---------- 1. background: cover on phones (skyline kept in view), sharp portrait + blurred fill on wide screens ---------- */
 function layoutBg(){const wide=W/H>=.8;let w,h,x,y;
  if(!wide){const s=Math.max(W/IW,H/IH);w=IW*s;h=IH*s;x=(W-w)*.5;y=(H-h)*.66}
+ else if(document.documentElement.classList.contains('desktop-mode')){ // desktop: a wider scene centred on the tree, skyline and water kept in view (edges feathered in desktop.css)
+  w=Math.max(IW*H/IH,W*.6);h=w*IH/IW;x=clampN(W*.66-w/2,0,W-w);y=clampN(H-h*.95,H-h,0)}
  else{h=H;w=IW*H/IH;const cx=W>=900&&W/H>=1?W*.78:W*.5;x=clampN(cx-w/2,0,W-w);y=0}
  rect={x,y,w,h,s:w/IW};Object.assign(imgEl.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',right:'auto',bottom:'auto'})}
 /* image (941 x 1672) point -> screen point, including the current zoom/drift */
