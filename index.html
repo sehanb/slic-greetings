@@ -2,16 +2,45 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061a26">
-<title>SLIC Christmas Magic</title>
-<meta name="description" content="Decorate your own Christmas tree, string the lights, write a wish and share it as an animated video greeting.">
-<meta property="og:title" content="Light up your Christmas wish">
-<meta property="og:description" content="Decorate a Christmas tree and send a video greeting to the people you love.">
+<title>SLIC Christmas Magic 2026 – Create Your Christmas Greeting</title>
+<meta name="description" content="Decorate your Christmas tree, write a personalized wish and share the Christmas magic with your loved ones.">
+<link rel="canonical" href="https://sehanb.github.io/slic-greetings/">
+<!-- favicons -->
+<link rel="icon" href="assets/icons/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="assets/icons/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="SLIC Christmas">
+<!-- link previews (WhatsApp, Facebook, X, LinkedIn…) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SLIC General Insurance">
+<meta property="og:url" content="https://sehanb.github.io/slic-greetings/">
+<meta property="og:title" content="SLIC Christmas Magic 2026 – Create Your Christmas Greeting">
+<meta property="og:description" content="Decorate your Christmas tree, write a personalized wish and share the Christmas magic with your loved ones.">
+<meta property="og:image" content="https://sehanb.github.io/slic-greetings/assets/og-image.jpg">
+<meta property="og:image:secure_url" content="https://sehanb.github.io/slic-greetings/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLIC General – Create your Christmas Greeting, with a decorated Christmas tree in front of the Colombo skyline">
+<meta property="og:locale" content="en_LK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SLIC Christmas Magic 2026 – Create Your Christmas Greeting">
+<meta name="twitter:description" content="Decorate your Christmas tree, write a personalized wish and share the Christmas magic with your loved ones.">
+<meta name="twitter:image" content="https://sehanb.github.io/slic-greetings/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="SLIC General – Create your Christmas Greeting">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,600&family=Nunito:wght@400;600;800&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/studio.css">
 <link rel="stylesheet" href="css/share.css">
+<link rel="stylesheet" href="css/final.css">
+<link rel="stylesheet" href="css/gen.css">
 <link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/wish.css">
 <link rel="preload" as="image" href="assets/backgrounds/landing.jpg">
 </head><body class="home">
 
@@ -52,21 +81,22 @@
       <div class="frame" id="frame" hidden></div>
       <div class="treebox" id="tb"></div>
       <canvas class="media" id="pv" role="img" aria-label="Your Christmas greeting card" hidden></canvas>
-      <video class="media" id="vid" playsinline muted loop autoplay hidden></video>
-      <button class="icon replay" id="replay" aria-label="Replay the animation" title="Replay" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 7"/><path d="M20 4v7h-7"/></svg></button>
-      <button class="side l" id="back2" aria-label="Edit greeting" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5L8 21H3v-5zM12 7l5 5"/></svg></i>Edit</button>
-      <button class="side r" id="again" aria-label="Create another tree" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l4 6h-2.5l3.5 5h-3l3 4H7l3-4H7l3.5-5H8z"/><path d="M12 18v3"/></svg></i>New tree</button>
-      <div class="gen" id="gen" role="status" aria-live="polite" hidden>
-        <svg class="gstar" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d0"/><stop offset=".45" stop-color="#f7c95c"/><stop offset="1" stop-color="#b9821f"/></linearGradient></defs><path d="M32 4l7.6 17.4L58 23.6 44.2 36l4 18.6L32 45l-16.2 9.6 4-18.6L6 23.6l18.4-2.2z" fill="url(#gsg)" stroke="#fff3c4" stroke-width="1.5" stroke-linejoin="round"/></svg>
-        <p id="genMsg">Preparing your Christmas magic…</p>
-        <div class="gbar"><i id="genBar"></i></div>
-        <b id="genPct">0%</b>
-        <small>Keep this screen open while your video is made</small>
+      <div class="vbox" id="vbox" hidden>
+        <div class="vwrap"><video id="vid" playsinline muted loop autoplay preload="auto"></video>
+          <div class="vctl" id="vctl">
+            <span class="vbig" id="vbig" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></span>
+            <button type="button" class="vb vrep" id="vRep" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 7"/><path d="M20 4v7h-7"/></svg></button>
+            <button type="button" class="vb vmute" id="vMute" aria-label="Sound on"><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6"/></svg></button>
+          </div>
+        </div>
+        <div class="vprog" id="vprog" role="slider" aria-label="Video position" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i id="vfill"></i></div>
       </div>
+      <div class="amb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="icon replay" id="replay" aria-label="Replay the animation" title="Replay" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 7"/><path d="M20 4v7h-7"/></svg></button>
       <div class="bubble" id="hint"></div>
     </div>
     <div class="sheet" id="sheet">
-      <div class="shead"><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><b id="stepName"></b><div class="seg mini" id="langs" role="group" aria-label="Greeting language" hidden></div><div class="meter" id="meterBox" title="Christmas spirit"><i id="meter"></i></div></div>
+      <div class="shead"><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><b id="stepName"></b><div class="meter" id="meterBox" title="Christmas spirit"><i id="meter"></i></div></div>
       <div id="s1">
         <div class="tabs" id="tabs"><button data-t="0">Decorations</button><button data-t="1">Lights</button><button data-t="2">Tree</button></div>
         <div id="p0"><div class="tray" id="types"></div><div class="sw" id="cols"></div></div>
@@ -87,28 +117,42 @@
         <div class="actions"><button class="ghost" id="backS">Back</button><button class="primary grow" id="toWish">Next</button></div>
       </div>
       <div id="s2" hidden>
-        <div class="two" style="margin-top:-8px"><div><label for="to">To</label><input id="to" maxlength="30" placeholder="Their name" autocomplete="off"></div><div><label for="from">From</label><input id="from" maxlength="30" placeholder="Your name" autocomplete="off"></div></div>
-        <label>Pick a wish</label><div class="tray" id="presets"></div>
-        <label for="msg">Or write your own</label><textarea id="msg" maxlength="160" rows="3"></textarea><div class="count" id="count">0 / 160</div>
-        <div class="actions stick"><button class="ghost" id="back1">Back</button><button class="primary grow" id="to3"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg>Generate</button></div>
+        <div class="wf">
+          <div class="wf-top">
+            <div class="wf-prog" aria-label="Step 2 of 3"><i class="done"></i><i class="on"></i><i></i><span>Step 2 of 3</span></div>
+            <h2 class="wf-h">A wish from the heart</h2>
+            <p class="wf-sub">Make your Christmas greeting truly personal.</p>
+          </div>
+          <div class="wf-sec wf-lang"><span class="wf-lbl">Greeting language</span><div class="segc" id="langs" role="radiogroup" aria-label="Greeting language"></div></div>
+          <div class="wf-sec two"><div><label for="to">To</label><input id="to" maxlength="30" placeholder="Their name" autocomplete="off"></div><div><label for="from">From</label><input id="from" maxlength="30" placeholder="Your name" autocomplete="off"></div></div>
+          <div class="wf-sec"><span class="wf-lbl">Pick a wish</span><div class="tray" id="presets"></div></div>
+          <div class="wf-sec"><label for="msg">Or write your own</label><textarea id="msg" maxlength="160" rows="3"></textarea><div class="count" id="count">0 / 160</div></div>
+          <div class="wf-sec"><span class="wf-lbl" id="fmtLbl">Choose your greeting format</span>
+            <div class="fmts" id="fmts" role="radiogroup" aria-labelledby="fmtLbl">
+              <button type="button" class="fmt" data-f="916" role="radio"><span class="fr r916"><svg class="mt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 6h-2.5l3.5 5h-3l3 4H7l3-4H7l3.5-5H8z" fill="#3fa56a"/><path d="M12 1.6l.6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2z" fill="#f7c95c"/><rect x="11" y="18" width="2" height="3" fill="#8a5630"/></svg></span><span class="ft"><b>Story &amp; Status</b><small class="ar">9:16</small><small>Stories, Reels and WhatsApp Status</small></span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
+              <button type="button" class="fmt" data-f="45" role="radio"><span class="fr r45"><svg class="mt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 6h-2.5l3.5 5h-3l3 4H7l3-4H7l3.5-5H8z" fill="#3fa56a"/><path d="M12 1.6l.6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2z" fill="#f7c95c"/><rect x="11" y="18" width="2" height="3" fill="#8a5630"/></svg></span><span class="ft"><b>Social Media Post</b><small class="ar">4:5</small><small>Facebook and Instagram posts</small></span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
+            </div>
+          </div>
+        </div>
+        <div class="wf-bar"><button class="ghost" id="back1">Back</button><button class="primary grow gen-btn" id="to3"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg>Generate My Greeting</button></div>
       </div>
       <div id="s3" hidden>
-        <div id="pre">
-          <div class="share">
-            <button class="gold" id="imgShare"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><path d="m3 17 6-5 4 4 3-3 5 4"/></svg>Share Image</button>
-            <button class="ghost" id="imgSave"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Save Image</button>
-          </div>
+        <div class="sx-h"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg>Share the Christmas magic</div>
+        <div class="soc" id="soc">
+          <button type="button" data-app="wa" aria-label="Share on WhatsApp"><i class="s-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-4.7A8.5 8.5 0 1 1 20.5 11.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.6 8.2c.2 3.4 3.6 6.8 7 7l1.2-1.6-2.2-1.2-1 1c-1.2-.5-2.3-1.6-2.8-2.8l1-1L10.6 7.4z" fill="currentColor"/></svg></i><span>WhatsApp</span></button>
+          <button type="button" data-app="fb" aria-label="Share on Facebook"><i class="s-fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 22v-8.1h2.8l.4-3.3h-3.2V8.5c0-.9.3-1.6 1.6-1.6H17V4a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.3h2.8V22z" fill="currentColor"/></svg></i><span>Facebook</span></button>
+          <button type="button" data-app="ig" aria-label="Share on Instagram"><i class="s-ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></i><span>Instagram</span></button>
+          <button type="button" data-app="more" aria-label="More sharing options"><i class="s-more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg></i><span>More</span></button>
         </div>
-        <div id="post" hidden>
-          <button class="wa cta" id="vidShare"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-4.7A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M8.6 8.2c.2 3.4 3.6 6.8 7 7l1.2-1.6-2.2-1.2-1 1c-1.2-.5-2.3-1.6-2.8-2.8l1-1L10.6 7.4z" fill="currentColor" stroke="none"/></svg>Share Video on WhatsApp</button>
-          <div class="share">
-            <button class="ghost" id="vidSave"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Download Video</button>
-            <button class="ghost" id="imgShare2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><path d="m3 17 6-5 4 4 3-3 5 4"/></svg>Share Image</button>
-            <button class="ghost" id="imgSave2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Save Image</button>
-          </div>
+        <div class="dl">
+          <button type="button" id="vidSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="13" height="14" rx="2.5"/><path d="m15.5 10 6-3.5v11l-6-3.5"/></svg>Save Video</button>
+          <button type="button" id="imgSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><path d="m3 17 6-5 4 4 3-3 5 4"/></svg>Save Image</button>
         </div>
-        <p class="warn" id="vidNote" hidden></p>
-
+        <div class="sec">
+          <button type="button" id="copyLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Copy Link</button>
+          <button type="button" id="back2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4 5 5L8 21H3v-5zM12 7l5 5"/></svg>Edit Wish</button>
+          <button type="button" id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l4 6h-2.5l3.5 5h-3l3 4H7l3-4H7l3.5-5H8z"/><path d="M12 18v3"/></svg>New Tree</button>
+        </div>
       </div>
     </div>
   </section>
@@ -120,14 +164,56 @@
 </main>
 </div>
 <div id="ghost"></div>
+<div class="gen" id="gen" role="status" aria-live="polite" hidden>
+  <div class="g-bg" id="gBg" aria-hidden="true"></div>
+  <div class="g-fx" aria-hidden="true"><i class="sn"></i><i class="sn"></i><i class="sn"></i><i class="sn"></i><i class="sn"></i><i class="sn"></i><i class="sn"></i><i class="sn"></i><i class="sn"></i><i class="sn"></i><i class="gp"></i><i class="gp"></i><i class="gp"></i><i class="gp"></i><i class="gp"></i><i class="gp"></i><i class="bk"></i><i class="bk"></i><i class="bk"></i></div>
+  <div class="g-head"><img class="g-logo" id="gLogo" alt="SLIC General Insurance"></div>
+  <div class="g-main">
+    <p class="g-kick">A little Christmas magic</p>
+    <div class="g-stage">
+      <div class="g-halo" aria-hidden="true"></div>
+      <svg class="g-orbit" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gog" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8" stop-opacity="0"/><stop offset=".5" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset="1" stop-color="#f2c15e" stop-opacity=".1"/></linearGradient></defs><ellipse cx="100" cy="100" rx="96" ry="96" fill="none" stroke="url(#gog)" stroke-width="1.2" stroke-dasharray="180 120 40 263"/></svg>
+      <div class="g-spin" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="g-card" id="gCard"><img id="gImg" alt=""><span class="g-tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="g-sweep" aria-hidden="true"></span></div>
+      <div class="g-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="g-txt" id="gTxt">
+      <h2 class="g-h">Creating your Christmas greeting</h2>
+      <p class="g-sub">Bringing your Christmas wish to life.</p>
+      <div class="g-prog">
+        <div class="g-row"><span id="genMsg">Preparing your Christmas background…</span><b id="genPct"></b></div>
+        <div class="g-bar" id="gBar"><i id="genBar"></i></div>
+        <small>Please keep this screen open.</small>
+      </div>
+    </div>
+    <div class="g-err" id="gErr" hidden>
+      <h2 class="g-h">We couldn't finish your Christmas greeting.</h2>
+      <p class="g-sub">Your tree, wish and choices are all saved.</p>
+      <div class="g-acts"><button type="button" class="g-try" id="gTry">Try Again</button><button type="button" class="g-img" id="gImgGo">Continue with Greeting Image</button><button type="button" class="g-back" id="gBack">Back to Your Wish</button></div>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
+<div class="pick-ov" id="pickOv" hidden>
+  <div class="pick-sh" role="dialog" aria-modal="true" aria-labelledby="pickT">
+    <i class="grab" aria-hidden="true"></i>
+    <b id="pickT">Share your greeting</b>
+    <p id="pickTip"></p>
+    <button type="button" class="pk" id="pkVid"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="14" rx="2.5"/><path d="m15.5 10 6-3.5v11l-6-3.5"/></svg></span><b>Share Animated Video</b><small>With music</small></button>
+    <button type="button" class="pk" id="pkImg"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="2"/><path d="m3 17 6-5 4 4 3-3 5 4"/></svg></span><b>Share Greeting Image</b><small>Picture</small></button>
+    <button type="button" class="pk-x" id="pkX">Cancel</button>
+  </div>
+</div>
 <script src="js/config.js"></script>
 <script src="js/data.js"></script>
 <script src="js/art.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/renderer.js"></script>
+<script src="js/vendor/mp4-muxer.js"></script>
 <script src="js/video.js"></script>
 <script src="js/studio.js"></script>
 <script src="js/main.js"></script>
+<script src="js/share.js"></script>
+<script src="js/gen.js"></script>
 <script src="js/landing.js"></script>
 </body></html>

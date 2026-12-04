@@ -45,3 +45,6 @@
  .rbar .big{max-width:420px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* greeting receivers (opened from a shared link) see the Colombo night skyline behind the card */
+body:not(.home):not(.studio){background:#061a26 url(../assets/home.jpg) center 70%/cover no-repeat}
+body:not(.home):not(.studio) #vRecv .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 120% 90% at 50% 50%,rgba(6,26,38,.15),rgba(6,26,38,.6))}

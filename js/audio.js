@@ -13,19 +13,30 @@ function chime(f,v=.1){try{if(ac&&ac.state==='running'&&bgmOn)bell(ac.destinatio
    An explicit mute is remembered. Previews and video recording "hold" the music (fade out) and release it after. */
 const BGM={src:'assets/audio/music/welcome.mp3',vol:.3};
 let bgmEl=null,bgmGain=null,bgmHold=0,bgmT=0,unlockArmed=false;
-let bgmOn=(()=>{try{return localStorage.getItem('slic-music')!=='off'}catch(e){return true}})();
-function bgmInit(){if(bgmEl)return;bgmEl=new Audio(BGM.src);bgmEl.loop=true;bgmEl.preload='auto';
- if(ensureAC()){try{const src=ac.createMediaElementSource(bgmEl);bgmGain=ac.createGain();bgmGain.gain.value=0;src.connect(bgmGain);bgmGain.connect(ac.destination)}catch(e){bgmGain=null}}}
+let bgmOn=true; // always on when someone arrives; the mute button only lasts for this visit
+/* The music plays straight from the <audio> element, so it starts on load whenever the browser allows
+   autoplay. It is moved onto Web Audio (smooth fades, and volume control on iPhone) only once that is
+   unlocked; routing it through a still-suspended AudioContext would silence it. */
+function bgmInit(){if(bgmEl)return;bgmEl=new Audio(BGM.src);bgmEl.loop=true;bgmEl.preload='auto';bgmEl.volume=BGM.vol}
+function bgmRoute(){if(bgmGain||!bgmEl||!ac||ac.state!=='running')return;
+ try{const src=ac.createMediaElementSource(bgmEl);bgmGain=ac.createGain();bgmGain.gain.value=bgmEl.paused?0:BGM.vol;bgmEl.volume=1;src.connect(bgmGain);bgmGain.connect(ac.destination)}catch(e){bgmGain=null}}
 function bgmFade(v){if(bgmGain){const t=ac.currentTime;bgmGain.gain.cancelScheduledValues(t);bgmGain.gain.setValueAtTime(bgmGain.gain.value,t);bgmGain.gain.linearRampToValueAtTime(v,t+(v?1.6:.6))}else if(bgmEl)bgmEl.volume=v}
 function bgmUpdate(){bgmInit();clearTimeout(bgmT);const want=bgmOn&&!bgmHold;
- if(want){if(ac&&ac.state==='suspended')ac.resume();bgmEl.play().then(()=>{if(ac&&ac.state!=='running'){playing=false;armUnlock();musUI();return}playing=true;bgmFade(BGM.vol);musUI()}).catch(()=>{playing=false;armUnlock();musUI()})}
+ if(want){if(ac&&ac.state==='suspended')ac.resume().then(bgmRoute,()=>{});else bgmRoute();
+  bgmEl.play().then(()=>{if(!(bgmOn&&!bgmHold))return;playing=true;bgmRoute();bgmFade(BGM.vol);musUI()}).catch(()=>{playing=false;armUnlock();musUI()})}
  else{bgmFade(0);playing=false;bgmT=setTimeout(()=>{if(!(bgmOn&&!bgmHold))bgmEl.pause()},700);musUI()}}
-/* start as soon as the browser allows: on the first tap, click or key */
-function armUnlock(){if(unlockArmed)return;unlockArmed=true;const go=()=>{ensureAC();if(bgmOn&&!bgmHold)bgmUpdate();setTimeout(()=>{if(playing||!bgmOn){['pointerdown','keydown','touchend'].forEach(e=>document.removeEventListener(e,go,true));unlockArmed=false}},300)};
- ['pointerdown','keydown','touchend'].forEach(e=>document.addEventListener(e,go,true))}
+/* blocked on load: start on the very first tap, click or key anywhere (the browser's rule, it cannot be skipped) */
+let unlockAt=0;
+function armUnlock(){if(unlockArmed)return;unlockArmed=true;const ev=['pointerdown','touchend','keydown','click'];
+ const go=()=>{if(!(bgmOn&&!bgmHold)||playing)return;unlockAt=Date.now();ensureAC();bgmUpdate()};
+ const done=()=>{ev.forEach(e=>document.removeEventListener(e,go,true));unlockArmed=false};
+ ev.forEach(e=>document.addEventListener(e,go,true));
+ const chk=setInterval(()=>{if(playing||!bgmOn){clearInterval(chk);done()}},250)}
 function bgmHoldOn(){bgmHold++;bgmUpdate()}
 function bgmHoldOff(){bgmHold=Math.max(0,bgmHold-1);bgmUpdate()}
-function toggleMusic(){bgmOn=!bgmOn;try{localStorage.setItem('slic-music',bgmOn?'on':'off')}catch(e){}if(bgmOn)ensureAC();bgmUpdate()}
+/* a first tap that lands on the music button just starts the music, rather than starting and muting it */
+function toggleMusic(){if(Date.now()-unlockAt<1000&&bgmOn)return;if(bgmOn&&!playing&&!bgmHold){unlockAt=Date.now();ensureAC();bgmUpdate();return}
+ bgmOn=!bgmOn;if(bgmOn)ensureAC();bgmUpdate()}
 /* the header button: equaliser while playing, crossed note when muted, a soft pulse while waiting for the first tap */
 function musUI(){const m=$('#mus'),st=!bgmOn?'muted':playing?'playing':bgmHold?'held':'waiting';m.dataset.state=st;m.setAttribute('aria-pressed',bgmOn);
  m.setAttribute('aria-label',st==='muted'?'Music off. Turn Christmas music on':st==='waiting'?'Christmas music will start when you tap':'Christmas music on. Turn it off');m.title=st==='muted'?'Music off':'Music on'}

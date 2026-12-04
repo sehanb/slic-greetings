@@ -21,12 +21,12 @@ function paintNight(x){let g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0
  for(let layer=0;layer<2;layer++){x.fillStyle=layer?'#061d27':'#0d303b';for(let i=0;i<12;i++){const px=i*107+(rnd()-.5)*60,py=1100+rnd()*150,h=190+rnd()*340;for(let j=0;j<4;j++){x.beginPath();x.moveTo(px,py-h+j*h*.17);x.lineTo(px-h*.23*(.55+j*.15),py-h+j*h*.17+h*.4);x.lineTo(px+h*.23*(.55+j*.15),py-h+j*h*.17+h*.4);x.closePath();x.fill()}}}
  g=x.createLinearGradient(0,1150,0,1920);g.addColorStop(0,'#294b56');g.addColorStop(.26,'#102d39');g.addColorStop(1,'#061923');x.fillStyle=g;x.beginPath();x.moveTo(0,1240);x.quadraticCurveTo(530,1120,1080,1240);x.lineTo(1080,1920);x.lineTo(0,1920);x.fill()}
 const GB=[12,392,376,114],FB=[98,398,216,102],TB=[146,-4,108,104];
-const HEAD_Y=130,TREE_TOP=350,SAFE=70,FOOT=50;
+const HEAD_Y=130,TREE_TOP=320,SAFE=70,FOOT=50;
 /* Measure the wish and size the panel to it; the tree gets whatever height is left. */
 function layout(L,th,S){const m=canvas(10,10).getContext('2d'),msg=S.msg||L.p[0],pw=940,pad=60;let fs=44,lines,lh,ph;
  const calc=()=>{m.font=`400 ${fs}px ${L.bf}`;lines=wrap(m,msg,pw-pad*2);lh=Math.round(fs*1.42);ph=40+38+(S.to?60:0)+lines.length*lh+(S.from?88:6)+34};
  calc();const maxPh=1920-SAFE-FOOT-(TREE_TOP+560)-28;while(ph>maxPh&&fs>30){fs-=2;calc()}
- const py=1920-SAFE-FOOT-ph,avail=py-28-TREE_TOP,h=Math.min(th.maxH,avail),w=h*.8,s=w/400;
+ const py=1920-SAFE-FOOT-ph,avail=py-20-TREE_TOP,h=Math.min(th.maxH,avail),w=h*.8,s=w/400;
  return{msg,fs,lines,lh,ph,pw,px:(1080-pw)/2,py,tx:th.cx-w/2,ty:TREE_TOP+(avail-h)/2,s,foot:py+ph+40}}
 /* st: the greeting state to render (default: the customer's). o.theme overrides the background theme (used by the landing hero). */
 async function buildAssets(st=S,o={}){const S=st;
@@ -43,6 +43,9 @@ async function buildAssets(st=S,o={}){const S=st;
  if(bgImg){const s=Math.max(1080/bgImg.width,1920/bgImg.height);x.drawImage(bgImg,(1080-bgImg.width*s)/2,(1920-bgImg.height*s)/2,bgImg.width*s,bgImg.height*s)}else paintNight(x);
  let g;if(!th.light){g=x.createLinearGradient(0,0,0,420);g.addColorStop(0,'rgba(0,0,0,.34)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,1080,420);
  g=x.createLinearGradient(0,1250,0,1920);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.3)');x.fillStyle=g;x.fillRect(0,1250,1080,670)}
+ // 4:5 posts get their own purpose-made background (same art, composed for 4:5)
+ let pbg=null;if(S.fmt==='45'&&th.post){const im=await loadImg(th.post).catch(()=>null);if(im){pbg=canvas(1080,1350);const p=pbg.getContext('2d'),k=Math.max(1080/im.width,1350/im.height);p.drawImage(im,(1080-im.width*k)/2,(1350-im.height*k)/2,im.width*k,im.height*k);
+  if(!th.light){g=p.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(0,0,0,.3)');g.addColorStop(1,'rgba(0,0,0,0)');p.fillStyle=g;p.fillRect(0,0,1080,300);g=p.createLinearGradient(0,880,0,1350);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.28)');p.fillStyle=g;p.fillRect(0,880,1080,470)}}}
  const Lp=layout(L,th,S);
  // heading, drawn once with its glow
  const hc=canvas(1080,260),h=hc.getContext('2d'),hfont=`${S.lang==='en'?400:700} ${L.hs}px ${L.hf}`,hb=S.lang==='en'?170:160;h.font=hfont;h.textAlign='center';
@@ -56,7 +59,7 @@ async function buildAssets(st=S,o={}){const S=st;
  const dustCols=th.dust.map(c=>glowSprite(c));
  const END=12+(Lp.msg.length>110?2:Lp.msg.length>70?1:0);
  const track=MUSIC[S.music]&&MUSIC[S.music].src?await loadTrack(S.music):null;
- return{topType:S.top,track,th,L,T,bg,logo,ground,gifts,top,tiers,orns,bulbs:bul,wires,glow,hc,hw,hb,sheen:canvas(1080,260),P:Lp,END,
+ return{fmt:S.fmt==='45'?'45':'916',pbg,topType:S.top,track,th,L,T,bg,logo,ground,gifts,top,tiers,orns,bulbs:bul,wires,glow,hc,hw,hb,sheen:canvas(1080,260),P:Lp,END,
   flakes:Array.from({length:th.snow[2]},()=>({x:rnd()*1080,y:rnd()*1920,r:1.4+rnd()*4.2,v:50+rnd()*110,p:rnd()*6})),
   dust:Array.from({length:70},()=>({x:rnd(),y:rnd(),r:1+rnd()*3.5,p:rnd()*6.28,v:.4+rnd()*1.4,c:dustCols[Math.floor(rnd()*dustCols.length)]})),
   bokeh:Array.from({length:22},()=>({x:rnd()*1080,y:rnd()*1500,r:14+rnd()*34,p:rnd()*6})),
@@ -71,21 +74,21 @@ function radial(x,cx,cy,r,col,a){if(a<=0)return;const g=x.createRadialGradient(c
 
 function drawScene(x,W,H,t,A,o={}){
  const th=A.th,P=A.P,lite=!!o.lite,R=(a,b)=>{const q=clamp((t-a)/(b-a));return q*q*(3-2*q)};
- x.save();x.setTransform(W/1080,0,0,H/1920,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';
+ x.save();x.scale(W/1080,H/1920);x.globalAlpha=1;x.globalCompositeOperation='source-over';
  // Scene 1: background with a slow push-in and gentle parallax drift
- const z=1.015+.05*(1-ease(clamp(t/9))),dx=Math.sin(t*.23)*6,dy=Math.cos(t*.19)*5;x.drawImage(A.bg,540-540*z+dx,960-960*z+dy,1080*z,1920*z);
+ const nb=!!o.noBg,z=1.015+.05*(1-ease(clamp(t/9))),dx=Math.sin(t*.23)*6,dy=Math.cos(t*.19)*5;if(!nb)x.drawImage(A.bg,540-540*z+dx,960-960*z+dy,1080*z,1920*z);
  x.globalCompositeOperation='lighter';
  const amb=R(.2,1.6);
  if(!lite)for(const b of A.bokeh)spr(x,A.glow.warm,b.x+Math.sin(t*.3+b.p)*24,b.y+Math.cos(t*.35+b.p)*30,b.r,(.12+.1*Math.sin(t+b.p))*amb);
- for(const g of A.glows)spr(x,A.glow.warm,g.x,g.y,g.r*(1+.06*Math.sin(t*5+g.p)),(.32+.14*Math.sin(t*6.3+g.p)+.08*Math.sin(t*13.7+g.p*2))*amb);
+ if(!nb){for(const g of A.glows)spr(x,A.glow.warm,g.x,g.y,g.r*(1+.06*Math.sin(t*5+g.p)),(.32+.14*Math.sin(t*6.3+g.p)+.08*Math.sin(t*13.7+g.p*2))*amb);
  for(const c of A.city){const a=Math.pow(Math.max(0,Math.sin(t*c.s+c.p)),3)*.55*amb;spr(x,A.glow.gold,c.x,c.y,c.r,a)}
- x.fillStyle='#ffdf9a';for(const w of A.water){const a=(.12+.14*Math.sin(t*1.8+w.p))*amb;if(a<=0)continue;x.globalAlpha=a;x.beginPath();x.ellipse(w.x+Math.sin(t*.6+w.p)*10,w.y,w.w,1.6,0,0,7);x.fill()}
+ x.fillStyle='#ffdf9a';for(const w of A.water){const a=(.12+.14*Math.sin(t*1.8+w.p))*amb;if(a<=0)continue;x.globalAlpha=a;x.beginPath();x.ellipse(w.x+Math.sin(t*.6+w.p)*10,w.y,w.w,1.6,0,0,7);x.fill()}}
  x.globalCompositeOperation='source-over';
  const snow=(a,b,avoid)=>{x.fillStyle=th.snow[0];for(let i=a;i<b;i++){const f=A.flakes[i],py=(f.y+f.v*t)%1960-20,px=f.x+Math.sin(t*.9+f.p)*24;if(avoid&&px>P.px&&px<P.px+P.pw&&py>P.py&&py<P.py+P.ph)continue;x.globalAlpha=th.snow[1]*(.45+f.r*.1)*amb;x.beginPath();x.arc(px,py,f.r,0,7);x.fill()}};
  const half=Math.floor(A.flakes.length*.55);snow(0,lite?Math.floor(half/2):half);
  drawTree(x,A,t,P);
  // frame for backgrounds that do not already have one
- if(th.frame){x.globalAlpha=1;x.strokeStyle='rgba(217,179,107,.55)';x.lineWidth=2;x.strokeRect(32,32,1016,1856);x.strokeStyle='rgba(232,196,125,.22)';x.strokeRect(43,43,994,1834);x.strokeStyle='#e9c57c';x.lineWidth=4;for(const [px,py,sx,sy] of [[48,48,1,1],[1032,48,-1,1],[48,1872,1,-1],[1032,1872,-1,-1]]){x.beginPath();x.moveTo(px+sx*58,py);x.lineTo(px,py);x.lineTo(px,py+sy*58);x.stroke()}}
+ if(th.frame&&!nb){x.globalAlpha=1;x.strokeStyle='rgba(217,179,107,.55)';x.lineWidth=2;x.strokeRect(32,32,1016,1856);x.strokeStyle='rgba(232,196,125,.22)';x.strokeRect(43,43,994,1834);x.strokeStyle='#e9c57c';x.lineWidth=4;for(const [px,py,sx,sy] of [[48,48,1,1],[1032,48,-1,1],[48,1872,1,-1],[1032,1872,-1,-1]]){x.beginPath();x.moveTo(px+sx*58,py);x.lineTo(px,py);x.lineTo(px,py+sy*58);x.stroke()}}
  // Scene 5: logo and heading
  const lg=ease(clamp((t-6.5)/.6));if(lg>0&&A.logo){const h=104,w=A.logo.width*h/A.logo.height;x.globalAlpha=lg;x.drawImage(A.logo,540-w/2,62+(1-lg)*16,w,h)}
  const hq=clamp((t-6.75)/.85);if(hq>0){const oy=(1-ease(hq))*18,x0=540-A.hw/2-40;
@@ -100,7 +103,7 @@ function drawScene(x,W,H,t,A,o={}){
  for(let i=0;i<(lite?35:A.dust.length);i++){const p=A.dust[i],py=300+((p.y*1100-t*p.v*30)%1100+1100)%1100,px=40+p.x*1000+Math.sin(t+p.p)*18,a=(.2+.3*Math.sin(t*1.5+p.p))*R(1,2.5);if(px>P.px&&px<P.px+P.pw&&py>P.py-10&&py<P.py+P.ph)continue;if((th.fx==='toy'&&i%3===0)||((th.fx==='ice'||th.fx==='pearl')&&i%2===0))flare(x,px,py,p.r*3,a*1.4);else spr(x,p.c,px,py,p.r*2.2,a)}
  x.globalCompositeOperation='source-over';
  snow(half,lite?Math.floor((A.flakes.length+half)/2):A.flakes.length,true);
- const fade=1-ease(clamp(t/1.3));if(fade>0){x.globalAlpha=fade;x.fillStyle='#000';x.fillRect(0,0,1080,1920)}
+ const fade=nb?0:1-ease(clamp(t/1.3));if(fade>0){x.globalAlpha=fade;x.fillStyle='#000';x.fillRect(0,0,1080,1920)}
  x.restore();
 }
 /* The tree, its lights, decorations and topper on the card timeline (1.5 s reveal · 3.5 decorations · 5 lights · 6.2 starburst).
@@ -160,13 +163,32 @@ function drawPanel(x,A,t){const th=A.th,P=A.P,L=A.L,{px,py,pw,ph}=P,e=ease(clamp
  const fq=show(8.9);x.globalAlpha=e*fq*.9;x.fillStyle=th.foot;x.font='700 24px Nunito';x.fillText(`SEASON'S GREETINGS  ·  ${CONFIG.year}`,540,P.foot+4);
  x.restore()}
 
-async function makeCard(A){const c=canvas(1080,1920);drawScene(c.getContext('2d'),1080,1920,A.END,A);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.92))}
+/* ---------- output formats ----------
+   9:16 (Story & Status) draws the card as is. 4:5 (Social Media Post) keeps the whole 9:16 card, centred, and fills the
+   extra width with a soft blurred extension of the same background. One function serves the preview, image and video. */
+const FORMATS={'916':{ar:9/16,img:[1080,1920],vid:[720,1280]},'45':{ar:4/5,img:[1080,1350],vid:[720,900]}};
+/* blurred side fill: downscale/upscale blur (works where ctx.filter does not), then a theme-matched wash */
+function sideFill(A){if(A.ext)return A.ext;const sm=canvas(12,21),g=sm.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(A.bg,0,0,12,21);const md=canvas(72,128),mg=md.getContext('2d');mg.imageSmoothingQuality='high';mg.drawImage(sm,0,0,72,128);
+ const c=canvas(1080,1350),x=c.getContext('2d');x.imageSmoothingQuality='high';const w=1080*1.12,h=w*16/9;x.drawImage(md,(1080-w)/2,(1350-h)/2,w,h);
+ x.fillStyle=A.th.light?'rgba(255,250,240,.18)':'rgba(3,10,20,.45)';x.fillRect(0,0,1080,1350);return A.ext=c}
+function drawOut(x,W,H,t,A,o){if(A.fmt!=='45')return drawScene(x,W,H,t,A,o);
+ if(A.pbg){const cw=H*9/16,ox=(W-cw)/2,k=H/1920,z=1.015+.05*(1-ease(clamp(t/9))),dx=Math.sin(t*.23)*6*k,dy=Math.cos(t*.19)*5*k;
+  x.save();x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(A.pbg,W/2-W/2*z+dx,H/2-H/2*z+dy,W*z,H*z);
+  // snow drifting over the side areas too, so the whole post feels alive
+  const th=A.th,amb=clamp((t-.2)/1.4);if(th.snow[2]){x.fillStyle=th.snow[0];for(const f of A.flakes){const py=((f.y+f.v*t)%1960-20)*k,px=f.x/1080*W+Math.sin(t*.9+f.p)*24*k;if(px>ox&&px<ox+cw)continue;x.globalAlpha=th.snow[1]*(.45+f.r*.1)*amb;x.beginPath();x.arc(px,py,f.r*k,0,7);x.fill()}}
+  x.translate(ox,0);drawScene(x,cw,H,t,A,{...o,noBg:1});x.setTransform(x.getTransform().translate(-ox,0));
+  const fade=1-ease(clamp(t/1.3));if(fade>0){x.globalAlpha=fade;x.fillStyle='#000';x.fillRect(0,0,W,H)}x.restore();return}
+ const cw=H*9/16,ox=(W-cw)/2;x.save();x.drawImage(sideFill(A),0,0,W,H);
+ // a soft shadow where the card meets the extension, so the two blend rather than butt together
+ for(const [a,b] of [[ox,ox-W*.06],[ox+cw,ox+cw+W*.06]]){const g=x.createLinearGradient(a,0,b,0);g.addColorStop(0,A.th.light?'rgba(120,100,60,.22)':'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(Math.min(a,b),0,Math.abs(b-a),H)}
+ x.beginPath();x.rect(ox,0,cw,H);x.clip();x.translate(ox,0);drawScene(x,cw,H,t,A,o);x.restore()}
+async function makeCard(A){const [cw,ch]=FORMATS[A.fmt].img,c=canvas(cw,ch);drawOut(c.getContext('2d'),cw,ch,A.END,A);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.92))}
 
 /* live animated preview in a visible canvas */
 let pvRAF=0;
-function playPreview(cv,A,from=0){cancelAnimationFrame(pvRAF);const box=cv.parentElement.getBoundingClientRect();let h=box.height-16,w=h*9/16;if(w>box.width-16){w=box.width-16;h=w*16/9}if(w<20)return;
- cv.style.width=w+'px';cv.style.height=h+'px';const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(Math.min(1080,w*dpr));cv.height=Math.round(cv.width*16/9);const x=cv.getContext('2d');
- if(still){drawScene(x,cv.width,cv.height,A.END,A);return}
- const t0=performance.now()-from*1000,stop=A.END+6;const f=()=>{const t=(performance.now()-t0)/1000;drawScene(x,cv.width,cv.height,Math.min(t,stop),A,{lite:LOW});if(t<stop)pvRAF=requestAnimationFrame(f)};f()}
+function playPreview(cv,A,from=0){cancelAnimationFrame(pvRAF);const box=cv.parentElement.getBoundingClientRect();const ar=FORMATS[A.fmt].ar;let h=box.height-16,w=h*ar;if(w>box.width-16){w=box.width-16;h=w/ar}if(w<20)return;
+ cv.style.width=w+'px';cv.style.height=h+'px';const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(Math.min(1080,w*dpr));cv.height=Math.round(cv.width/ar);const x=cv.getContext('2d');
+ if(still){drawOut(x,cv.width,cv.height,A.END,A);return}
+ const t0=performance.now()-from*1000,stop=A.END+6;const f=()=>{const t=(performance.now()-t0)/1000;drawOut(x,cv.width,cv.height,Math.min(t,stop),A,{lite:LOW});if(t<stop)pvRAF=requestAnimationFrame(f)};f()}
 function stopPreview(){cancelAnimationFrame(pvRAF);pvRAF=0}
 

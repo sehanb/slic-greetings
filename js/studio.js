@@ -89,6 +89,11 @@ function markMusic(on=-1){$('#tracks').querySelectorAll('.trk').forEach(b=>{cons
 $('#tracks').addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;const i=+b.dataset.i;if(i===S.music&&pvBus){stopPreviewMusic();return}S.music=i;previewMusic(i)});
 
 /* ---------- wish ---------- */
+/* output format: 9:16 Story & Status (default) or 4:5 Social Media Post */
+function markFmt(){document.querySelectorAll('#fmts .fmt').forEach(b=>{const on=b.dataset.f===S.fmt;b.classList.toggle('sel',on);b.setAttribute('aria-checked',on)})}
+$('#fmts').addEventListener('click',e=>{const b=e.target.closest('.fmt');if(!b)return;S.fmt=b.dataset.f;markFmt()});
+/* keep the focused field visible above the keyboard and the sticky action bar */
+$('#s2').addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300)});
 const msgEl=$('#msg');
 function drawPresets(){const L=LANG[S.lang];$('#presets').innerHTML=L.p.map((p,i)=>`<button type="button" class="chip${S.msg===p?' sel':''}" data-i="${i}"></button>`).join('');
  $('#presets').querySelectorAll('button').forEach((b,i)=>b.textContent=L.p[i]);const ff=S.lang==='en'?'':L.bf;msgEl.style.fontFamily=ff;$('#presets').style.fontFamily=ff}

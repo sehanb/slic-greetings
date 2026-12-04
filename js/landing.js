@@ -57,9 +57,11 @@ function drawLandingFx(dt,t){const amb=clampN(t/1.2,0,1);fx.globalCompositeOpera
 // hero seconds -> card-timeline seconds: glow .5 · tree .8–1.5 · decorations –2.0 · lights 1.6–2.5 · starburst ~2.4
 const MAP=[[0,0],[.8,1.5],[1.5,3.4],[2,5],[2.5,6.6]];
 function heroTime(t){if(t>=2.5)return 6.6+(t-2.5);for(let i=1;i<MAP.length;i++)if(t<=MAP[i][0]){const [a,b]=MAP[i-1],[c,d]=MAP[i];return b+(d-b)*(t-a)/(c-a)}return 0}
-function sizeHero(){const r=$('#hp').getBoundingClientRect();heroCv.width=Math.max(1,Math.round(r.width*DPR));heroCv.height=Math.max(1,Math.round(r.height*DPR));
+/* The canvas overhangs its box (HPAD, matched in landing.css) so the glow and the rising star are never clipped. */
+const HPAD={t:110,x:90,b:20};
+function sizeHero(){const r=$('#hp').getBoundingClientRect();heroCv.width=Math.max(1,Math.round((r.width+HPAD.x*2)*DPR));heroCv.height=Math.max(1,Math.round((r.height+HPAD.t+HPAD.b)*DPR));
  const w=r.width,h=r.height,s=Math.min(w*.9/400,(h-6)/505),desk=W>=900&&W/H>=1,cx=desk?clampN(W*.66-r.left,205*s,w-205*s):clampN(w*.44,205*s,w-205*s);
- heroBox={tx:cx-200*s,ty:h-500*s-4,s};heroRect={x:r.left+cx-170*s,y:r.top+heroBox.ty,w:340*s,h:500*s}}
+ heroBox={tx:cx-200*s+HPAD.x,ty:h-500*s-4+HPAD.t,s};heroRect={x:r.left+cx-170*s,y:r.top+h-500*s-4,w:340*s,h:500*s}}
 function drawHero(t){hx.setTransform(DPR,0,0,DPR,0,0);hx.clearRect(0,0,heroCv.width,heroCv.height);if(!heroA||!heroBox)return;
  const {tx,ty,s}=heroBox,base=[tx+200*s,ty+470*s];
  // a soft golden glow at the base first, then the tree grows out of it
@@ -72,7 +74,7 @@ let last=performance.now(),raf=0;
 function measure(){W=innerWidth;H=innerHeight;fxCv.width=Math.round(W*DPR);fxCv.height=Math.round(H*DPR);layoutBg();makeFlakes();
  const ht=$('#vIntro .ht'),hc=$('#vIntro .hc');textRect=ht?ht.getBoundingClientRect():null;ctaRect=hc?hc.getBoundingClientRect():null;if(document.body.classList.contains('home'))sizeHero()}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000,home=document.body.classList.contains('home');
- fx.setTransform(DPR,0,0,DPR,0,0);fx.clearRect(0,0,W,H);
+ fx.setTransform(DPR,0,0,DPR,0,0);fx.clearRect(0,0,W,H);if(document.body.classList.contains('generating')){raf=requestAnimationFrame(frame);return} // the creation screen has its own light snow; keep the CPU for the recording
  if(home){zoom.z=1+.06*(1-Math.min(1,t/16)**.6)+.004*Math.sin(t*.12);zoom.dx=Math.sin(t*.07)*5;zoom.dy=Math.cos(t*.06)*4;
   imgEl.style.transform=`translate(${zoom.dx.toFixed(2)}px,${zoom.dy.toFixed(2)}px) scale(${zoom.z.toFixed(4)})`;drawLandingFx(dt,t);drawHero(t)}
  drawSnow(dt,t);fx.globalAlpha=1;raf=requestAnimationFrame(frame)}

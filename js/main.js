@@ -4,41 +4,38 @@
 const NAMES=['Decorate your tree','Choose your scene','Write your wish','Share the joy'],SHARE=3;
 function go(n){if(step===1&&n!==1)stopPreviewMusic();step=n;$('#dots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===n));$('#stepName').textContent=NAMES[n];
  $('#meterBox').hidden=n!==0;$('#langs').hidden=n!==2;
- ['#s1','#sS','#s2','#s3'].forEach((s,i)=>$(s).hidden=i!==n);tb.hidden=n===SHARE;setFramed(n===1||n===2);$('#stage').classList.toggle('card',n===SHARE);document.body.classList.toggle('card',n===SHARE);
- $('#pv').hidden=n!==SHARE||!!vidURL;$('#vid').hidden=n!==SHARE||!vidURL;$('#replay').hidden=n!==SHARE||!!vidURL||still;$('#back2').hidden=$('#again').hidden=n!==SHARE;
- if(n!==SHARE){stopPreview();holdForVideo(false);const v=$('#vid');if(!v.paused)v.pause()}else if(vidURL){const v=$('#vid');v.play().catch(()=>{})}
+ ['#s1','#sS','#s2','#s3'].forEach((s,i)=>$(s).hidden=i!==n);tb.hidden=n===SHARE;setFramed(n===1);document.body.classList.toggle('wish',n===2);if(n===2)markFmt();$('#stage').classList.toggle('card',n===SHARE);document.body.classList.toggle('card',n===SHARE);
+ $('#pv').hidden=n!==SHARE||!!vidURL;$('#vbox').hidden=n!==SHARE||!vidURL;$('#replay').hidden=n!==SHARE||!!vidURL||still;
+ if(n!==SHARE){stopPreview();closePick();holdForVideo(false);const v=$('#vid');if(!v.paused)v.pause()}else{setShareTheme();markAvail();if(vidURL){fitCard();$('#vid').play().catch(()=>{})}}
  if(n===1)markMusic();hint.hidden=n!==0;hint.textContent=HINTS[tab];$('#sheet').scrollTop=0}
 $('#to2').onclick=()=>{if(S.orn.length+Math.floor(bulbs()/8)<3){toast('Add a few decorations or lights first');return}go(1)};
 $('#backS').onclick=()=>go(0);
 $('#toWish').onclick=()=>{if(!S.msg){S.msg=LANG[S.lang].p[0];msgEl.value=S.msg;count()}drawPresets();go(2)};
 $('#back1').onclick=()=>go(1);$('#back2').onclick=()=>go(2);
-function note(m){const n=$('#vidNote');n.hidden=!m;n.textContent=m||''}
-function resetVideo(){vidBlob=null;if(vidURL)URL.revokeObjectURL(vidURL);vidURL='';const v=$('#vid');v.pause();v.removeAttribute('src');v.load();$('#pre').hidden=false;$('#post').hidden=true;note(pickMime()?'':'This browser cannot create videos. You can still share the image.')}
+let noteMsg='';function note(m){noteMsg=m||''}
+function resetVideo(){vidBlob=null;if(vidURL)URL.revokeObjectURL(vidURL);vidURL='';const v=$('#vid');v.pause();v.removeAttribute('src');v.load();$('#vbox').hidden=true;markAvail();note('')}
 /* Generate: card image, then straight into the full-screen video build, then the video with share options */
-$('#to3').onclick=async()=>{if(busy)return;S.msg=msgEl.value.trim();if(!S.msg){toast('Please write or pick a wish');msgEl.focus();return}
- busy=true;const b=$('#to3');b.disabled=true;$('#gen').hidden=false;setGen(0,0);
- try{CA=await buildAssets();cardBlob=await makeCard(CA);resetVideo();go(SHARE)}
- catch(e){console.error(e);$('#gen').hidden=true;busy=false;b.disabled=false;toast('Sorry, the card could not be created. Please try again.');return}
- busy=false;b.disabled=false;if(pickMime())await genVideo();else{$('#gen').hidden=true;playPreview($('#pv'),CA)}};
+$('#to3').onclick=()=>{if(busy)return;S.msg=msgEl.value.trim();if(!S.msg){toast('Please write or pick a wish');msgEl.focus();return}createGreeting()};
+/* Create: full-screen creation overlay → card image → video → reveal the finished greeting */
+async function createGreeting(){if(busy)return;busy=true;const b=$('#to3');b.disabled=true;genOpen();genStage('Preparing your Christmas background…',null);
+ try{CA=await buildAssets();genStage('Arranging your decorations…',null);cardBlob=await makeCard(CA);genCard(cardBlob);resetVideo()}
+ catch(e){console.error(e);busy=false;b.disabled=false;genFail();return}
+ busy=false;b.disabled=false;if(await canMakeVideo(CA.fmt)){await genVideo();return}
+ go(SHARE);await genDone();playPreview($('#pv'),CA)}
 $('#replay').onclick=()=>{if(CA)playPreview($('#pv'),CA)};
-const GEN=['Preparing your Christmas magic…','Decorating your tree…','Lighting up your Christmas…','Adding your personal wish…','Wrapping your greeting…'];
-function setGen(p,i){const v=Math.round(clamp(p)*100);$('#genBar').style.width=v+'%';$('#genPct').textContent=v+'%';$('#genMsg').textContent=GEN[i]}
-function lock(on){document.querySelectorAll('#s3 button,#mus,.side').forEach(b=>b.disabled=on)}
+function lock(on){document.querySelectorAll('#s3 button,#mus').forEach(b=>b.disabled=on);if(!on)markAvail()}
 /* Play the finished video with its sound. Browsers may block sound without a tap, so fall back to muted and unmute on the first tap. */
 let vidHeld=false;function holdForVideo(on){if(on!==vidHeld){vidHeld=on;on?bgmHoldOn():bgmHoldOff()}}
-function playWithSound(v){v.muted=false;v.play().then(()=>holdForVideo(true)).catch(()=>{v.muted=true;v.play().catch(()=>{});toast('Tap the video to hear the music')})}
-$('#vid').addEventListener('click',e=>{const v=e.currentTarget;if(v.muted){v.muted=false;holdForVideo(true);v.play().catch(()=>{})}else if(v.paused)v.play().catch(()=>{});else v.pause()});
-async function genVideo(){if(busy||!CA)return;busy=true;lock(true);stopPreview();$('#replay').hidden=true;$('#gen').hidden=false;setGen(0,0);
- try{vidBlob=await makeVideo(CA,(p,t,ph)=>{if(ph==='wrap'){setGen(.97,4);return}setGen(.02+.93*p,t<1.5?0:t<5?1:t<6.5?2:3)});
-  setGen(1,4);vidURL=URL.createObjectURL(vidBlob);const v=$('#vid');v.src=vidURL;$('#pv').hidden=true;v.hidden=false;playWithSound(v);
-  $('#pre').hidden=true;$('#post').hidden=false;note(vidExt==='mp4'?'':'This browser saved the video as WebM, which WhatsApp may not accept. For an MP4 video, use Chrome, Edge or Safari.');chime(1047);setTimeout(()=>chime(1568),160)}
- catch(e){console.error(e);note('The video could not be created in this browser. You can still share the image.');$('#replay').hidden=still;playPreview($('#pv'),CA,CA.END)}
- finally{$('#gen').hidden=true;lock(false);busy=false}}
-$('#vidShare').onclick=()=>vidBlob&&sendFile(vidBlob,'christmas-greeting.'+vidExt);
-$('#vidSave').onclick=()=>vidBlob&&saveFile(vidBlob,'christmas-greeting.'+vidExt);
-$('#imgShare').onclick=$('#imgShare2').onclick=()=>cardBlob&&sendFile(cardBlob,'christmas-greeting.jpg');
-$('#imgSave').onclick=$('#imgSave2').onclick=()=>cardBlob&&saveFile(cardBlob,'christmas-greeting.jpg');
-$('#again').onclick=()=>{S=blank();hist=[];cheered=false;CA=null;cardBlob=null;msgEl.value='';$('#to').value='';$('#from').value='';count();marks.forEach(m=>m());resetVideo();render();setTab(0);go(0)};
+function playWithSound(v){v.muted=!bgmOn;v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});showCtl()}
+async function genVideo(){if(busy||!CA)return;busy=true;lock(true);stopPreview();$('#replay').hidden=true;
+ if($('#gen').hidden)genOpen();genStage('Bringing your greeting to life…',5);
+ try{vidBlob=await makeVideo(CA,(p,t,ph)=>{if(ph==='wrap'){genStage('Wrapping your Christmas greeting…',null);return}
+   genStage(t<5?'Bringing your greeting to life…':t<9?'Adding your personal wish…':'Adding the festive magic…',5+91*clamp(p))});
+  vidURL=URL.createObjectURL(vidBlob);const v=$('#vid');v.src=vidURL;$('#pv').hidden=true;
+  note(vidExt==='mp4'?'':'This browser saved the video as WebM, which WhatsApp may not accept. For an MP4 video, use Chrome, Edge or Safari.')}
+ catch(e){console.error(e);vidBlob=null;busy=false;lock(false);genFail();return}
+ busy=false;lock(false);go(SHARE);await genDone();playWithSound($('#vid'))}
+$('#again').onclick=()=>{if((S.orn.length||S.li.length)&&!confirm('Start a new tree? Your current greeting will be cleared.'))return;S=blank();hist=[];cheered=false;CA=null;cardBlob=null;msgEl.value='';$('#to').value='';$('#from').value='';count();marks.forEach(m=>m());resetVideo();render();setTab(0);go(0)};
 $('#mine').onclick=()=>{try{history.replaceState(null,'',baseURL())}catch(e){}stopPreview();S=blank();CA=null;marks.forEach(m=>m());show('#vStudio');render();setTab(0);go(0)};
 function show(id){document.body.classList.toggle('home',id==='#vIntro');document.body.classList.toggle('studio',id==='#vStudio');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on','#'+v.id===id))}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
