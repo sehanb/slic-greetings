@@ -6,9 +6,9 @@ body.card #vStudio .stage{margin:0}
 /* surrounding background: theme-aware, calmer than the greeting itself */
 body.studio.card .scene{filter:blur(12px) brightness(.45) saturate(1.05);transform:scale(1.08)}
 body.studio.card.lite-bg .scene{filter:blur(12px) brightness(.82) saturate(.85)}
-.stage.card::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+body.studio.card .scene::after{content:"";position:absolute;inset:0;pointer-events:none; /* tint + vignette on the full-screen backdrop, so header and preview share one seamless background */
  background:radial-gradient(ellipse 70% 45% at 50% 42%,rgba(255,206,130,.16),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(2,12,20,.55));animation:ambIn .8s ease both}
-body.lite-bg .stage.card::before{background:radial-gradient(ellipse 70% 45% at 50% 42%,rgba(255,236,200,.3),transparent 70%),linear-gradient(180deg,rgba(255,244,226,.22),rgba(160,128,90,.22)),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(70,50,30,.35))}
+body.studio.card.lite-bg .scene::after{background:radial-gradient(ellipse 70% 45% at 50% 42%,rgba(255,236,200,.3),transparent 70%),linear-gradient(180deg,rgba(255,244,226,.22),rgba(160,128,90,.22)),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(70,50,30,.35))}
 @keyframes ambIn{from{opacity:0}}
 
 /* golden sparkles around the card */

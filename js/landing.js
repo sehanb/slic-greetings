@@ -83,7 +83,7 @@ function stillFrame(){fx.setTransform(DPR,0,0,DPR,0,0);fx.clearRect(0,0,W,H);dra
 /* ---------- 5. CTA: chime, golden burst, text fades, tree swells, then the decorating screen ---------- */
 let going=false;
 $('#start').addEventListener('click',e=>{if(going)return;going=true;const b=e.currentTarget;b.disabled=true;
- ensureAC();if(bgmOn&&!playing)bgmUpdate();chime(1318,.08);setTimeout(()=>chime(1760,.06),110);setTimeout(()=>chime(2093,.05),220);
+ ensureAC();chime(1318,.08);setTimeout(()=>chime(1760,.06),110);setTimeout(()=>chime(2093,.05),220);
  const s=document.createElement('i');s.className='burst';b.appendChild(s);
  const r=b.getBoundingClientRect();for(let i=0;i<(LOW?24:44);i++){const a=-Math.PI*(.1+rnd()*.8),v=60+rnd()*220;burst.push({x:r.left+r.width*(.2+rnd()*.6),y:r.top+r.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:1+rnd()*2.4,life:0,max:.7+rnd()*.7,star:rnd()<.25})}
  document.body.classList.add('leaving');
