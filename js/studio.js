@@ -95,13 +95,33 @@ $('#fmts').addEventListener('click',e=>{const b=e.target.closest('.fmt');if(!b)r
 /* keep the focused field visible above the keyboard and the sticky action bar */
 $('#s2').addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300)});
 const msgEl=$('#msg');
-function drawPresets(){const L=LANG[S.lang];$('#presets').innerHTML=L.p.map((p,i)=>`<button type="button" class="chip${S.msg===p?' sel':''}" data-i="${i}"></button>`).join('');
- $('#presets').querySelectorAll('button').forEach((b,i)=>b.textContent=L.p[i]);const ff=S.lang==='en'?'':L.bf;msgEl.style.fontFamily=ff;$('#presets').style.fontFamily=ff}
-$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.msg=LANG[S.lang].p[+b.dataset.i];msgEl.value=S.msg;count();drawPresets()});
+/* preset wishes: a swipeable row of cards with position dots; the chosen card scrolls into view */
+const tray=$('#presets'),pdots=$('#pdots');let drawnLang='',lastSel=-1;
+function drawPresets(){const L=LANG[S.lang];
+ if(drawnLang!==S.lang){drawnLang=S.lang;lastSel=-1;
+  tray.innerHTML=L.p.map((p,i)=>`<button type="button" class="chip" data-i="${i}"><span class="ct"></span></button>`).join('');
+  tray.querySelectorAll('button').forEach((b,i)=>{b.firstChild.textContent=L.p[i];b.title=L.p[i]}); // full wish on hover / for screen readers
+  pdots.innerHTML=L.p.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Wish ${i+1} of ${L.p.length}"></button>`).join('');
+  tray.scrollLeft=0;const ff=S.lang==='en'?'':L.bf;msgEl.style.fontFamily=ff;tray.style.fontFamily=ff}
+ markPreset()}
+function markPreset(){const i=LANG[S.lang].p.indexOf(S.msg);tray.querySelectorAll('.chip').forEach((b,k)=>b.classList.toggle('sel',k===i));
+ if(i>=0&&i!==lastSel&&!$('#s2').hidden){const c=tray.children[i];tray.scrollTo({left:c.offsetLeft-parseFloat(getComputedStyle(tray).paddingLeft||0),behavior:still?'auto':'smooth'})}
+ if(!$('#s2').hidden)lastSel=i;markDots()}
+function markDots(){const c=tray.children[0];if(!c)return;const stepW=c.offsetWidth+parseFloat(getComputedStyle(tray).columnGap||8),max=tray.scrollWidth-tray.clientWidth;
+ const on=tray.scrollLeft>=max-4?tray.children.length-1:Math.round(tray.scrollLeft/stepW);pdots.querySelectorAll('button').forEach((d,k)=>d.classList.toggle('on',k===on))}
+tray.addEventListener('scroll',()=>requestAnimationFrame(markDots),{passive:true});
+pdots.addEventListener('click',e=>{const d=e.target.closest('button');if(!d)return;const c=tray.children[+d.dataset.i];tray.scrollTo({left:c.offsetLeft-parseFloat(getComputedStyle(tray).paddingLeft||0),behavior:'smooth'})});
+tray.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.msg=LANG[S.lang].p[+b.dataset.i];msgEl.value=S.msg;count();markPreset()});
 const isPreset=m=>!m||Object.values(LANG).some(L=>L.p.includes(m));
-seg($('#langs'),Object.values(LANG).map(l=>l.s),()=>Object.keys(LANG).indexOf(S.lang),v=>{S.lang=Object.keys(LANG)[v];if(isPreset(S.msg)){S.msg=LANG[S.lang].p[0];msgEl.value=S.msg;count()}drawPresets()});
-const count=()=>$('#count').textContent=`${msgEl.value.length} / 160`;
-msgEl.addEventListener('input',()=>{S.msg=msgEl.value;count();drawPresets()});
+/* switching language swaps a preset for the new language's first wish, but never replaces the customer's own words */
+seg($('#langs'),Object.values(LANG).map(l=>l.s),()=>Object.keys(LANG).indexOf(S.lang),v=>{S.lang=Object.keys(LANG)[v];
+ if(isPreset(S.msg)){S.msg=LANG[S.lang].p[0];msgEl.value=S.msg;count()}else if(step===2)toast('Your own message was kept');drawPresets()});
+/* 160 visible characters: Sinhala and Tamil letters are often several code points, so count grapheme clusters */
+const MAXCH=160,gseg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+const glen=s=>gseg?[...gseg.segment(s)].length:[...s].length;
+const gcut=(s,n)=>gseg?[...gseg.segment(s)].slice(0,n).map(x=>x.segment).join(''):[...s].slice(0,n).join('');
+const count=()=>$('#count').textContent=`${glen(msgEl.value)} / ${MAXCH}`;
+msgEl.addEventListener('input',()=>{if(glen(msgEl.value)>MAXCH){const p=msgEl.selectionStart;msgEl.value=gcut(msgEl.value,MAXCH);msgEl.setSelectionRange(p,p)}S.msg=msgEl.value;count();markPreset()});
 $('#to').addEventListener('input',e=>S.to=e.target.value.trim());
 $('#from').addEventListener('input',e=>S.from=e.target.value.trim());
 

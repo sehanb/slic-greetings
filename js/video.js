@@ -81,10 +81,12 @@ const b64e=s=>{const b=new TextEncoder().encode(s);let t='';b.forEach(c=>t+=Stri
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 const baseURL=()=>CONFIG.site||location.href.split(/[?#]/)[0];
 const shareLink=()=>baseURL()+'?w='+b64e(JSON.stringify({t:S.tree,p:S.top,o:S.orn,l:S.li.map(L=>[L.c,L.p.flat()]),a:S.to,f:S.from,m:S.msg,g:S.lang,k:S.bg,u:S.music}));
-const shareText=()=>`${LANG[S.lang].head}${S.to?', '+S.to:''}! I decorated a Christmas tree for you`;
+/* localized share caption with the campaign link (the site's own address, never the personal greeting link) */
+const campaignURL=()=>baseURL();
+const shareText=()=>(LANG[S.lang]||LANG.en).share.replace('{websiteUrl}',campaignURL());
 function readShared(){try{const q=new URLSearchParams(location.search).get('w');if(!q)return null;const d=JSON.parse(b64d(q)),int=(v,n)=>Math.max(0,Math.min(n-1,v|0)),num=(v,m)=>Math.max(0,Math.min(m,+v||0)),str=(v,n)=>String(v||'').slice(0,n);
  let left=MAXB;const li=(Array.isArray(d.l)?d.l:[]).slice(0,40).map(L=>{const f=Array.isArray(L[1])?L[1]:[],p=[];for(let i=0;i+1<f.length&&left>0;i+=2,left--)p.push([num(f[i],400),num(f[i+1],500)]);return{c:int(L[0],SCH.length),p}}).filter(L=>L.p.length);
- return{tree:int(d.t,TREES.length),top:int(d.p,TOPS.length),orn:(Array.isArray(d.o)?d.o:[]).slice(0,MAXO).map(o=>[int(o[0],TYPES.length),int(o[1],COLORS.length),num(o[2],400),num(o[3],500)]),li,to:str(d.a,30),from:str(d.f,30),msg:str(d.m,160),lang:LANG[d.g]?d.g:'en',bg:Number.isInteger(d.k)&&d.k>=0&&d.k<THEMES.length-1?d.k:0,music:Number.isInteger(d.u)&&d.u>=0&&d.u<MUSIC.length?d.u:0}}catch(e){return null}}
+ return{tree:int(d.t,TREES.length),top:int(d.p,TOPS.length),orn:(Array.isArray(d.o)?d.o:[]).slice(0,MAXO).map(o=>[int(o[0],TYPES.length),int(o[1],COLORS.length),num(o[2],400),num(o[3],500)]),li,to:str(d.a,30),from:str(d.f,30),msg:str(d.m,640),lang:LANG[d.g]?d.g:'en',bg:Number.isInteger(d.k)&&d.k>=0&&d.k<THEMES.length-1?d.k:0,music:Number.isInteger(d.u)&&d.u>=0&&d.u<MUSIC.length?d.u:0}}catch(e){return null}}
 async function sendFile(blob,name){const f=new File([blob],name,{type:blob.type});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText()});return}catch(e){if(e.name==='AbortError')return}}
  saveFile(blob,name)}

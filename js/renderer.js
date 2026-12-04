@@ -21,17 +21,23 @@ function paintNight(x){let g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0
  for(let layer=0;layer<2;layer++){x.fillStyle=layer?'#061d27':'#0d303b';for(let i=0;i<12;i++){const px=i*107+(rnd()-.5)*60,py=1100+rnd()*150,h=190+rnd()*340;for(let j=0;j<4;j++){x.beginPath();x.moveTo(px,py-h+j*h*.17);x.lineTo(px-h*.23*(.55+j*.15),py-h+j*h*.17+h*.4);x.lineTo(px+h*.23*(.55+j*.15),py-h+j*h*.17+h*.4);x.closePath();x.fill()}}}
  g=x.createLinearGradient(0,1150,0,1920);g.addColorStop(0,'#294b56');g.addColorStop(.26,'#102d39');g.addColorStop(1,'#061923');x.fillStyle=g;x.beginPath();x.moveTo(0,1240);x.quadraticCurveTo(530,1120,1080,1240);x.lineTo(1080,1920);x.lineTo(0,1920);x.fill()}
 const GB=[12,392,376,114],FB=[98,398,216,102],TB=[146,-4,108,104];
-const HEAD_Y=130,TREE_TOP=320,SAFE=70,FOOT=50;
+const HEAD_Y=130,TREE_TOP=320,SAFE=70;
 /* Measure the wish and size the panel to it; the tree gets whatever height is left. */
-function layout(L,th,S){const m=canvas(10,10).getContext('2d'),msg=S.msg||L.p[0],pw=940,pad=60;let fs=44,lines,lh,ph;
+/* The branded footer under the wish: measured here (wrapping long Sinhala/Tamil lines) so the panel sits above it. */
+function footLayout(L,m){const latin=L.s==='EN',F={latin};
+ F.mf=latin?'italic 600 36px "Playfair Display", Georgia, serif':`600 31px ${L.bf}`;m.font=F.mf;F.main=wrap(m,L.foot[0],880);F.mlh=latin?44:42;
+ F.cf=`600 24px ${latin?'Nunito':L.bf}`;m.font=F.cf;F.co=wrap(m,L.foot[1],900);F.clh=32;
+ F.lf=latin?'800 17px Nunito':`700 19px ${L.bf}`;F.lab=L.foot[2];
+ F.h=12+26+F.main.length*F.mlh+6+F.co.length*F.clh+10+22;return F}
+function layout(L,th,S){const m=canvas(10,10).getContext('2d'),msg=S.msg||L.p[0],pw=940,pad=60,F=footLayout(L,m),FOOT=F.h+34;let fs=44,lines,lh,ph;
  const calc=()=>{m.font=`400 ${fs}px ${L.bf}`;lines=wrap(m,msg,pw-pad*2);lh=Math.round(fs*1.42);ph=40+38+(S.to?60:0)+lines.length*lh+(S.from?88:6)+34};
  calc();const maxPh=1920-SAFE-FOOT-(TREE_TOP+560)-28;while(ph>maxPh&&fs>30){fs-=2;calc()}
  const py=1920-SAFE-FOOT-ph,avail=py-20-TREE_TOP,h=Math.min(th.maxH,avail),w=h*.8,s=w/400;
- return{msg,fs,lines,lh,ph,pw,px:(1080-pw)/2,py,tx:th.cx-w/2,ty:TREE_TOP+(avail-h)/2,s,foot:py+ph+40}}
+ F.top=py+ph+34;return{msg,fs,lines,lh,ph,pw,px:(1080-pw)/2,py,tx:th.cx-w/2,ty:TREE_TOP+(avail-h)/2,s,F}}
 /* st: the greeting state to render (default: the customer's). o.theme overrides the background theme (used by the landing hero). */
 async function buildAssets(st=S,o={}){const S=st;
  const L=LANG[S.lang],th=o.theme||THEMES[S.bg+1]||THEMES[0],T=TREES[S.tree],u='c'+(++uid);
- try{await Promise.all([`400 ${L.hs}px ${L.hf}`,`700 ${L.hs}px ${L.hf}`,`400 44px ${L.bf}`,`700 40px ${L.bf}`,'400 58px "Great Vibes"','italic 600 40px "Playfair Display"','700 24px Nunito'].map(f=>document.fonts.load(f,L.head+S.msg+S.to+S.from)))}catch(e){}
+ try{await Promise.all([`400 ${L.hs}px ${L.hf}`,`700 ${L.hs}px ${L.hf}`,`400 44px ${L.bf}`,`700 40px ${L.bf}`,'400 58px "Great Vibes"','italic 600 40px "Playfair Display"','700 24px Nunito',`600 31px ${L.bf}`,`600 24px ${L.bf}`,`700 19px ${L.bf}`,'800 17px Nunito','600 24px Nunito','italic 600 36px "Playfair Display"'].map(f=>document.fonts.load(f,L.head+S.msg+S.to+S.from+L.foot.join(''))))}catch(e){}
  const defs=treeDefs(T,u),P=(inner,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.join(' ')}" width="${b[2]*R2}" height="${b[3]*R2}"><defs>${defs}</defs>${inner}</svg>`;
  const bk=(inner,b,tint)=>bake(P(inner,b),b[2]*R2,b[3]*R2,tint);
  const keys=[...new Set(S.orn.map(o=>o[0]+'_'+o[1]))],sprites={};
@@ -97,7 +103,7 @@ function drawScene(x,W,H,t,A,o={}){
   const sweep=(q,a)=>{if(q<=0||q>=1)return;const cx=x0-150+(A.hw+380)*q,g=A.sheen.getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,1080,260);g.drawImage(A.hc,0,0);g.globalCompositeOperation='source-in';const gr=g.createLinearGradient(cx-130,0,cx+130,0);gr.addColorStop(0,'rgba(255,248,220,0)');gr.addColorStop(.5,'rgba(255,250,228,.95)');gr.addColorStop(1,'rgba(255,248,220,0)');g.fillStyle=gr;g.fillRect(0,0,1080,260);x.globalCompositeOperation='lighter';x.globalAlpha=a;x.drawImage(A.sheen,0,HEAD_Y+oy);x.globalCompositeOperation='source-over'};
   sweep(clamp((t-7.3)/1),1);sweep(clamp((t-10.2)/1.2),.5)}
  // Scene 6: the personal wish
- drawPanel(x,A,t);
+ drawPanel(x,A,t);drawFooter(x,A,t);
  // Scene 7: ambient sparkle and foreground snow (kept off the wish)
  x.globalCompositeOperation='lighter';
  for(let i=0;i<(lite?35:A.dust.length);i++){const p=A.dust[i],py=300+((p.y*1100-t*p.v*30)%1100+1100)%1100,px=40+p.x*1000+Math.sin(t+p.p)*18,a=(.2+.3*Math.sin(t*1.5+p.p))*R(1,2.5);if(px>P.px&&px<P.px+P.pw&&py>P.py-10&&py<P.py+P.ph)continue;if((th.fx==='toy'&&i%3===0)||((th.fx==='ice'||th.fx==='pearl')&&i%2===0))flare(x,px,py,p.r*3,a*1.4);else spr(x,p.c,px,py,p.r*2.2,a)}
@@ -160,7 +166,25 @@ function drawPanel(x,A,t){const th=A.th,P=A.P,L=A.L,{px,py,pw,ph}=P,e=ease(clamp
  if(S.to){const q=show(8);x.globalAlpha=e*q;x.fillStyle=th.text;x.font=`700 40px ${L.bf}`;x.fillText(L.dear(S.to),540,y+42+(1-q)*10,820);y+=60}
  x.font=`400 ${P.fs}px ${L.bf}`;x.fillStyle=th.text;P.lines.forEach((l,i)=>{const q=show(8.2+i*.14);x.globalAlpha=e*q;x.fillText(l,540,y+P.fs*.84+(1-q)*10,820);y+=P.lh});
  if(S.from){const q=show(8.3+P.lines.length*.14);x.globalAlpha=e*q;x.fillStyle=th.accent;x.font=`italic 600 42px "Playfair Display", ${L.bf}`;x.fillText('— '+S.from,540,y+64+(1-q)*10,820)}
- const fq=show(8.9);x.globalAlpha=e*fq*.9;x.fillStyle=th.foot;x.font='700 24px Nunito';x.fillText(`SEASON'S GREETINGS  ·  ${CONFIG.year}`,540,P.foot+4);
+ x.restore()}
+/* Branded footer: a thin gold divider with a sparkle, then the main line, the company greeting and a small label.
+   Same function for the preview, the image and every video frame, in 9:16 and (scaled) 4:5. Appears after the wish. */
+function drawFooter(x,A,t){const F=A.P.F,lt=!!A.th.light,q=a=>ease(clamp((t-a)/.6));if(t<9)return;
+ const C=lt?{main:'#7a5014',co:'#2b2622',div:'160,122,52',lab:'rgba(122,80,20,.85)',sh:'rgba(255,252,240,.85)'}
+           :{main:'#f2d28c',co:'#fff4de',div:'214,178,104',lab:'rgba(242,210,140,.82)',sh:'rgba(0,0,0,.62)'};
+ x.save();x.textAlign='center';x.globalCompositeOperation='source-over';
+ let y=F.top+12;const d=q(9);
+ // a soft, feathered shade (no box) so the lines stay readable over busy decorations
+ const cy=F.top+F.h/2,sg=x.createRadialGradient(540,cy,0,540,cy,520);sg.addColorStop(0,lt?'rgba(255,250,238,.62)':'rgba(3,10,22,.5)');sg.addColorStop(1,lt?'rgba(255,250,238,0)':'rgba(3,10,22,0)');
+ x.save();x.translate(540,cy);x.scale(1,(F.h*.95)/520);x.translate(-540,-cy);x.globalAlpha=q(9.2);x.fillStyle=sg;x.fillRect(0,cy-520,1080,1040);x.restore();
+ // divider grows outward from the centre, with a soft twinkling sparkle
+ const half=190*d;for(const sg of [-1,1]){const a=540+sg*26,b=a+sg*half,g=x.createLinearGradient(a,0,b,0);g.addColorStop(0,`rgba(${C.div},.85)`);g.addColorStop(1,`rgba(${C.div},0)`);
+  x.globalAlpha=d;x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(a,y);x.lineTo(b,y);x.stroke()}
+ x.globalCompositeOperation='lighter';spr(x,A.glow.gold,540,y,34,(.35+.12*Math.sin(t*3.2))*d);flare(x,540,y,(12+1.5*Math.sin(t*2.4))*d,d);x.globalCompositeOperation='source-over';
+ x.shadowColor=C.sh;x.shadowBlur=12;y+=26;
+ const m=q(9.35);x.globalAlpha=m;x.fillStyle=C.main;x.font=F.mf;F.main.forEach(l=>{y+=F.mlh;x.fillText(l,540,y-10+(1-m)*8,900)});
+ const c=q(9.65);y+=6;x.globalAlpha=c;x.fillStyle=C.co;x.font=F.cf;F.co.forEach(l=>{y+=F.clh;x.fillText(l,540,y-8+(1-c)*8,920)});
+ const lb=q(9.9);y+=10+22;x.globalAlpha=lb;x.fillStyle=C.lab;x.font=F.lf;if('letterSpacing' in x)x.letterSpacing=F.latin?'5px':'1px';x.fillText(F.lab,540,y-4,600);if('letterSpacing' in x)x.letterSpacing='0px';
  x.restore()}
 
 /* ---------- output formats ----------

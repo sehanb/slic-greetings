@@ -4,7 +4,7 @@
 const NAMES=['Decorate your tree','Choose your scene','Write your wish','Share the joy'],SHARE=3;
 function go(n){if(step===1&&n!==1)stopPreviewMusic();step=n;$('#dots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===n));$('#stepName').textContent=NAMES[n];
  $('#meterBox').hidden=n!==0;$('#langs').hidden=n!==2;
- ['#s1','#sS','#s2','#s3'].forEach((s,i)=>$(s).hidden=i!==n);tb.hidden=n===SHARE;setFramed(n===1);document.body.classList.toggle('wish',n===2);if(n===2)markFmt();$('#stage').classList.toggle('card',n===SHARE);document.body.classList.toggle('card',n===SHARE);
+ ['#s1','#sS','#s2','#s3'].forEach((s,i)=>$(s).hidden=i!==n);tb.hidden=n===SHARE;setFramed(n===1);document.body.classList.toggle('wish',n===2);if(n===2){markFmt();requestAnimationFrame(markPreset)}$('#stage').classList.toggle('card',n===SHARE);document.body.classList.toggle('card',n===SHARE);
  $('#pv').hidden=n!==SHARE||!!vidURL;$('#vbox').hidden=n!==SHARE||!vidURL;$('#replay').hidden=n!==SHARE||!!vidURL||still;
  if(n!==SHARE){stopPreview();closePick();holdForVideo(false);const v=$('#vid');if(!v.paused)v.pause()}else{setShareTheme();markAvail();if(vidURL){fitCard();$('#vid').play().catch(()=>{})}}
  if(n===1)markMusic();hint.hidden=n!==0;hint.textContent=HINTS[tab];$('#sheet').scrollTop=0}
@@ -44,6 +44,7 @@ let rsT;new ResizeObserver(()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(step===
 
 /* ---------- boot ---------- */
 let RA=null;
+$('#brand').href=baseURL();
 $('#brand').innerHTML=CONFIG.logo?'<img alt="">':`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#d62839"/><path d="${star(20,21,13,5.5,5)}" fill="#f7c95c"/></svg><span></span>`;
 if(CONFIG.logo){$('#brand img').src=CONFIG.logo;$('#brand img').alt=CONFIG.brand}else $('#brand span').textContent=CONFIG.brand;
 drawTypes();markCols();markSch();drawPresets();count();setTab(0);

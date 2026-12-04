@@ -16,10 +16,35 @@ const TIERS=[[225,420,180],[160,330,145],[100,240,110],[50,160,75]];
 const GOAL=12,MAXO=45,MAXB=240,GAP=17;
 const LANG={
  en:{n:'English',s:'EN',head:'Merry Christmas',hf:'"Great Vibes", cursive',hs:150,bf:'Nunito',dear:n=>`Dear ${n},`,
-  p:['Wishing you a Christmas full of warmth, laughter and the people you love.','May the light of the Christmas star fill your home with peace and joy. Merry Christmas and a happy new year!',"Season's greetings! Thank you for a wonderful year. Here's to an even brighter 2027."]},
+  /* card footer [main line, company greeting, small label] and the localized share caption */
+  foot:["A season of love. A lifetime of care.","Warm wishes from Sri Lanka Insurance General","CHRISTMAS 2026"],
+  share:"🎄 A little magic. A wish from the heart.\n\nCelebrate the joy of Christmas with your loved ones. May this festive season bring you happiness, peace and beautiful memories.\n\nWarm Christmas wishes from Sri Lanka Insurance General.\n\n✨ Create your own magical Christmas greeting:\n{websiteUrl}",
+  p:[
+   "May the magic of Christmas fill your home with laughter, your heart with love and your life with beautiful memories.",
+   "May every twinkling light bring you hope, every Christmas star guide you to happiness, and every moment become a treasured memory.",
+   "The greatest gifts aren't wrapped beneath the tree. They're the people beside us. Wishing you a Christmas filled with love and togetherness.",
+   "May this Christmas bring peace to your heart, warmth to your home and a thousand little reasons to smile.",
+   "May Christmas close this year with beautiful memories and open the next with new dreams, brighter days and endless possibilities.",
+   "Near or far, the magic of Christmas keeps our hearts connected. Sending you love, laughter and the warmest festive wishes.",
+   "May your days sparkle with joy, your nights glow with peace and your Christmas be filled with everything that makes life beautiful.",
+   "A little sparkle, a little wonder, a heart full of happiness. May your Christmas be as magical as the memories you create."
+  ]},
  si:{n:'සිංහල',s:'සිං',head:'සුබ නත්තලක්!',hf:'"Noto Sans Sinhala"',hs:104,bf:'Nunito, "Noto Sans Sinhala"',dear:n=>`ආදරණීය ${n},`,
-  p:['ඔබට සහ ඔබේ පවුලේ සැමට සාමය, සතුට හා ආශීර්වාදයෙන් පිරි සුබ නත්තලක් වේවා!','නත්තල් තරුවේ ආලෝකය ඔබේ ජීවිතය එළිය කරාවා. සුබ නත්තලක් සහ සාර්ථක නව වසරක් වේවා!']},
+  /* card footer [main line, company greeting, small label] and the localized share caption */
+  foot:["සෙනෙහස පිරුණු නත්තලක්. දිවි පුරා රැකවරණයක්.","ශ්‍රී ලංකා ඉන්ෂුවරන්ස් ජෙනරල් වෙතින් උණුසුම් සුබ පැතුම්","නත්තල 2026"],
+  share:"🎄 නත්තලේ අසිරිය ආදරණීයයන් සමඟ බෙදාගන්න.\n\nඔබේ ජීවිතය සතුටින්, සාමයෙන් සහ ආදරයෙන් පිරෙන අසිරිමත් නත්තලක් වේවා!\n\nශ්‍රී ලංකා ඉන්ෂුවරන්ස් ජෙනරල් වෙතින් ඔබට උණුසුම් නත්තල් සුබ පැතුම්.\n\n✨ ඔබේම නත්තල් සුබ පැතුමක් නිර්මාණය කරන්න:\n{websiteUrl}",
+  p:[
+   "නත්තලේ අසිරියෙන් ඔබේ සිත සතුටින් පිරී, නිවස ආදරයෙන් උණුසුම් වන සුන්දර නත්තලක් වේවා!",
+   "දිලෙන නත්තල් තරු මෙන් ඔබේ සිහින සැබෑ වී, ජීවිතය සතුටින් හා බලාපොරොත්තුවෙන් ආලෝකමත් වේවා!",
+   "ආදරණීයයන්ගේ සිනහවෙන්, සෙනෙහසින් හා සුන්දර මතකයන්ගෙන් පිරුණු සොඳුරු නත්තලක් ඔබට වේවා!",
+   "නත්තලේ සාමයත්, ආදරයේ උණුසුමත්, සතුටේ මිහිරියාවත් ඔබේ ජීවිතයට එක් වේවා!",
+   "ගෙවුණු වසරේ සුන්දර මතක සමඟින්, අලුත් සිහින හා නැවුම් බලාපොරොත්තු පිරුණු නත්තලක් වේවා!",
+   "දුරින් සිටියත් හදවතින් ළඟින් සිටින ඔබට, ආදරයත් සතුටත් පිරුණු අසිරිමත් නත්තලකට සුබ පැතුම්!"
+  ]},
  ta:{n:'தமிழ்',s:'தமிழ்',head:'இனிய கிறிஸ்துமஸ்',hf:'"Noto Sans Tamil"',hs:82,bf:'Nunito, "Noto Sans Tamil"',dear:n=>`அன்புள்ள ${n},`,
+  /* card footer [main line, company greeting, small label] and the localized share caption */
+  foot:["அன்பு நிறைந்த பண்டிகைக் காலம். வாழ்நாள் முழுவதும் அரவணைப்பு.","ஸ்ரீலங்கா இன்ஷூரன்ஸ் ஜெனரலின் அன்பான வாழ்த்துகள்","கிறிஸ்துமஸ் 2026"],
+  share:"🎄 கிறிஸ்துமஸின் மகிழ்ச்சியை உங்கள் அன்புக்குரியவர்களுடன் பகிர்ந்து கொள்ளுங்கள்.\n\nஅன்பும், அமைதியும், மகிழ்ச்சியும் நிறைந்த இனிய கிறிஸ்துமஸ் நல்வாழ்த்துகள்!\n\nஸ்ரீலங்கா இன்ஷூரன்ஸ் ஜெனரலின் அன்பான கிறிஸ்துமஸ் வாழ்த்துகள்.\n\n✨ உங்கள் சொந்த கிறிஸ்துமஸ் வாழ்த்து அட்டையை உருவாக்குங்கள்:\n{websiteUrl}",
   p:['உங்களுக்கும் உங்கள் குடும்பத்தினருக்கும் இனிய கிறிஸ்துமஸ் மற்றும் புத்தாண்டு நல்வாழ்த்துக்கள்!','கிறிஸ்துமஸ் நட்சத்திரத்தின் ஒளி உங்கள் வாழ்வில் அமைதியும் மகிழ்ச்சியும் தரட்டும்.']}
 };
 

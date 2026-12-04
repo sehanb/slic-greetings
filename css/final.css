@@ -99,3 +99,5 @@ body.card .dl,body.card .sec{animation:upIn .5s .5s ease-out both}
  body.card #vStudio .sheet{width:min(520px,100%);margin:0 auto;border:1px solid var(--line);border-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){.amb{display:none!important}}
+.pk-cap{align-self:center;min-height:36px;gap:7px;padding:6px 14px;background:none;box-shadow:none;font-size:13px;font-weight:700;color:#ecd9a8}
+.pk-cap svg{width:16px;height:16px;color:var(--gold)}

@@ -55,8 +55,10 @@ async function shareMedia(kind,app){const m=fileOf(kind);if(!m)return;const name
  
  const f=new File([m.blob],m.name,{type:m.blob.type||(kind==='vid'?'video/'+vidExt:'image/jpeg')});
  if(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]})){
-  // Facebook drops text that comes with files, so only send it where it is used
-  const data={files:[f]};if(app==='wa'||app==='more')data.text=shareText();
+  // the localized caption goes with the file; apps that ignore text (Facebook, Instagram) still get the media,
+  // and for those the caption is also put on the clipboard so it can be pasted into the post
+  const data={files:[f],text:shareText()};
+  if(app==='fb'||app==='ig')copyText(shareText()).then(ok=>{if(ok)toast('Caption copied. Paste it into your post.')});
   try{await navigator.share(data)}catch(e){if(e.name!=='AbortError'){console.warn(e);toast('Sharing did not open. Use Save to keep the file instead.')}}
   return}
  // no file sharing here (most desktop browsers): save it so it can be attached by hand
@@ -67,4 +69,5 @@ $('#vidSave').onclick=()=>vidBlob&&saveFile(vidBlob,'SLIC-Christmas-Greeting-202
 $('#imgSave').onclick=()=>cardBlob&&saveFile(cardBlob,'SLIC-Christmas-Greeting-2026.jpg');
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}
  try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+$('#pkCap').onclick=async()=>{if(await copyText(shareText()))toast('Caption copied');else toast('Could not copy the caption')};
 $('#copyLink').onclick=async()=>{if(await copyText(shareLink()))toast('Link copied');else toast('Could not copy the link')};
