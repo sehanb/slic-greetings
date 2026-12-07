@@ -38,7 +38,7 @@ async function genVideo(){if(busy||!CA)return;busy=true;lock(true);stopPreview()
  busy=false;lock(false);go(SHARE);await genDone();playWithSound($('#vid'))}
 $('#again').onclick=()=>{if((S.orn.length||S.li.length)&&!confirm('Start a new tree? Your current greeting will be cleared.'))return;S=blank();hist=[];cheered=false;CA=null;cardBlob=null;msgEl.value='';$('#to').value='';$('#from').value='';count();marks.forEach(m=>m());resetVideo();render();setTab(0);go(0)};
 function show(id){document.body.classList.toggle('home',id==='#vIntro');document.body.classList.toggle('studio',id==='#vStudio');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on','#'+v.id===id))}
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),m.length>60?12000:2600)}
 /* keep the preview sharp when the window or phone rotates */
 let rsT;new ResizeObserver(()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(step===SHARE&&CA&&!vidURL&&!busy&&$('#vStudio').classList.contains('on'))playPreview($('#pv'),CA,CA.END)},200)}).observe($('main'));
 
