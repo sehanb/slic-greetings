@@ -98,11 +98,7 @@ html.desktop-mode #s3 .sx-h{justify-content:flex-start;margin:4px 0 10px}
 html.desktop-mode .soc{gap:10px}
 html.desktop-mode .soc i{width:52px;height:52px;border-radius:16px}
 html.desktop-mode .dl button{min-height:46px}
-html.desktop-mode .sec{justify-content:space-between;margin-top:8px}
-html.desktop-mode .d-linkshare{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:var(--mute)}
-html.desktop-mode .d-linkshare span{flex:1 0 100%}
-html.desktop-mode .d-linkshare button{min-height:34px;padding:5px 12px;border-radius:10px;font-size:12.5px;font-weight:700;color:#ecd9a8;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-html.desktop-mode .d-linkshare button:hover{background:rgba(255,255,255,.11)}
+html.desktop-mode .sec{justify-content:space-around;margin-top:8px}
 
 /* progress screen: keep the centre column a comfortable width */
 html.desktop-mode .g-main{max-width:640px;margin:0 auto;width:100%}

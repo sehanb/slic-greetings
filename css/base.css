@@ -10,7 +10,7 @@ html{background:#061a26}
 html,body{margin:0;height:100%}
 body{color:var(--ink);font:16px/1.5 Nunito,"Noto Sans Sinhala","Noto Sans Tamil",system-ui,sans-serif;overflow:hidden;background:linear-gradient(180deg,#061a26 0%,#0b2b3a 48%,#123f39 100%)}
 .hills{position:fixed;left:0;bottom:0;width:100%;height:30vh;z-index:0}
-.homebg{position:fixed;inset:0;z-index:0;background:url(../assets/home.jpg) center/cover no-repeat;opacity:0;transition:opacity .6s}
+.homebg{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity .6s}
 .homebg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#061a2600 30%,#061a26aa 100%)}
 body.home .homebg{opacity:1}body.home .hills{display:none}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}

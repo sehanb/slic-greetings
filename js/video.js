@@ -5,9 +5,17 @@
    Why not MediaRecorder: in Chrome it writes a fragmented MP4 with no overall duration and no index.
    Our own player coped, but WhatsApp read it as a ~1 second clip. MediaRecorder is kept only as a
    fallback for browsers without WebCodecs (older Safari writes a normal MP4 there). */
-const VCFG={fps:24,vbr:1.5e6,abr:96e3,rate:48000,gop:48};
+const VCFG={fps:24,vbr:1.5e6,abr:96e3,rate:48000,gop:48,intro:.6,blend:.5};
+/* intro: the finished greeting is the first frame (gallery/WhatsApp thumbnails use it), then it dissolves into the animation */
 const DEV=/^(localhost|127\.|192\.168\.)/.test(location.hostname)||/[?&]debug\b/.test(location.search);
-function pickMime(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return '';for(const m of ['video/mp4;codecs="avc1.42E01E,mp4a.40.2"','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(MediaRecorder.isTypeSupported(m))return m;return ''}
+/* Recording formats, all with an audio codec. (The old list fell back to 'video/mp4;codecs=avc1', a video-only
+   format: Safari then recorded no soundtrack at all.) Plain 'video/mp4' lets the browser add its default AAC track. */
+function pickMime(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return '';
+ for(const m of ['video/mp4;codecs="avc1.42E01E,mp4a.40.2"','video/mp4;codecs="avc1.4D401F,mp4a.40.2"','video/mp4;codecs="avc1,mp4a"','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(MediaRecorder.isTypeSupported(m))return m;return ''}
+/* Call straight from the Generate / Try Again tap: Safari only lets an AudioContext run if it is started or
+   resumed inside a user gesture. A one-sample silent buffer completes the unlock on older iOS. */
+function unlockAudio(){try{if(!ensureAC())return;if(ac.state!=='running')ac.resume();const b=ac.createBuffer(1,1,ac.sampleRate),src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start(0)}catch(e){}}
+async function audioRunning(){if(!ensureAC())return false;if(ac.state!=='running')try{await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,1500))])}catch(e){}return ac.state==='running'}
 /* which H.264 profile and AAC setup this browser can really encode (checked once per size) */
 const wcCache={};
 function wcSupport(W,H){const k=W+'x'+H;if(wcCache[k])return wcCache[k];
@@ -20,19 +28,26 @@ async function canMakeVideo(fmt){const [W,H]=FORMATS[fmt==='45'?'45':'916'].vid;
 
 async function makeVideo(A,onP){const [VW,VH]=FORMATS[A.fmt].vid,sup=await wcSupport(VW,VH);stopPreviewMusic();
  const res=sup?await makeVideoWC(A,onP,VW,VH,sup):await makeVideoMR(A,onP,VW,VH);
- onP(1,A.END,'wrap');const v=await checkVideo(res.blob,A,VW,VH);
+ onP(1,A.END,'wrap');const v=await checkVideo(res.blob,A,VW,VH),au=await checkAudio(res.blob,A);
+ if(v.ok&&!au.ok){v.ok=false;v.why='audio: '+au.why}
  if(DEV)console.table({path:res.path,expectedDuration:+A.END.toFixed(2),actualDuration:+v.dur.toFixed(2),resolution:VW+'x'+VH,decoded:v.w+'x'+v.h,fps:VCFG.fps,frames:res.frames||'n/a',
-  requestedVideoBitrate:VCFG.vbr,averageBitrate:v.dur?Math.round(res.blob.size*8/v.dur):0,audioBitrate:res.audio?VCFG.abr:0,codec:res.codec,mime:res.blob.type,chunks:res.chunks,blobBytes:res.blob.size,valid:v.ok,why:v.why||''});
+  requestedVideoBitrate:VCFG.vbr,averageBitrate:v.dur?Math.round(res.blob.size*8/v.dur):0,audioBitrate:res.audio?VCFG.abr:0,codec:res.codec,mime:res.blob.type,chunks:res.chunks,blobBytes:res.blob.size,audioContext:ac&&ac.state,track:(MUSIC[S.music]||{}).n,trackSeconds:A.track?+A.track.duration.toFixed(2):'synth',recAudioTracks:res.aTracks,audioSeconds:au.dur,audioPeak:au.peak,poster:!!cardBlob,valid:v.ok,why:v.why||''});
+ if(DEV)console.info('recording support',{webcodecs:!!sup,mediaRecorderMime:pickMime(),ua:navigator.userAgent});
  if(!v.ok)throw new Error('video check failed: '+v.why);
  vidExt=res.blob.type==='video/mp4'?'mp4':'webm';return res.blob}
 
+/* one video frame at video time vt: the finished card first, dissolving straight into the animation (no fade from black) */
+function videoFrame(x,VW,VH,vt,A,endCard){const I=VCFG.intro,t=Math.max(0,vt-I);
+ if(vt<I){x.globalAlpha=1;x.drawImage(endCard,0,0);return t}
+ drawOut(x,VW,VH,Math.min(t,A.END),A,{nofade:1});const k=1-(vt-I)/VCFG.blend;if(k>0){x.save();x.globalAlpha=k*k*(3-2*k);x.drawImage(endCard,0,0);x.restore()}return t}
+function endCardFor(A,VW,VH){const c=canvas(VW,VH);drawOut(c.getContext('2d'),VW,VH,A.END,A);return c}
 /* the soundtrack: the same score() as before, rendered faster than real time into a buffer */
-async function renderScore(A,ch){const off=new OfflineAudioContext(ch,Math.ceil(A.END*VCFG.rate),VCFG.rate),bus=off.createGain();bus.gain.value=.6;bus.connect(off.destination);
- const real=ac;ac=off;try{score(bus,0,A)}finally{ac=real} // score() builds its nodes on the global context
+async function renderScore(A,ch){const off=new OfflineAudioContext(ch,Math.ceil((A.END+VCFG.intro)*VCFG.rate),VCFG.rate),bus=off.createGain();bus.gain.value=.6;bus.connect(off.destination);
+ const real=ac;ac=off;try{score(bus,VCFG.intro,A)}finally{ac=real} // music starts with the animation, after the intro card // score() builds its nodes on the global context
  return off.startRendering()}
 
 async function makeVideoWC(A,onP,VW,VH,sup){
- const N=Math.round(A.END*VCFG.fps),dur=1e6/VCFG.fps,ach=sup.audio.numberOfChannels;
+ const N=Math.round((A.END+VCFG.intro)*VCFG.fps),dur=1e6/VCFG.fps,ach=sup.audio.numberOfChannels;
  const target=new Mp4Muxer.ArrayBufferTarget();
  const muxer=new Mp4Muxer.Muxer({target,fastStart:'in-memory',firstTimestampBehavior:'offset',
   video:{codec:'avc',width:VW,height:VH,frameRate:VCFG.fps},audio:{codec:'aac',numberOfChannels:ach,sampleRate:VCFG.rate}});
@@ -44,30 +59,41 @@ async function makeVideoWC(A,onP,VW,VH,sup){
  for(let i=0;i<total;i+=step){const n=Math.min(step,total-i),data=new Float32Array(n*ach);for(let c=0;c<ach;c++)data.set(buf.getChannelData(c).subarray(i,i+n),c*n);
   const ad=new AudioData({format:'f32-planar',sampleRate:VCFG.rate,numberOfFrames:n,numberOfChannels:ach,timestamp:Math.round(i*1e6/VCFG.rate),data});aenc.encode(ad);ad.close()}
  // every frame at its exact time; wait whenever the encoder falls behind
- const c=canvas(VW,VH),x=c.getContext('2d',{alpha:false});
- for(let i=0;i<N;i++){if(err)throw err;const t=i/VCFG.fps;drawOut(x,VW,VH,t,A);
+ const c=canvas(VW,VH),x=c.getContext('2d',{alpha:false}),endCard=endCardFor(A,VW,VH);
+ for(let i=0;i<N;i++){if(err)throw err;const t=videoFrame(x,VW,VH,i/VCFG.fps,A,endCard);
   const fr=new VideoFrame(c,{timestamp:Math.round(i*dur),duration:Math.round(dur)});venc.encode(fr,{keyFrame:i%VCFG.gop===0});fr.close();
   if(venc.encodeQueueSize>3)await new Promise(r=>venc.addEventListener('dequeue',r,{once:true}));
   if(i%3===0){onP(i/N,t);await new Promise(r=>setTimeout(r,0))}} // let the progress screen update
  onP(1,A.END,'wrap');
  await venc.flush();await aenc.flush();venc.close();aenc.close();if(err)throw err;
- muxer.finalize();c.width=c.height=1;
- return{path:'webcodecs',blob:new Blob([target.buffer],{type:'video/mp4'}),frames:N,chunks:vChunks+aChunks,codec:sup.video.codec+' + '+sup.audio.codec,audio:true}}
+ muxer.finalize();c.width=c.height=endCard.width=endCard.height=1;
+ return{path:'webcodecs',blob:new Blob([target.buffer],{type:'video/mp4'}),frames:N,chunks:vChunks+aChunks,codec:sup.video.codec+' + '+sup.audio.codec,audio:true,aTracks:1}}
 
 /* fallback: real-time MediaRecorder, for browsers without WebCodecs */
 async function makeVideoMR(A,onP,VW,VH){
  const mime=pickMime(),c=canvas(VW,VH);if(!mime||!c.captureStream)throw new Error('norec');
- const x=c.getContext('2d');drawOut(x,VW,VH,0,A);
- const vs=c.captureStream(VCFG.fps);let stream=vs,bus=null,dest=null;bgmHoldOn();
- if(ensureAC()){dest=ac.createMediaStreamDestination();bus=ac.createGain();bus.gain.value=.6;bus.connect(dest);score(bus,ac.currentTime+.05,A);stream=new MediaStream([...vs.getVideoTracks(),...dest.stream.getAudioTracks()])}
- const opts={mimeType:mime,videoBitsPerSecond:VCFG.vbr};if(bus)opts.audioBitsPerSecond=VCFG.abr;
+ const x=c.getContext('2d'),endCard=endCardFor(A,VW,VH);x.drawImage(endCard,0,0);
+ // the greeting soundtrack goes to its own recording destination (never the website music, never the microphone)
+ if(!(await audioRunning()))throw new Error('audio-locked'); // Safari: tapping Try Again resumes it inside a gesture
+ const vs=c.captureStream(VCFG.fps),dest=ac.createMediaStreamDestination(),bus=ac.createGain();bus.gain.value=.6;bus.connect(dest);
+ const aTracks=dest.stream.getAudioTracks();if(!aTracks.length)throw new Error('no audio track');
+ const stream=new MediaStream([...vs.getVideoTracks(),...aTracks]);bgmHoldOn();
+ const opts={mimeType:mime,videoBitsPerSecond:VCFG.vbr,audioBitsPerSecond:VCFG.abr};
  const rec=new MediaRecorder(stream,opts),chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
- const done=new Promise(r=>rec.onstop=r);rec.start(1000);const t0=performance.now();
- try{await new Promise(res=>{const f=()=>{const t=(performance.now()-t0)/1000;drawOut(x,VW,VH,Math.min(t,A.END),A);onP(t/A.END,t);t<A.END+.15?requestAnimationFrame(f):res()};f()})}
- finally{onP(1,A.END,'wrap');if(rec.state!=='inactive')rec.stop();await done;stream.getTracks().forEach(tr=>tr.stop());vs.getTracks().forEach(tr=>tr.stop());if(bus)setTimeout(()=>{try{bus.disconnect()}catch(e){}},600);bgmHoldOff()}
+ const done=new Promise(r=>rec.onstop=r);rec.start(1000);const t0=performance.now(),D=A.END+VCFG.intro;
+ score(bus,ac.currentTime+.03+VCFG.intro,A); // music starts with the animation, after the intro card
+ try{await new Promise(res=>{const f=()=>{const vt=(performance.now()-t0)/1000,t=videoFrame(x,VW,VH,Math.min(vt,D),A,endCard);onP(vt/D,t);vt<D+.15?requestAnimationFrame(f):res()};f()})}
+ finally{onP(1,A.END,'wrap');if(rec.state!=='inactive')rec.stop();await done;stream.getTracks().forEach(tr=>tr.stop());vs.getTracks().forEach(tr=>tr.stop());setTimeout(()=>{try{bus.disconnect()}catch(e){}},600);bgmHoldOff()}
  if(!chunks.length)throw new Error('empty');
- return{path:'mediarecorder',blob:new Blob(chunks,{type:mime.split(';')[0]}),chunks:chunks.length,codec:mime,audio:!!bus}}
+ return{path:'mediarecorder',blob:new Blob(chunks,{type:mime.split(';')[0]}),chunks:chunks.length,codec:mime,audio:true,aTracks:aTracks.length}}
 
+/* decode the finished file's own audio and confirm the soundtrack is really in it (present, long enough, not silent) */
+async function checkAudio(blob,A){const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OAC)return{ok:true,why:'not checkable',dur:'n/a',peak:'n/a'};
+ try{const buf=await blob.arrayBuffer(),ctx=new OAC(1,1,44100);
+  const ab=await new Promise((ok,no)=>{const p=ctx.decodeAudioData(buf,ok,no);if(p&&p.then)p.then(ok,no)});
+  const d=ab.getChannelData(0);let pk=0;for(let i=0;i<d.length;i+=37){const v=Math.abs(d[i]);if(v>pk)pk=v}
+  const r={dur:+ab.duration.toFixed(2),peak:+pk.toFixed(3)};r.ok=ab.duration>=A.END-1&&pk>.003;r.why=r.ok?'':(pk<=.003?'silent':'too short ('+r.dur+'s)');return r}
+ catch(e){return{ok:false,why:'no audio track',dur:0,peak:0}}}
 /* load the finished file in a throwaway <video> and confirm it is a whole, playable greeting */
 function checkVideo(blob,A,W,H){return new Promise(ok=>{if(!blob||!blob.size)return ok({ok:false,why:'empty',dur:0,w:0,h:0});
  const u=URL.createObjectURL(blob),v=document.createElement('video');v.muted=true;v.preload='metadata';let fin=false;
@@ -77,18 +103,9 @@ function checkVideo(blob,A,W,H){return new Promise(ok=>{if(!blob||!blob.size)ret
  v.onerror=()=>end('cannot be played');setTimeout(()=>end('timed out'),8000);v.src=u})}
 
 /* ---------- share ---------- */
-const b64e=s=>{const b=new TextEncoder().encode(s);let t='';b.forEach(c=>t+=String.fromCharCode(c));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 const baseURL=()=>CONFIG.site||location.href.split(/[?#]/)[0];
-const shareLink=()=>baseURL()+'?w='+b64e(JSON.stringify({t:S.tree,p:S.top,o:S.orn,l:S.li.map(L=>[L.c,L.p.flat()]),a:S.to,f:S.from,m:S.msg,g:S.lang,k:S.bg,u:S.music}));
-/* localized share caption with the campaign link (the site's own address, never the personal greeting link) */
+/* localized share caption; its link is the campaign site itself (the configured site, else the current address) */
 const campaignURL=()=>baseURL();
 const shareText=()=>(LANG[S.lang]||LANG.en).share.replace('{websiteUrl}',campaignURL());
-function readShared(){try{const q=new URLSearchParams(location.search).get('w');if(!q)return null;const d=JSON.parse(b64d(q)),int=(v,n)=>Math.max(0,Math.min(n-1,v|0)),num=(v,m)=>Math.max(0,Math.min(m,+v||0)),str=(v,n)=>String(v||'').slice(0,n);
- let left=MAXB;const li=(Array.isArray(d.l)?d.l:[]).slice(0,40).map(L=>{const f=Array.isArray(L[1])?L[1]:[],p=[];for(let i=0;i+1<f.length&&left>0;i+=2,left--)p.push([num(f[i],400),num(f[i+1],500)]);return{c:int(L[0],SCH.length),p}}).filter(L=>L.p.length);
- return{tree:int(d.t,TREES.length),top:int(d.p,TOPS.length),orn:(Array.isArray(d.o)?d.o:[]).slice(0,MAXO).map(o=>[int(o[0],TYPES.length),int(o[1],COLORS.length),num(o[2],400),num(o[3],500)]),li,to:str(d.a,30),from:str(d.f,30),msg:str(d.m,640),lang:LANG[d.g]?d.g:'en',bg:Number.isInteger(d.k)&&d.k>=0&&d.k<THEMES.length-1?d.k:0,music:Number.isInteger(d.u)&&d.u>=0&&d.u<MUSIC.length?d.u:0}}catch(e){return null}}
-async function sendFile(blob,name){const f=new File([blob],name,{type:blob.type});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText()});return}catch(e){if(e.name==='AbortError')return}}
- saveFile(blob,name)}
-function saveFile(blob,name,msg){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast(msg||'Saved to your device')}
+function saveFile(blob,name,msg){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000);toast(msg||'Saved to your device')} // keep the link alive: some browsers ask before downloading
 

@@ -1,7 +1,7 @@
 /* ================= Desktop presentation layer =================
    Active only on large landscape screens: (min-width:1024px) and (orientation:landscape).
    It adds html.desktop-mode (all of css/desktop.css is scoped to it) and a few desktop-only extras:
-   a QR "use your phone" card, a live greeting preview beside the wish form, and website-link sharing.
+   a QR "use your phone" card and a live greeting preview beside the wish form.
    It reuses the app's own state and functions (S, step, go, buildAssets, drawOut, shareText, campaignURL…);
    nothing here changes mobile, and switching modes never reloads or resets the greeting. */
 (()=>{
@@ -41,10 +41,6 @@ mBtn.onclick=e=>{e.stopPropagation();setPop(mPop.hidden)};
 $('#dMobX').onclick=()=>setPop(false);
 document.addEventListener('click',e=>{if(!mPop.hidden&&!e.target.closest('#dMobPop'))setPop(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!mPop.hidden)setPop(false)});
-
-/* ---------- website-link sharing (desktop browsers often cannot share files) ---------- */
-$('#dWaLink').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank','noopener');
-$('#dCopySite').onclick=async()=>{if(await copyText(campaignURL()))toast('Website link copied');else toast('Could not copy the link')};
 
 /* ---------- switch modes (on load, resize, rotation) ---------- */
 function apply(on){const was=isDesk();root.classList.toggle('desktop-mode',on);if(was!==on)dispatchEvent(new Event('resize')); // let the welcome screen re-frame its background

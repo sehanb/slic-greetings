@@ -13,7 +13,7 @@ let fitT;new ResizeObserver(()=>{clearTimeout(fitT);fitT=setTimeout(fitCard,60)}
 function setShareTheme(){document.body.classList.toggle('lite-bg',!!(CA&&CA.th.light))}
 
 /* enable only what exists */
-function markAvail(){$('#vidSave').disabled=!vidBlob||busy;$('#imgSave').disabled=!cardBlob||busy;
+function markAvail(){$('#vidSave').disabled=!vidBlob||busy;$('#imgSave').disabled=!cardBlob||busy;if(typeof mediaFile==='function'){if(vidBlob)mediaFile('vid');if(cardBlob)mediaFile('img')} // files ready before any tap
  document.querySelectorAll('#soc button').forEach(b=>b.disabled=busy||!(vidBlob||cardBlob))}
 
 /* ---------- player: tap to play / pause, sound toggle, replay, progress ---------- */
@@ -65,9 +65,35 @@ async function shareMedia(kind,app){const m=fileOf(kind);if(!m)return;const name
  saveFile(m.blob,m.name,name?`Saved. Open ${name} and attach the ${kind==='vid'?'video':'image'}.`:'Saved to your device')}
 
 /* ---------- save, copy link, edit, new tree ---------- */
-$('#vidSave').onclick=()=>vidBlob&&saveFile(vidBlob,'SLIC-Christmas-Greeting-2026.'+vidExt);
-$('#imgSave').onclick=()=>cardBlob&&saveFile(cardBlob,'SLIC-Christmas-Greeting-2026.jpg');
+/* ---------- Save Image / Save Video ----------
+   iPhone/iPad: a plain download can only reach the Files app (and Safari's "Download?" prompt broke when the
+   temporary link expired), so Save opens the system share sheet with just the file; "Save Image"/"Save Video"
+   there puts it in Photos. Android and desktop keep the normal download. The same finished files are used everywhere. */
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform||navigator.userAgent)&&navigator.maxTouchPoints>1); // iPadOS reports itself as a Mac
+const FILES=new WeakMap(); // one File per finished blob, made once, so the tap goes straight to share()
+function mediaFile(kind){const m=fileOf(kind);if(!m)return null;let f=FILES.get(m.blob);
+ if(!f){f=new File([m.blob],m.name,{type:m.blob.type||(kind==='vid'?'video/mp4':'image/jpeg')});FILES.set(m.blob,f)}return f}
+function canShareFile(f){try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}}
+function saveMedia(kind){const f=mediaFile(kind);if(!f||!f.size)return;const what=kind==='vid'?'Video':'Image';
+ if(isIOS&&canShareFile(f)){
+  toast(`Select Save ${what} to add your greeting to Photos.`);
+  navigator.share({files:[f]}) // file only: no caption or link when saving to the gallery
+   .catch(e=>{if(e&&e.name==='AbortError')return; // cancelled: nothing else happens
+    iosFallback(kind,f)});
+  return}
+ if(isIOS){iosFallback(kind,f);return}
+ saveFile(f,f.name)}
+/* iOS without file sharing (or if it failed): keep the file via download (Files) and say how to move it to Photos;
+   for an image, also show it full size so touch-and-hold > "Save to Photos" works */
+function iosFallback(kind,f){saveFile(f,f.name,'Open the downloaded greeting in Files, tap Share and select Save '+(kind==='vid'?'Video':'Image')+'.');
+ if(kind==='img')showImage(f)}
+let imgView=null;
+function showImage(blob){if(!imgView){imgView=document.createElement('div');imgView.className='img-view';imgView.setAttribute('role','dialog');imgView.setAttribute('aria-label','Your greeting image');
+  imgView.innerHTML='<p>Touch and hold the image, then choose <b>Save to Photos</b>.</p><img alt="Your Christmas greeting"><button type="button" class="iv-x">Done</button>';
+  imgView.querySelector('.iv-x').onclick=()=>{const im=imgView.querySelector('img');URL.revokeObjectURL(im.src);im.removeAttribute('src');imgView.hidden=true};document.body.appendChild(imgView)}
+ const im=imgView.querySelector('img');if(im.src)URL.revokeObjectURL(im.src);im.src=URL.createObjectURL(blob);imgView.hidden=false}
+$('#vidSave').onclick=()=>saveMedia('vid');
+$('#imgSave').onclick=()=>saveMedia('img');
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}
  try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
 $('#pkCap').onclick=async()=>{if(await copyText(shareText()))toast('Caption copied');else toast('Could not copy the caption')};
-$('#copyLink').onclick=async()=>{if(await copyText(shareLink()))toast('Link copied');else toast('Could not copy the link')};

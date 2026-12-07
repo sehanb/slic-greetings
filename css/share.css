@@ -13,9 +13,6 @@
 #s3 .actions{margin-top:8px}
 #s3 .actions button{border-radius:14px;min-height:44px;font-size:14px}
 .warn{font-size:12.5px;color:#f3d49a;background:#f7c95c14;border:1px solid #f7c95c33;border-radius:12px;padding:8px 10px;margin:10px 0 0;line-height:1.4}
-/* received */
-.rbar{flex:none;display:flex;justify-content:center;padding:10px 16px calc(14px + var(--sb))}
-#rCv{cursor:pointer}
 /* misc */
 #ghost{position:fixed;left:0;top:0;width:64px;height:64px;pointer-events:none;z-index:20;display:none;filter:drop-shadow(0 8px 12px #000a)}
 .toast{position:fixed;left:50%;top:calc(60px + var(--st));transform:translate(-50%,-20px);opacity:0;background:var(--gold);color:#2b1d00;font-weight:800;padding:10px 18px;border-radius:999px;z-index:30;transition:.3s;pointer-events:none;max-width:92vw;text-align:center;font-size:14px}
@@ -42,9 +39,5 @@
  #vStudio .sheet{width:430px;max-height:none;margin:0 16px 16px 0;border-radius:26px;border:1px solid var(--line)}
  .tray{flex-wrap:wrap;overflow:visible}
  .bgs{flex-wrap:wrap;overflow:visible}
- .rbar .big{max-width:420px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* greeting receivers (opened from a shared link) see the Colombo night skyline behind the card */
-body:not(.home):not(.studio){background:#061a26 url(../assets/home.jpg) center 70%/cover no-repeat}
-body:not(.home):not(.studio) #vRecv .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 120% 90% at 50% 50%,rgba(6,26,38,.15),rgba(6,26,38,.6))}

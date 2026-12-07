@@ -38,6 +38,6 @@ function genClose(){const g=G.el;clearTimeout(G.busyT);g.hidden=true;g.classList
 /* failure: a calm message with the actions that make sense; everything the customer chose is kept */
 function genFail(){const g=G.el;g.classList.remove('ind','done');g.classList.add('err');$('#gTxt').hidden=true;$('#gErr').hidden=false;
  $('#gImgGo').hidden=!(cardBlob&&CA);setTimeout(()=>$('#gTry').focus(),50)}
-$('#gTry').onclick=async()=>{if(busy)return;if(CA&&cardBlob&&await canMakeVideo(CA.fmt)){genOpen();genCard(cardBlob);genVideo()}else createGreeting()};
+$('#gTry').onclick=async()=>{if(busy)return;unlockAudio();if(CA&&cardBlob&&await canMakeVideo(CA.fmt)){genOpen();genCard(cardBlob);genVideo()}else createGreeting()};
 $('#gImgGo').onclick=()=>{genClose();go(SHARE);playPreview($('#pv'),CA,still?CA.END:0)};
 $('#gBack').onclick=()=>{genClose();go(2)};

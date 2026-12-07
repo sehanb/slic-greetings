@@ -109,7 +109,7 @@ function drawScene(x,W,H,t,A,o={}){
  for(let i=0;i<(lite?35:A.dust.length);i++){const p=A.dust[i],py=300+((p.y*1100-t*p.v*30)%1100+1100)%1100,px=40+p.x*1000+Math.sin(t+p.p)*18,a=(.2+.3*Math.sin(t*1.5+p.p))*R(1,2.5);if(px>P.px&&px<P.px+P.pw&&py>P.py-10&&py<P.py+P.ph)continue;if((th.fx==='toy'&&i%3===0)||((th.fx==='ice'||th.fx==='pearl')&&i%2===0))flare(x,px,py,p.r*3,a*1.4);else spr(x,p.c,px,py,p.r*2.2,a)}
  x.globalCompositeOperation='source-over';
  snow(half,lite?Math.floor((A.flakes.length+half)/2):A.flakes.length,true);
- const fade=nb?0:1-ease(clamp(t/1.3));if(fade>0){x.globalAlpha=fade;x.fillStyle='#000';x.fillRect(0,0,1080,1920)}
+ const fade=nb||o.nofade?0:1-ease(clamp(t/1.3));if(fade>0){x.globalAlpha=fade;x.fillStyle='#000';x.fillRect(0,0,1080,1920)}
  x.restore();
 }
 /* The tree, its lights, decorations and topper on the card timeline (1.5 s reveal · 3.5 decorations · 5 lights · 6.2 starburst).
@@ -201,7 +201,7 @@ function drawOut(x,W,H,t,A,o){if(A.fmt!=='45')return drawScene(x,W,H,t,A,o);
   // snow drifting over the side areas too, so the whole post feels alive
   const th=A.th,amb=clamp((t-.2)/1.4);if(th.snow[2]){x.fillStyle=th.snow[0];for(const f of A.flakes){const py=((f.y+f.v*t)%1960-20)*k,px=f.x/1080*W+Math.sin(t*.9+f.p)*24*k;if(px>ox&&px<ox+cw)continue;x.globalAlpha=th.snow[1]*(.45+f.r*.1)*amb;x.beginPath();x.arc(px,py,f.r*k,0,7);x.fill()}}
   x.translate(ox,0);drawScene(x,cw,H,t,A,{...o,noBg:1});x.setTransform(x.getTransform().translate(-ox,0));
-  const fade=1-ease(clamp(t/1.3));if(fade>0){x.globalAlpha=fade;x.fillStyle='#000';x.fillRect(0,0,W,H)}x.restore();return}
+  const fade=o&&o.nofade?0:1-ease(clamp(t/1.3));if(fade>0){x.globalAlpha=fade;x.fillStyle='#000';x.fillRect(0,0,W,H)}x.restore();return}
  const cw=H*9/16,ox=(W-cw)/2;x.save();x.drawImage(sideFill(A),0,0,W,H);
  // a soft shadow where the card meets the extension, so the two blend rather than butt together
  for(const [a,b] of [[ox,ox-W*.06],[ox+cw,ox+cw+W*.06]]){const g=x.createLinearGradient(a,0,b,0);g.addColorStop(0,A.th.light?'rgba(120,100,60,.22)':'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(Math.min(a,b),0,Math.abs(b-a),H)}
