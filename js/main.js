@@ -34,7 +34,7 @@ async function genVideo(){if(busy||!CA)return;busy=true;lock(true);stopPreview()
    genStage(t<5?'Bringing your greeting to life…':t<9?'Adding your personal wish…':'Adding the festive magic…',5+91*clamp(p))});
   vidURL=URL.createObjectURL(vidBlob);const v=$('#vid');if(cardBlob){if(posterURL)URL.revokeObjectURL(posterURL);posterURL=URL.createObjectURL(cardBlob);v.poster=posterURL} /* the finished greeting image until playback starts */setPre(true);v.src=vidURL;$('#pv').hidden=true;
   note(vidExt==='mp4'?'':'This browser saved the video as WebM, which WhatsApp may not accept. For an MP4 video, use Chrome, Edge or Safari.')}
- catch(e){console.error(e);vidBlob=null;busy=false;lock(false);genFail();return}
+ catch(e){console.error(e);vidBlob=null;busy=false;lock(false);genFail();if(DEV)toast('Video error: '+(e&&e.message||e));return}
  busy=false;lock(false);go(SHARE);await genDone();playWithSound($('#vid'))}
 $('#again').onclick=()=>{if((S.orn.length||S.li.length)&&!confirm('Start a new tree? Your current greeting will be cleared.'))return;S=blank();hist=[];cheered=false;CA=null;cardBlob=null;msgEl.value='';$('#to').value='';$('#from').value='';count();marks.forEach(m=>m());resetVideo();render();setTab(0);go(0)};
 function show(id){document.body.classList.toggle('home',id==='#vIntro');document.body.classList.toggle('studio',id==='#vStudio');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on','#'+v.id===id))}

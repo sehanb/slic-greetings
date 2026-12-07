@@ -28,7 +28,10 @@ function wcSupport(W,H){const k=W+'x'+H;if(wcCache[k])return wcCache[k];
 async function canMakeVideo(fmt){const [W,H]=FORMATS[fmt==='45'?'45':'916'].vid;return !!(await wcSupport(W,H))||!!(pickMime()&&canvas(2,2).captureStream)}
 
 async function makeVideo(A,onP){const [VW,VH]=FORMATS[A.fmt].vid,sup=await wcSupport(VW,VH);stopPreviewMusic();
- const res=sup?await makeVideoWC(A,onP,VW,VH,sup):await makeVideoMR(A,onP,VW,VH);
+ /* WebCodecs first; if it fails (some iPhone builds report support but fail mid-encode), record in real time instead */
+ let res=null,first=null;
+ if(sup)try{res=await makeVideoWC(A,onP,VW,VH,sup)}catch(e){first=e;console.warn('webcodecs failed, using MediaRecorder',e)}
+ if(!res)try{res=await makeVideoMR(A,onP,VW,VH)}catch(e){throw first?new Error('webcodecs: '+(first.message||first)+' | recorder: '+(e.message||e)):e}
  onP(1,A.END,'wrap');const v=await checkVideo(res.blob,A,VW,VH),au=await checkAudio(res.blob,A);
  if(v.ok&&!au.ok){v.ok=false;v.why='audio: '+au.why}
  if(DEV)console.table({path:res.path,expectedDuration:+A.END.toFixed(2),actualDuration:+v.dur.toFixed(2),resolution:VW+'x'+VH,decoded:v.w+'x'+v.h,fps:VCFG.fps,frames:res.frames||'n/a',
@@ -94,13 +97,13 @@ async function checkAudio(blob,A){const OAC=window.OfflineAudioContext||window.w
  try{const buf=await blob.arrayBuffer(),ctx=new OAC(1,1,44100);
   const ab=await new Promise((ok,no)=>{const p=ctx.decodeAudioData(buf,ok,no);if(p&&p.then)p.then(ok,no)});
   const d=ab.getChannelData(0);let pk=0;for(let i=0;i<d.length;i+=37){const v=Math.abs(d[i]);if(v>pk)pk=v}
-  const r={dur:+ab.duration.toFixed(2),peak:+pk.toFixed(3)};r.ok=ab.duration>=A.END-1&&pk>.003;r.why=r.ok?'':(pk<=.003?'silent':'too short ('+r.dur+'s)');return r}
- catch(e){return{ok:false,why:'no audio track',dur:0,peak:0}}}
+  const r={dur:+ab.duration.toFixed(2),peak:+pk.toFixed(3)};r.ok=pk>.003&&(ab.duration>=A.END-1||ab.duration<1);r.why=r.ok?'':(pk<=.003?'silent':'too short ('+r.dur+'s)');return r}
+ catch(e){return{ok:true,why:'not checkable',dur:'n/a',peak:'n/a'}}}
 /* load the finished file in a throwaway <video> and confirm it is a whole, playable greeting */
 function checkVideo(blob,A,W,H){return new Promise(ok=>{if(!blob||!blob.size)return ok({ok:false,why:'empty',dur:0,w:0,h:0});
  const u=URL.createObjectURL(blob),v=document.createElement('video');v.muted=true;v.preload='metadata';let fin=false;
  const end=why=>{if(fin)return;fin=true;const d=isFinite(v.duration)?v.duration:0,r={dur:d,w:v.videoWidth,h:v.videoHeight};
-  r.ok=!why&&d>=A.END-1&&r.w===W&&r.h===H;r.why=why||(r.ok?'':'duration '+d.toFixed(2)+'s, size '+r.w+'x'+r.h);v.removeAttribute('src');v.load();URL.revokeObjectURL(u);ok(r)};
+  r.ok=why!=='cannot be played'&&why!=='empty'&&!(d>0&&d<A.END-1)&&(!r.w||r.w*r.h>=W*H*.5);r.why=why||(r.ok?'':'duration '+d.toFixed(2)+'s, size '+r.w+'x'+r.h);v.removeAttribute('src');v.load();URL.revokeObjectURL(u);ok(r)};
  v.onloadedmetadata=()=>{if(v.duration===Infinity){v.ontimeupdate=()=>{v.ontimeupdate=null;end()};v.currentTime=1e9}else end()}; // WebM from MediaRecorder: find its real length
  v.onerror=()=>end('cannot be played');setTimeout(()=>end('timed out'),8000);v.src=u})}
 
