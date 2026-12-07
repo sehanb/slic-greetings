@@ -5,8 +5,9 @@
    Why not MediaRecorder: in Chrome it writes a fragmented MP4 with no overall duration and no index.
    Our own player coped, but WhatsApp read it as a ~1 second clip. MediaRecorder is kept only as a
    fallback for browsers without WebCodecs (older Safari writes a normal MP4 there). */
-const VCFG={fps:24,vbr:1.5e6,abr:96e3,rate:48000,gop:48,intro:.6,blend:.5};
-/* intro: the finished greeting is the first frame (gallery/WhatsApp thumbnails use it), then it dissolves into the animation */
+const VCFG={fps:24,vbr:1.5e6,abr:96e3,rate:48000,gop:48,intro:.45,blend:.5,introShade:.18};
+/* intro: the finished greeting, slightly darkened, is the first frame (gallery/WhatsApp thumbnails use it), then it dissolves
+   into the animation at full brightness. No play icon or badge is drawn into the video; apps add their own. */
 const DEV=/^(localhost|127\.|192\.168\.)/.test(location.hostname)||/[?&]debug\b/.test(location.search);
 /* Recording formats, all with an audio codec. (The old list fell back to 'video/mp4;codecs=avc1', a video-only
    format: Safari then recorded no soundtrack at all.) Plain 'video/mp4' lets the browser add its default AAC track. */
@@ -38,8 +39,9 @@ async function makeVideo(A,onP){const [VW,VH]=FORMATS[A.fmt].vid,sup=await wcSup
 
 /* one video frame at video time vt: the finished card first, dissolving straight into the animation (no fade from black) */
 function videoFrame(x,VW,VH,vt,A,endCard){const I=VCFG.intro,t=Math.max(0,vt-I);
- if(vt<I){x.globalAlpha=1;x.drawImage(endCard,0,0);return t}
- drawOut(x,VW,VH,Math.min(t,A.END),A,{nofade:1});const k=1-(vt-I)/VCFG.blend;if(k>0){x.save();x.globalAlpha=k*k*(3-2*k);x.drawImage(endCard,0,0);x.restore()}return t}
+ const card=a=>{x.globalAlpha=a;x.drawImage(endCard,0,0);x.globalAlpha=a*VCFG.introShade;x.fillStyle='#000';x.fillRect(0,0,VW,VH);x.globalAlpha=1};
+ if(vt<I){card(1);return t}
+ drawOut(x,VW,VH,Math.min(t,A.END),A,{nofade:1});const k=1-(vt-I)/VCFG.blend;if(k>0){x.save();card(k*k*(3-2*k));x.restore()}return t}
 function endCardFor(A,VW,VH){const c=canvas(VW,VH);drawOut(c.getContext('2d'),VW,VH,A.END,A);return c}
 /* the soundtrack: the same score() as before, rendered faster than real time into a buffer */
 async function renderScore(A,ch){const off=new OfflineAudioContext(ch,Math.ceil((A.END+VCFG.intro)*VCFG.rate),VCFG.rate),bus=off.createGain();bus.gain.value=.6;bus.connect(off.destination);

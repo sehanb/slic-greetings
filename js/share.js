@@ -18,6 +18,11 @@ function markAvail(){$('#vidSave').disabled=!vidBlob||busy;$('#imgSave').disable
 
 /* ---------- player: tap to play / pause, sound toggle, replay, progress ---------- */
 const vid=$('#vid'),vctl=$('#vctl');let ctlT;
+/* poster state (before the first playback): soft blur + shade, a play button and the duration; cleared once it plays */
+function setPre(on){$('#vbox').classList.toggle('pre',!!on)}
+vid.addEventListener('playing',()=>setPre(false));
+vid.addEventListener('loadedmetadata',()=>{const d=vid.duration;$('#vDur').textContent=isFinite(d)&&d>0?'0:'+String(Math.round(d)).padStart(2,'0'):''});
+$('#vPre').addEventListener('click',e=>{e.stopPropagation();if(bgmOn)vid.muted=false;vid.play().catch(()=>{vid.muted=true;vid.play().catch(()=>{})});showCtl()});
 function showCtl(ms=2600){vctl.classList.add('on');clearTimeout(ctlT);if(!vid.paused)ctlT=setTimeout(()=>vctl.classList.remove('on'),ms)}
 function syncVid(){vctl.classList.toggle('paused',vid.paused);vctl.classList.toggle('muted',vid.muted);$('#vMute').setAttribute('aria-label',vid.muted?'Sound on':'Sound off');
  holdForVideo(step===SHARE&&!vid.paused&&!vid.muted)} // the site music pauses while the video's own soundtrack plays

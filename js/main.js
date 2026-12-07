@@ -14,7 +14,7 @@ $('#toWish').onclick=()=>{if(!S.msg){S.msg=LANG[S.lang].p[0];msgEl.value=S.msg;c
 $('#back1').onclick=()=>go(1);$('#back2').onclick=()=>go(2);
 let noteMsg='';function note(m){noteMsg=m||''}
 let posterURL='';
-function resetVideo(){vidBlob=null;if(vidURL)URL.revokeObjectURL(vidURL);vidURL='';const v=$('#vid');v.pause();v.removeAttribute('src');if(posterURL){URL.revokeObjectURL(posterURL);posterURL=''}v.removeAttribute('poster');v.load();$('#vbox').hidden=true;markAvail();note('')}
+function resetVideo(){vidBlob=null;if(vidURL)URL.revokeObjectURL(vidURL);vidURL='';const v=$('#vid');v.pause();v.removeAttribute('src');if(posterURL){URL.revokeObjectURL(posterURL);posterURL=''}v.removeAttribute('poster');setPre(true);v.load();$('#vbox').hidden=true;markAvail();note('')}
 /* Generate: card image, then straight into the full-screen video build, then the video with share options */
 $('#to3').onclick=()=>{if(busy)return;unlockAudio(); /* inside the tap: Safari only records audio from a context started by a gesture */S.msg=msgEl.value.trim();if(!S.msg){toast('Please write or pick a wish');msgEl.focus();return}createGreeting()};
 /* Create: full-screen creation overlay → card image → video → reveal the finished greeting */
@@ -32,7 +32,7 @@ async function genVideo(){if(busy||!CA)return;busy=true;lock(true);stopPreview()
  if($('#gen').hidden)genOpen();genStage('Bringing your greeting to life…',5);
  try{vidBlob=await makeVideo(CA,(p,t,ph)=>{if(ph==='wrap'){genStage('Wrapping your Christmas greeting…',null);return}
    genStage(t<5?'Bringing your greeting to life…':t<9?'Adding your personal wish…':'Adding the festive magic…',5+91*clamp(p))});
-  vidURL=URL.createObjectURL(vidBlob);const v=$('#vid');if(cardBlob){if(posterURL)URL.revokeObjectURL(posterURL);posterURL=URL.createObjectURL(cardBlob);v.poster=posterURL} /* the finished greeting image until playback starts */v.src=vidURL;$('#pv').hidden=true;
+  vidURL=URL.createObjectURL(vidBlob);const v=$('#vid');if(cardBlob){if(posterURL)URL.revokeObjectURL(posterURL);posterURL=URL.createObjectURL(cardBlob);v.poster=posterURL} /* the finished greeting image until playback starts */setPre(true);v.src=vidURL;$('#pv').hidden=true;
   note(vidExt==='mp4'?'':'This browser saved the video as WebM, which WhatsApp may not accept. For an MP4 video, use Chrome, Edge or Safari.')}
  catch(e){console.error(e);vidBlob=null;busy=false;lock(false);genFail();return}
  busy=false;lock(false);go(SHARE);await genDone();playWithSound($('#vid'))}
