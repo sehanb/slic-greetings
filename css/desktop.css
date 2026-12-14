@@ -22,14 +22,13 @@ html.desktop-mode .d-x{position:absolute;top:6px;right:6px;width:30px;height:30p
 
 /* ---------- welcome screen ---------- */
 html.desktop-mode #vIntro .hero{width:100%;max-width:var(--d-max);margin:0 auto;padding-left:var(--d-pad);padding-right:var(--d-pad);box-sizing:border-box}
-html.desktop-mode #vIntro .h1,html.desktop-mode #vIntro h1{font-size:clamp(34px,3.4vw,56px)}
 html.desktop-mode .desktop-mobile-hint{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:min(100%,460px);margin-top:clamp(12px,2.4vh,24px);padding:12px 12px 12px 14px;border-radius:18px;text-align:left;
- background:rgba(4,20,28,.55);border:1px solid rgba(243,207,127,.34);box-shadow:0 0 28px rgba(247,201,92,.08),0 10px 30px rgba(0,0,0,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:dIn .6s 1.4s ease-out both}
-html.desktop-mode .dmh-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(247,201,92,.12);color:var(--gold)}
+ background:#fffdf5db;border:1px solid #c99a3866;box-shadow:0 8px 24px #00566322;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:dIn .6s 1.4s ease-out both}
+html.desktop-mode .dmh-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e8be6540;color:var(--welcome-ink)}
 html.desktop-mode .dmh-ic svg{width:22px;height:22px}
-html.desktop-mode .dmh-tx b{display:block;font-size:14px;color:#f6e3b4}
-html.desktop-mode .dmh-tx p{margin:3px 0 2px;font-size:12.5px;line-height:1.4;color:#d6e2de}
-html.desktop-mode .dmh-tx small{font-size:11.5px;color:var(--mute)}
+html.desktop-mode .dmh-tx b{display:block;font-size:14px;color:var(--welcome-ink)}
+html.desktop-mode .dmh-tx p{margin:3px 0 2px;font-size:12.5px;line-height:1.4;color:#174d54}
+html.desktop-mode .dmh-tx small{font-size:11.5px;color:#174d54}
 html.desktop-mode .dmh-qr{width:84px;height:84px;padding:6px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(243,207,127,.5)}
 html.desktop-mode .dmh-qr svg{display:block;width:100%;height:100%}
 @media (max-height:700px){html.desktop-mode .desktop-mobile-hint .dmh-tx p{display:none}html.desktop-mode .dmh-qr{width:70px;height:70px}}
@@ -84,7 +83,6 @@ html.desktop-mode #s2 .tray{display:grid;grid-template-columns:repeat(2,minmax(0
 html.desktop-mode #s2 .chip{display:block;width:auto;height:78px;padding:10px 12px;font-size:12.5px;line-height:1.38;text-align:left}
 html.desktop-mode #s2 .chip .ct{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 html.desktop-mode #s2 .chip:hover{border-color:rgba(243,207,127,.45)}
-html.desktop-mode #s2 textarea{height:calc(1.5em * 3 + 26px)}
 html.desktop-mode .fmt{min-height:70px}
 
 /* share: big greeting beside a compact sharing panel */
@@ -122,14 +120,14 @@ html.desktop-mode .g-head{padding-left:var(--d-pad)}
  html.desktop-mode body.wish .wf{padding-top:14px}
  html.desktop-mode body.wish .wf-sec{margin-top:clamp(8px,1.5vh,16px)}
  html.desktop-mode body.wish #s2 input{height:44px;padding:8px 12px}
- html.desktop-mode body.wish #s2 textarea{height:calc(1.5em * 2.6 + 22px)}
+
  html.desktop-mode body.wish .fmt{min-height:62px;padding:8px 26px 8px 10px}
  html.desktop-mode body.wish .fmt small{font-size:11px}
  html.desktop-mode body.wish .wf-bar{padding:10px 24px 14px}
  html.desktop-mode body.wish .wf-bar #back1,html.desktop-mode body.wish .gen-btn{min-height:48px}
 }
 @media (min-width:1024px) and (orientation:landscape) and (min-height:860px){
- html.desktop-mode body.wish #s2 textarea{height:calc(1.5em * 4 + 26px)}
+
  html.desktop-mode #s2 .tray{max-height:calc(2 * 84px + 10px)}html.desktop-mode #s2 .chip{height:84px}
 }
 @media (min-width:1024px) and (orientation:landscape){
@@ -144,7 +142,7 @@ html.desktop-mode .g-head{padding-left:var(--d-pad)}
  html.desktop-mode body.wish .wf-sec{margin-top:8px}
  html.desktop-mode body.wish #s2 input{height:40px}
  html.desktop-mode #s2 .tray{max-height:calc(2 * 62px + 8px)}html.desktop-mode #s2 .chip{height:62px;padding:8px 11px;font-size:12px}
- html.desktop-mode body.wish #s2 textarea{height:calc(1.5em * 2 + 22px)}
+
  html.desktop-mode body.wish .fmt{min-height:50px}html.desktop-mode body.wish .fmt small:not(.ar){display:none}
  html.desktop-mode body.wish .wf-bar{padding:8px 24px 12px}
 }
@@ -156,16 +154,6 @@ html.desktop-mode .g-head{padding-left:var(--d-pad)}
 
 /* ================= desktop backgrounds: welcome + studio ================= */
 @media (min-width:1024px) and (orientation:landscape){
- /* welcome: layer 1 = full-screen blurred copy; layer 3 = the sharper scene (framed in landing.js), feathered on every side */
- html.desktop-mode .hb-blur{filter:blur(30px) brightness(.55) saturate(1.1);transform:scale(1.15)}
- html.desktop-mode .hb-img{
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 38%,#000 52%,#000 86%,transparent 98%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 26%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 38%,#000 52%,#000 86%,transparent 98%);mask-composite:intersect}
- html.desktop-mode .hb-shade{background:
-  linear-gradient(90deg,rgba(2,14,20,.7) 0,rgba(2,14,20,.35) 34%,rgba(2,14,20,0) 58%),
-  radial-gradient(ellipse 120% 100% at 66% 55%,transparent 55%,rgba(2,12,18,.55) 100%),
-  linear-gradient(180deg,rgba(2,14,20,.35),transparent 18%,transparent 82%,rgba(2,14,20,.45))}
-
  /* studio steps: the whole background softly blurred, tinted and vignetted; the tree and panels stay sharp */
  html.desktop-mode body.studio:not(.framed):not(.wish):not(.card) .scene{filter:blur(9px) brightness(.74) saturate(1.08);transform:scale(1.06)}
  html.desktop-mode body.studio:not(.card) .scene::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -194,3 +182,13 @@ html.desktop-mode .g-head{padding-left:var(--d-pad)}
 @keyframes dFlake{to{transform:translate3d(40px,calc(100vh + 60px),0)}}
 @keyframes dBokeh{from{opacity:.35;transform:scale(.9)}to{opacity:.85;transform:scale(1.1)}}
 @media (prefers-reduced-motion:reduce){html.desktop-mode .d-amb{display:none!important}}
+/* predefined wishes: every card shows its whole wish (no clamping, no inner scroll) */
+html.desktop-mode #s2 .tray{display:flex;flex-direction:column;max-height:none;overflow:visible;padding:2px;gap:8px}
+html.desktop-mode #s2 .tray .chip{width:auto;height:auto;padding:12px 16px;font-size:14px;gap:4px}
+html.desktop-mode #s2 .tray .chip .ct{-webkit-line-clamp:unset;display:block}
+html.desktop-mode #s2 .tray .chip:hover{border-color:rgba(243,207,127,.45)}
+html.desktop-mode .pdots{display:none}
+html.desktop-mode .wnav,html.desktop-mode .whint{display:none}
+html.desktop-mode #s2 .tray .chip{align-items:flex-start;text-align:left;min-height:0}html.desktop-mode #s2 .tray .chip .cstar{display:none}
+html.desktop-mode .wcar,html.desktop-mode #s2 .tray{flex:none}html.desktop-mode #s2 .tray .chip{flex:none;min-height:0;padding:12px 16px;font-size:14px;line-height:1.5}html.desktop-mode #s2 .tray[data-lang="si"] .chip,html.desktop-mode #s2 .tray[data-lang="ta"] .chip{font-size:13.5px;line-height:1.6}
+html.desktop-mode #s2 .tray .chip.sel{padding-right:40px}

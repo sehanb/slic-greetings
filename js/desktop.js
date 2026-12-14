@@ -27,7 +27,7 @@ async function renderPreview(){const tok=++pvTok;if(!S.msg)return;let A;
  const off=canvas(cw,ch);drawOut(off.getContext('2d',{alpha:false}),cw,ch,A.END,A); // draw off-screen, then swap in one step (no flicker)
  dpv.width=cw;dpv.height=ch;dpv.style.width=Math.round(w)+'px';dpv.style.height=Math.round(h)+'px';dpv.getContext('2d').drawImage(off,0,0);dpv.classList.add('ready')}
 $('#s2').addEventListener('input',()=>schedulePreview(450));
-$('#s2').addEventListener('click',e=>{if(e.target.closest('#langs,#presets,#fmts'))schedulePreview(150)});
+$('#s2').addEventListener('click',e=>{if(e.target.closest('#langs,#presets,#fmts,.wnav'))schedulePreview(150)});
 let rsT=0;new ResizeObserver(()=>{if(!isDesk())return;clearTimeout(rsT);rsT=setTimeout(()=>{if(step===2)schedulePreview(0);if(step===SHARE)fitCard()},120)}).observe($('#stage'));
 
 /* react to step changes without touching the step logic itself */

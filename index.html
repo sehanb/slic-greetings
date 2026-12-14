@@ -42,11 +42,12 @@
 <link rel="stylesheet" href="css/landing.css">
 <link rel="stylesheet" href="css/wish.css">
 <link rel="stylesheet" href="css/desktop.css">
-<link rel="preload" as="image" href="assets/backgrounds/landing.jpg">
+<link rel="preload" as="image" href="assets/backgrounds/welcome-portrait.jpg" media="(aspect-ratio &lt; 4/5)">
+<link rel="preload" as="image" href="assets/backgrounds/welcome-landscape.jpg" media="(min-aspect-ratio: 4/5)">
 </head><body class="home">
 
 <svg class="hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q70 25 140 50 T280 40 T400 50 V120 H0Z" fill="#cfe2ee" opacity=".18"/><path d="M0 85 Q90 55 190 78 T400 70 V120 H0Z" fill="#dcecf6" opacity=".28"/></svg>
-<div class="homebg" id="homebg" aria-hidden="true"><div class="hb-blur"></div><div class="hb-img" id="hbImg"></div><div class="hb-shade"></div></div>
+<div class="homebg" aria-hidden="true"><div class="hb-img" id="hbImg"></div></div>
 <div class="scene" id="scene" aria-hidden="true"><div class="bgl"></div><div class="bgl"></div></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="d-amb desktop-only" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b></div>
@@ -64,14 +65,14 @@
   <section class="view on" id="vIntro">
     <div class="hero" id="hero">
       <div class="ht">
-        <p class="kick">The Magic of Christmas</p>
-        <p class="script"><span class="mc">Merry Christmas</span><i class="spk k1"></i><i class="spk k2"></i><i class="spk k3"></i></p>
-        <h1><span class="l1">A little magic.</span><span class="l2">A wish from the heart.</span></h1>
-        <p class="lead">Decorate your tree, write a wish and share the magic with someone you love.</p>
+        <p class="kick">THE SEASON OF MAGIC</p>
+        <div class="hero-divider" aria-hidden="true"><i></i></div>
+        <h1 class="script"><span class="mc">Merry Christmas</span><i class="spk k1" aria-hidden="true"></i><i class="spk k2" aria-hidden="true"></i><i class="spk k3" aria-hidden="true"></i></h1>
+        <p class="hero-subline">May joy and love fill your hearts</p>
       </div>
       <div class="hp" id="hp"><canvas id="heroCv" role="img" aria-label="A beautifully decorated Christmas tree"></canvas></div>
       <div class="hc">
-        <button class="cta-gold" id="start"><svg class="wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 11-11"/><path d="M15 4v2M15 10v2M11 8h2M17 8h2"/><path d="M19.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></svg><span>Create Your Christmas Wish</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="cta-festive" id="start"><svg class="wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 11-11"/><path d="M15 4v2M15 10v2M11 8h2M17 8h2"/><path d="M19.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></svg><span>Create Your Christmas Wish</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <p class="tag">Create <i>·</i> Celebrate <i>·</i> Share</p>
         <p class="langs-ind" aria-label="Greetings available in English, Sinhala and Tamil"><span>English</span><span>සිංහල</span><span>தமிழ்</span></p>
         <aside class="desktop-mobile-hint desktop-only" aria-label="Use your phone"><span class="dmh-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></span><div class="dmh-tx"><b>Christmas magic in your hands</b><p>For the best experience, create your Christmas greeting on your mobile phone.</p><small>Scan the QR code to get started.</small></div><div class="dmh-qr" data-qr></div></aside>
@@ -124,10 +125,9 @@
       </div>
       <div id="s2" hidden>
         <div class="wf">
-          <div class="wf-top"><h2 class="wf-h">Write your wish</h2><div class="segc" id="langs" role="radiogroup" aria-label="Greeting language"></div></div>
+          <div class="wf-top"><h2 class="wf-h">Choose your wish</h2><div class="segc" id="langs" role="radiogroup" aria-label="Greeting language"></div></div>
           <div class="wf-sec two"><div><label for="to">To</label><input id="to" maxlength="30" placeholder="Their name" autocomplete="off"></div><div><label for="from">From</label><input id="from" maxlength="30" placeholder="Your name" autocomplete="off"></div></div>
-          <div class="wf-sec"><span class="wf-lbl">Pick a wish</span><div class="tray" id="presets"></div><div class="pdots" id="pdots" aria-label="More wishes"></div></div>
-          <div class="wf-sec"><label for="msg">Your Christmas message</label><textarea id="msg" maxlength="640" rows="3" aria-describedby="count"></textarea><div class="count" id="count">0 / 160</div></div>
+          <div class="wf-sec wf-pick"><div class="wf-pickh"><span class="wf-lbl" id="pickLbl">Pick a wish</span><span class="pcount" id="pcount"></span></div><div class="wcar"><div class="tray" id="presets" role="radiogroup" aria-labelledby="pickLbl"></div></div><div class="wnav"><button type="button" class="wbtn" id="wPrev" aria-label="Previous wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><div class="pdots" id="pdots" aria-label="Choose a wish"></div><button type="button" class="wbtn" id="wNext" aria-label="Next wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div><p class="whint">Swipe to explore more wishes</p></div>
           <div class="wf-sec"><span class="wf-lbl" id="fmtLbl">Choose your greeting format</span>
             <div class="fmts" id="fmts" role="radiogroup" aria-labelledby="fmtLbl">
               <button type="button" class="fmt" data-f="916" role="radio"><span class="fr r916"><svg class="mt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 6h-2.5l3.5 5h-3l3 4H7l3-4H7l3.5-5H8z" fill="#3fa56a"/><path d="M12 1.6l.6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2z" fill="#f7c95c"/><rect x="11" y="18" width="2" height="3" fill="#8a5630"/></svg></span><span class="ft"><b>Story &amp; Status</b><small class="ar">9:16</small><small>Stories, Reels and WhatsApp</small></span><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>

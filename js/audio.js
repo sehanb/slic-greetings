@@ -13,7 +13,8 @@ function chime(f,v=.1){try{if(ac&&ac.state==='running'&&bgmOn)bell(ac.destinatio
    The mute button lasts for this visit. Previews and video recording hold the music and release it after. */
 const BGM={src:'assets/audio/music/welcome.mp3',vol:.3};
 let bgmEl=null,bgmGain=null,bgmHold=0,bgmT=0,bgmAttempt=0;
-let bgmOn=true; // always on when someone arrives; the mute button only lasts for this visit
+let bgmOn=true; // the customer's choice: always on when someone arrives; the mute button only lasts for this visit
+let pageHidden=document.visibilityState==='hidden'; // tab hidden / app switched / screen locked: an automatic pause that never changes bgmOn
 /* The music plays straight from the <audio> element, so it starts on load whenever the browser allows
    autoplay. It is moved onto Web Audio (smooth fades, and volume control on iPhone) only once that is
    unlocked; routing it through a still-suspended AudioContext would silence it. */
@@ -24,7 +25,7 @@ function bgmFade(v){if(bgmGain){const t=ac.currentTime;bgmGain.gain.cancelSchedu
 function bgmUpdate(){
  bgmInit();clearTimeout(bgmT);
  const attempt=++bgmAttempt;
- if(bgmOn&&!bgmHold){
+ if(bgmOn&&!bgmHold&&!pageHidden){
   if(!playing)setMusicUnlock(true);
   if(ac&&ac.state==='suspended')ac.resume().then(bgmRoute,()=>{});else bgmRoute();
   bgmEl.play().then(()=>{
@@ -35,8 +36,9 @@ function bgmUpdate(){
    playing=false;setMusicUnlock(true);musUI();
   });
  }else{
-  setMusicUnlock(false);bgmFade(0);playing=false;
-  bgmT=setTimeout(()=>{if(!(bgmOn&&!bgmHold))bgmEl.pause()},700);
+  setMusicUnlock(false);playing=false;
+  if(pageHidden){bgmEl.pause();if(bgmGain)bgmGain.gain.value=0} // hidden pages throttle timers: pause at once (position is kept)
+  else{bgmFade(0);bgmT=setTimeout(()=>{if(!(bgmOn&&!bgmHold&&!pageHidden))bgmEl.pause()},700)}
   musUI();
  }
 }
@@ -92,3 +94,12 @@ async function previewMusic(i){stopPreviewMusic();if(!ensureAC())return;pvHeld=t
  else if(m.synth==='jingle')jingle(bus,t0-.5,end);else silentNight(bus,t0,end);
  pvT=setTimeout(()=>{if(pvBus===bus)stopPreviewMusic()},9300)}
 
+
+/* ---------- play the website music only while the page is visible ----------
+   Hiding the page pauses the background music and any soundtrack preview; coming back resumes the music
+   from where it stopped, but only if the customer still has music on. The shared AudioContext is never
+   suspended here, so a greeting video being made in the background keeps its soundtrack. */
+function onPageVisibility(hidden){if(hidden===pageHidden)return;pageHidden=hidden;if(hidden)stopPreviewMusic();bgmUpdate()}
+document.addEventListener('visibilitychange',()=>onPageVisibility(document.visibilityState==='hidden'));
+addEventListener('pagehide',()=>onPageVisibility(true));
+addEventListener('pageshow',()=>onPageVisibility(document.visibilityState==='hidden'));

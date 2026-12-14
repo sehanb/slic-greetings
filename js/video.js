@@ -45,7 +45,7 @@ async function makeVideo(A,onP){const [VW,VH]=FORMATS[A.fmt].vid,sup=await wcSup
   requestedVideoBitrate:VCFG.vbr,averageBitrate:v.dur?Math.round(res.blob.size*8/v.dur):0,audioBitrate:res.audio?VCFG.abr:0,codec:res.codec,mime:res.blob.type,chunks:res.chunks,blobBytes:res.blob.size,audioContext:ac&&ac.state,track:(MUSIC[S.music]||{}).n,trackSeconds:A.track?+A.track.duration.toFixed(2):'synth',recAudioTracks:res.aTracks,audioSeconds:au.dur,audioPeak:au.peak,poster:!!cardBlob,valid:v.ok,why:v.why||''});
  if(DEV)console.info('recording support',{webcodecs:!!sup,mediaRecorderMime:pickMime(),ua:navigator.userAgent});
  window.genInfo={path:res.path,fallback:res.fallbackWhy||'',type:res.blob.type,MB:+(res.blob.size/1048576).toFixed(2),dur:+(v.dur||0).toFixed(1),audio:au.why||('peak '+au.peak),ac:ac&&ac.state,track:A.track?'file':'synth'};
- if(DEV)setTimeout(()=>toast(JSON.stringify(window.genInfo)),1500);
+ if(/[?&]debug/.test(location.search)){const g=window.genInfo;setTimeout(()=>toast('Video ready: '+(g.path==='webcodecs'?'WebCodecs':'Recorder')+(g.fallback?' (fallback)':'')+', '+g.MB+' MB, '+g.dur+' s, sound '+(g.audio.startsWith('peak')?'OK':g.audio)),1500)} // diagnostics only with ?debug
  if(!v.ok)throw new Error('video check failed: '+v.why);
  vidExt=res.blob.type==='video/mp4'?'mp4':'webm';return res.blob}
 

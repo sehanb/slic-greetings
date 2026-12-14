@@ -93,35 +93,36 @@ $('#tracks').addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b
 function markFmt(){document.querySelectorAll('#fmts .fmt').forEach(b=>{const on=b.dataset.f===S.fmt;b.classList.toggle('sel',on);b.setAttribute('aria-checked',on)})}
 $('#fmts').addEventListener('click',e=>{const b=e.target.closest('.fmt');if(!b)return;S.fmt=b.dataset.f;markFmt()});
 /* keep the focused field visible above the keyboard and the sticky action bar */
-$('#s2').addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300)});
-const msgEl=$('#msg');
-/* preset wishes: a swipeable row of cards with position dots; the chosen card scrolls into view */
-const tray=$('#presets'),pdots=$('#pdots');let drawnLang='',lastSel=-1;
+$('#s2').addEventListener('focusin',e=>{if(e.target.matches('input'))setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300)});
+/* ---------- wishes: predefined only, one large card at a time ----------
+   The card centred in the carousel is the selected wish (S.msg), so the visible card, the dots,
+   the counter and the greeting that gets generated always agree. On desktop the cards are a plain list: tap to choose. */
+function setMsg(m){S.msg=m}
+const tray=$('#presets'),pdots=$('#pdots');let drawnLang='';
+const swipes=()=>tray.scrollWidth>tray.clientWidth+4;
 function drawPresets(){const L=LANG[S.lang];
- if(drawnLang!==S.lang){drawnLang=S.lang;lastSel=-1;
-  tray.innerHTML=L.p.map((p,i)=>`<button type="button" class="chip" data-i="${i}"><span class="ct"></span></button>`).join('');
-  tray.querySelectorAll('button').forEach((b,i)=>{b.firstChild.textContent=L.p[i];b.title=L.p[i]}); // full wish on hover / for screen readers
+ if(drawnLang!==S.lang){drawnLang=S.lang;
+  tray.innerHTML=L.p.map((p,i)=>`<button type="button" class="chip" role="radio" data-i="${i}"><span class="cstar" aria-hidden="true">✦</span><span class="ct"></span></button>`).join('');
+  tray.querySelectorAll('.ct').forEach((c,i)=>c.textContent=L.p[i]);
   pdots.innerHTML=L.p.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Wish ${i+1} of ${L.p.length}"></button>`).join('');
-  tray.scrollLeft=0;const ff=S.lang==='en'?'':L.bf;msgEl.style.fontFamily=ff;tray.style.fontFamily=ff}
- markPreset()}
-function markPreset(){const i=LANG[S.lang].p.indexOf(S.msg);tray.querySelectorAll('.chip').forEach((b,k)=>b.classList.toggle('sel',k===i));
- if(i>=0&&i!==lastSel&&!$('#s2').hidden){const c=tray.children[i];tray.scrollTo({left:c.offsetLeft-parseFloat(getComputedStyle(tray).paddingLeft||0),behavior:still?'auto':'smooth'})}
- if(!$('#s2').hidden)lastSel=i;markDots()}
-function markDots(){const c=tray.children[0];if(!c)return;const stepW=c.offsetWidth+parseFloat(getComputedStyle(tray).columnGap||8),max=tray.scrollWidth-tray.clientWidth;
- const on=tray.scrollLeft>=max-4?tray.children.length-1:Math.round(tray.scrollLeft/stepW);pdots.querySelectorAll('button').forEach((d,k)=>d.classList.toggle('on',k===on))}
-tray.addEventListener('scroll',()=>requestAnimationFrame(markDots),{passive:true});
-pdots.addEventListener('click',e=>{const d=e.target.closest('button');if(!d)return;const c=tray.children[+d.dataset.i];tray.scrollTo({left:c.offsetLeft-parseFloat(getComputedStyle(tray).paddingLeft||0),behavior:'smooth'})});
-tray.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.msg=LANG[S.lang].p[+b.dataset.i];msgEl.value=S.msg;count();markPreset()});
-const isPreset=m=>!m||Object.values(LANG).some(L=>L.p.includes(m));
-/* switching language swaps a preset for the new language's first wish, but never replaces the customer's own words */
-seg($('#langs'),Object.values(LANG).map(l=>l.s),()=>Object.keys(LANG).indexOf(S.lang),v=>{S.lang=Object.keys(LANG)[v];
- if(isPreset(S.msg)){S.msg=LANG[S.lang].p[0];msgEl.value=S.msg;count()}else if(step===2)toast('Your own message was kept');drawPresets()});
-/* 160 visible characters: Sinhala and Tamil letters are often several code points, so count grapheme clusters */
-const MAXCH=160,gseg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
-const glen=s=>gseg?[...gseg.segment(s)].length:[...s].length;
-const gcut=(s,n)=>gseg?[...gseg.segment(s)].slice(0,n).map(x=>x.segment).join(''):[...s].slice(0,n).join('');
-const count=()=>$('#count').textContent=`${glen(msgEl.value)} / ${MAXCH}`;
-msgEl.addEventListener('input',()=>{if(glen(msgEl.value)>MAXCH){const p=msgEl.selectionStart;msgEl.value=gcut(msgEl.value,MAXCH);msgEl.setSelectionRange(p,p)}S.msg=msgEl.value;count();markPreset()});
+  tray.style.fontFamily=S.lang==='en'?'':L.bf;tray.dataset.lang=S.lang}
+ markPreset(true)}
+function markPreset(jump){const P=LANG[S.lang].p,i=Math.max(0,P.indexOf(S.msg));
+ tray.querySelectorAll('.chip').forEach((b,k)=>{b.classList.toggle('sel',k===i);b.setAttribute('aria-checked',k===i)});
+ pdots.querySelectorAll('button').forEach((d,k)=>d.classList.toggle('on',k===i));
+ $('#pcount').textContent=(i+1)+' / '+P.length;$('#wPrev').disabled=i===0;$('#wNext').disabled=i===P.length-1;
+ if(jump)showWish(i,'auto')}
+function showWish(i,behavior='smooth'){const c=tray.children[i];if(c&&swipes())tray.scrollTo({left:c.offsetLeft-tray.offsetLeft,behavior})}
+function pickWish(i,scroll){const P=LANG[S.lang].p;i=Math.max(0,Math.min(P.length-1,i));setMsg(P[i]);markPreset();if(scroll)showWish(i)}
+/* swiping: the card that settles in the centre becomes the chosen wish */
+tray.addEventListener('scroll',()=>{if(!swipes())return;const P=LANG[S.lang].p,i=Math.round(tray.scrollLeft/tray.clientWidth);if(P[i]&&P[i]!==S.msg)pickWish(i)},{passive:true});
+tray.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pickWish(+b.dataset.i,true)});
+pdots.addEventListener('click',e=>{const d=e.target.closest('button');if(d)pickWish(+d.dataset.i,true)});
+$('#wPrev').onclick=()=>pickWish(LANG[S.lang].p.indexOf(S.msg)-1,true);
+$('#wNext').onclick=()=>pickWish(LANG[S.lang].p.indexOf(S.msg)+1,true);
+/* switching language starts again at the first wish of that language */
+seg($('#langs'),Object.values(LANG).map(l=>l.s),()=>Object.keys(LANG).indexOf(S.lang),v=>{S.lang=Object.keys(LANG)[v];setMsg(LANG[S.lang].p[0]);drawPresets()});
+new ResizeObserver(()=>{if(!$('#s2').hidden)showWish(Math.max(0,LANG[S.lang].p.indexOf(S.msg)),'auto')}).observe(tray);
 $('#to').addEventListener('input',e=>S.to=e.target.value.trim());
 $('#from').addEventListener('input',e=>S.from=e.target.value.trim());
 

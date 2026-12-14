@@ -20,32 +20,27 @@ const LANG={
   foot:["A season of love. A lifetime of care.","Warm wishes from Sri Lanka Insurance General","CHRISTMAS 2026"],
   share:"🎄 A little magic. A wish from the heart.\n\nCelebrate the joy of Christmas with your loved ones. May this festive season bring you happiness, peace and beautiful memories.\n\nWarm Christmas wishes from Sri Lanka Insurance General.\n\n✨ Create your own magical Christmas greeting:\n{websiteUrl}",
   p:[
-   "May the magic of Christmas fill your home with laughter, your heart with love and your life with beautiful memories.",
-   "May every twinkling light bring you hope, every Christmas star guide you to happiness, and every moment become a treasured memory.",
-   "The greatest gifts aren't wrapped beneath the tree. They're the people beside us. Wishing you a Christmas filled with love and togetherness.",
-   "May this Christmas bring peace to your heart, warmth to your home and a thousand little reasons to smile.",
-   "May Christmas close this year with beautiful memories and open the next with new dreams, brighter days and endless possibilities.",
-   "Near or far, the magic of Christmas keeps our hearts connected. Sending you love, laughter and the warmest festive wishes.",
-   "May your days sparkle with joy, your nights glow with peace and your Christmas be filled with everything that makes life beautiful.",
-   "A little sparkle, a little wonder, a heart full of happiness. May your Christmas be as magical as the memories you create."
+   "May this Christmas bring peace to your heart, love to your home, and happiness to every moment you share.",
+   "May your Christmas be filled with laughter, joyful surprises, beautiful memories, and a heart full of beautiful moments.",
+   "May the birth of Jesus Christ fill your heart with renewed faith, bless your family with His endless love, and guide your path with hope and everlasting peace."
   ]},
  si:{n:'සිංහල',s:'සිං',head:'සුබ නත්තලක්!',hf:'"Noto Sans Sinhala"',hs:104,bf:'Nunito, "Noto Sans Sinhala"',dear:n=>`ආදරණීය ${n},`,
   /* card footer [main line, company greeting, small label] and the localized share caption */
   foot:["සෙනෙහස පිරුණු නත්තලක්. දිවි පුරා රැකවරණයක්.","ශ්‍රී ලංකා ඉන්ෂුවරන්ස් ජෙනරල් වෙතින් උණුසුම් සුබ පැතුම්","නත්තල 2026"],
   share:"🎄 නත්තලේ අසිරිය ආදරණීයයන් සමඟ බෙදාගන්න.\n\nඔබේ ජීවිතය සතුටින්, සාමයෙන් සහ ආදරයෙන් පිරෙන අසිරිමත් නත්තලක් වේවා!\n\nශ්‍රී ලංකා ඉන්ෂුවරන්ස් ජෙනරල් වෙතින් ඔබට උණුසුම් නත්තල් සුබ පැතුම්.\n\n✨ ඔබේම නත්තල් සුබ පැතුමක් නිර්මාණය කරන්න:\n{websiteUrl}",
   p:[
-   "නත්තලේ අසිරියෙන් ඔබේ සිත සතුටින් පිරී, නිවස ආදරයෙන් උණුසුම් වන සුන්දර නත්තලක් වේවා!",
-   "දිලෙන නත්තල් තරු මෙන් ඔබේ සිහින සැබෑ වී, ජීවිතය සතුටින් හා බලාපොරොත්තුවෙන් ආලෝකමත් වේවා!",
-   "ආදරණීයයන්ගේ සිනහවෙන්, සෙනෙහසින් හා සුන්දර මතකයන්ගෙන් පිරුණු සොඳුරු නත්තලක් ඔබට වේවා!",
-   "නත්තලේ සාමයත්, ආදරයේ උණුසුමත්, සතුටේ මිහිරියාවත් ඔබේ ජීවිතයට එක් වේවා!",
-   "ගෙවුණු වසරේ සුන්දර මතක සමඟින්, අලුත් සිහින හා නැවුම් බලාපොරොත්තු පිරුණු නත්තලක් වේවා!",
-   "දුරින් සිටියත් හදවතින් ළඟින් සිටින ඔබට, ආදරයත් සතුටත් පිරුණු අසිරිමත් නත්තලකට සුබ පැතුම්!"
+   "මෙම නත්තල ඔබේ සිතට සාමයත්, ඔබේ නිවසට සැනසීමත්, ඔබ ආදරය කරන අය සමඟ බෙදාගන්නා සෑම මොහොතකටම සතුටත් ගෙනෙන සුභ නත්තලක් වේවා!",
+   "ආදරණීයයන්ගේ සිනහවෙන්, සෙනෙහසින් සහ සුන්දර මතකයන්ගෙන් පිරුණු ප්‍රීතිමත් නත්තලක් ඔබටත් ඔබේ පවුලේ සැමටත් උදා වේවා!",
+   "ජේසුස් ක්‍රිස්තුස් වහන්සේගේ උපතේ අසිරිමත් ආශීර්වාදය ඔබේ හදවත නව ඇදහිල්ලෙන් පුරවා, ඔබේ පවුලට උන්වහන්සේගේ අසීමිත ආදරය හා කරුණාව ලබා දෙමින්, ඔබේ දිවිමඟ බලාපොරොත්තුවෙන් සහ සදාකාලික සාමයෙන් ආලෝකමත් කරත්වා!"
   ]},
  ta:{n:'தமிழ்',s:'தமிழ்',head:'இனிய கிறிஸ்துமஸ்',hf:'"Noto Sans Tamil"',hs:82,bf:'Nunito, "Noto Sans Tamil"',dear:n=>`அன்புள்ள ${n},`,
   /* card footer [main line, company greeting, small label] and the localized share caption */
   foot:["அன்பு நிறைந்த பண்டிகைக் காலம். வாழ்நாள் முழுவதும் அரவணைப்பு.","ஸ்ரீலங்கா இன்ஷூரன்ஸ் ஜெனரலின் அன்பான வாழ்த்துகள்","கிறிஸ்துமஸ் 2026"],
   share:"🎄 கிறிஸ்துமஸின் மகிழ்ச்சியை உங்கள் அன்புக்குரியவர்களுடன் பகிர்ந்து கொள்ளுங்கள்.\n\nஅன்பும், அமைதியும், மகிழ்ச்சியும் நிறைந்த இனிய கிறிஸ்துமஸ் நல்வாழ்த்துகள்!\n\nஸ்ரீலங்கா இன்ஷூரன்ஸ் ஜெனரலின் அன்பான கிறிஸ்துமஸ் வாழ்த்துகள்.\n\n✨ உங்கள் சொந்த கிறிஸ்துமஸ் வாழ்த்து அட்டையை உருவாக்குங்கள்:\n{websiteUrl}",
-  p:['உங்களுக்கும் உங்கள் குடும்பத்தினருக்கும் இனிய கிறிஸ்துமஸ் மற்றும் புத்தாண்டு நல்வாழ்த்துக்கள்!','கிறிஸ்துமஸ் நட்சத்திரத்தின் ஒளி உங்கள் வாழ்வில் அமைதியும் மகிழ்ச்சியும் தரட்டும்.']}
+  p:[
+   "இந்தக் கிறிஸ்துமஸ் உங்கள் மனதில் அமைதியையும், உங்கள் இல்லத்தில் மகிழ்ச்சியையும், அன்புக்குரியவர்களுடன் பகிர்ந்துகொள்ளும் ஒவ்வொரு தருணத்திலும் ஆனந்தத்தையும் கொண்டுவரட்டும்!",
+   "அன்புக்குரியவர்களின் புன்னகை, அன்பு மற்றும் அழகிய நினைவுகளால் நிறைந்த மகிழ்ச்சியான கிறிஸ்துமஸ் உங்களுக்கும் உங்கள் குடும்பத்தினருக்கும் அமையட்டும்!"
+  ]}
 };
 
 /* ---------- themes: one entry per background. S.bg = -1 is the drawn night sky, 0.. are the images ----------
@@ -63,9 +58,7 @@ const THEMES=[
  {n:'Twilight Forest',img:'assets/backgrounds/8.jpg',post:'assets/backgrounds/post/8.jpg',frame:0,cx:540,maxH:1150,head:'#fff4e0',glow:'#ffb04d',text:'#fbf5ff',accent:'#f0cd85',panel:['rgba(26,22,70,.9)','rgba(12,10,40,.94)'],border:'#e6c071',foot:'#eed9ab',tint:['#ffb862',.06],aura:'rgba(255,195,120,.28)',shade:'rgba(10,8,40,.34)',snow:['#ffffff',.65,110],dust:['#ffd27a','#ffeccc'],fx:'forest'}
 ];
 /* ---------- landing screen (separate from the card backgrounds above, never offered as a card choice) ---------- */
-const LANDING={img:'assets/backgrounds/landing.jpg',
- // landmark positions in the 941 x 1672 image, used for the shimmer and glow effects
- slic:[730,1120,120],tower:[100,915],city:[1100,1285],water:[1295,1480],sky:[40,880],
+const LANDING={
  theme:{n:'Landing',img:'',cx:540,maxH:1000,tint:['#ffd9a0',.05],aura:'rgba(255,205,130,.34)',shade:'rgba(0,0,0,0)',snow:['#ffffff',0,0],dust:['#ffd27a'],fx:''},
  /* a balanced example tree: snowy branches, red / gold / silver / teal ornaments, red bows, warm lights, gold star */
  tree:{tree:1,top:0,lang:'en',bg:0,music:0,to:'',from:'',msg:' ',

@@ -10,13 +10,13 @@ function go(n){if(step===1&&n!==1)stopPreviewMusic();step=n;$('#dots').querySele
  if(n===1)markMusic();hint.hidden=n!==0;hint.textContent=HINTS[tab];$('#sheet').scrollTop=0}
 $('#to2').onclick=()=>{if(S.orn.length+Math.floor(bulbs()/8)<3){toast('Add a few decorations or lights first');return}go(1)};
 $('#backS').onclick=()=>go(0);
-$('#toWish').onclick=()=>{if(!S.msg){S.msg=LANG[S.lang].p[0];msgEl.value=S.msg;count()}drawPresets();go(2)};
+$('#toWish').onclick=()=>{if(!LANG[S.lang].p.includes(S.msg))setMsg(LANG[S.lang].p[0]);go(2);drawPresets()};
 $('#back1').onclick=()=>go(1);$('#back2').onclick=()=>go(2);
 let noteMsg='';function note(m){noteMsg=m||''}
 let posterURL='';
 function resetVideo(){vidBlob=null;if(vidURL)URL.revokeObjectURL(vidURL);vidURL='';const v=$('#vid');v.pause();v.removeAttribute('src');if(posterURL){URL.revokeObjectURL(posterURL);posterURL=''}v.removeAttribute('poster');setPre(true);v.load();$('#vbox').hidden=true;markAvail();note('')}
 /* Generate: card image, then straight into the full-screen video build, then the video with share options */
-$('#to3').onclick=()=>{if(busy)return;unlockAudio(); /* inside the tap: Safari only records audio from a context started by a gesture */S.msg=msgEl.value.trim();if(!S.msg){toast('Please write or pick a wish');msgEl.focus();return}createGreeting()};
+$('#to3').onclick=()=>{if(busy)return;unlockAudio(); /* inside the tap: Safari only records audio from a context started by a gesture */if(!LANG[S.lang].p.includes(S.msg)){toast('Please pick a wish');return}createGreeting()};
 /* Create: full-screen creation overlay → card image → video → reveal the finished greeting */
 async function createGreeting(){if(busy)return;busy=true;const b=$('#to3');b.disabled=true;genOpen();genStage('Preparing your Christmas background…',null);
  try{CA=await buildAssets();genStage('Arranging your decorations…',null);cardBlob=await makeCard(CA);genCard(cardBlob);resetVideo()}
@@ -34,9 +34,9 @@ async function genVideo(){if(busy||!CA)return;busy=true;lock(true);stopPreview()
    genStage(t<5?'Bringing your greeting to life…':t<9?'Adding your personal wish…':'Adding the festive magic…',5+91*clamp(p))});
   vidURL=URL.createObjectURL(vidBlob);const v=$('#vid');if(cardBlob){if(posterURL)URL.revokeObjectURL(posterURL);posterURL=URL.createObjectURL(cardBlob);v.poster=posterURL} /* the finished greeting image until playback starts */setPre(true);v.src=vidURL;$('#pv').hidden=true;
   note(vidExt==='mp4'?'':'This browser saved the video as WebM, which WhatsApp may not accept. For an MP4 video, use Chrome, Edge or Safari.')}
- catch(e){console.error(e);vidBlob=null;busy=false;lock(false);genFail();if(DEV)toast('Video error: '+(e&&e.message||e));return}
+ catch(e){console.error(e);vidBlob=null;busy=false;lock(false);genFail();if(/[?&]debug/.test(location.search))toast('Video error: '+(e&&e.message||e));return}
  busy=false;lock(false);go(SHARE);await genDone();playWithSound($('#vid'))}
-$('#again').onclick=()=>{if((S.orn.length||S.li.length)&&!confirm('Start a new tree? Your current greeting will be cleared.'))return;S=blank();hist=[];cheered=false;CA=null;cardBlob=null;msgEl.value='';$('#to').value='';$('#from').value='';count();marks.forEach(m=>m());resetVideo();render();setTab(0);go(0)};
+$('#again').onclick=()=>{if((S.orn.length||S.li.length)&&!confirm('Start a new tree? Your current greeting will be cleared.'))return;S=blank();hist=[];cheered=false;CA=null;cardBlob=null;setMsg('');$('#to').value='';$('#from').value='';marks.forEach(m=>m());resetVideo();render();setTab(0);go(0)};
 function show(id){document.body.classList.toggle('home',id==='#vIntro');document.body.classList.toggle('studio',id==='#vStudio');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on','#'+v.id===id))}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),m.length>60?12000:2600)}
 /* keep the preview sharp when the window or phone rotates */
@@ -46,4 +46,4 @@ let rsT;new ResizeObserver(()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(step===
 $('#brand').href=baseURL();
 $('#brand').innerHTML=CONFIG.logo?'<img alt="">':`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#d62839"/><path d="${star(20,21,13,5.5,5)}" fill="#f7c95c"/></svg><span></span>`;
 if(CONFIG.logo){$('#brand img').src=CONFIG.logo;$('#brand img').alt=CONFIG.brand}else $('#brand span').textContent=CONFIG.brand;
-drawTypes();markCols();markSch();drawPresets();count();setTab(0);
+drawTypes();markCols();markSch();drawPresets();setTab(0);

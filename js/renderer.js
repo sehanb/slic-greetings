@@ -37,7 +37,7 @@ function layout(L,th,S){const m=canvas(10,10).getContext('2d'),msg=S.msg||L.p[0]
 /* st: the greeting state to render (default: the customer's). o.theme overrides the background theme (used by the landing hero). */
 async function buildAssets(st=S,o={}){const S=st;
  const L=LANG[S.lang],th=o.theme||THEMES[S.bg+1]||THEMES[0],T=TREES[S.tree],u='c'+(++uid);
- try{await Promise.all([`400 ${L.hs}px ${L.hf}`,`700 ${L.hs}px ${L.hf}`,`400 44px ${L.bf}`,`700 40px ${L.bf}`,'400 58px "Great Vibes"','italic 600 40px "Playfair Display"','700 24px Nunito',`600 31px ${L.bf}`,`600 24px ${L.bf}`,`700 19px ${L.bf}`,'800 17px Nunito','600 24px Nunito','italic 600 36px "Playfair Display"'].map(f=>document.fonts.load(f,L.head+S.msg+S.to+S.from+L.foot.join(''))))}catch(e){}
+ try{await Promise.all([`400 ${LANG.en.hs}px ${LANG.en.hf}`,`400 44px ${L.bf}`,`700 40px ${L.bf}`,'400 58px "Great Vibes"','italic 600 40px "Playfair Display"','700 24px Nunito',`600 31px ${L.bf}`,`600 24px ${L.bf}`,`700 19px ${L.bf}`,'800 17px Nunito','600 24px Nunito','italic 600 36px "Playfair Display"'].map(f=>document.fonts.load(f,LANG.en.head+S.msg+S.to+S.from+L.foot.join(''))))}catch(e){}
  const defs=treeDefs(T,u),P=(inner,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.join(' ')}" width="${b[2]*R2}" height="${b[3]*R2}"><defs>${defs}</defs>${inner}</svg>`;
  const bk=(inner,b,tint)=>bake(P(inner,b),b[2]*R2,b[3]*R2,tint);
  const keys=[...new Set(S.orn.map(o=>o[0]+'_'+o[1]))],sprites={};
@@ -54,8 +54,8 @@ async function buildAssets(st=S,o={}){const S=st;
   if(!th.light){g=p.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(0,0,0,.3)');g.addColorStop(1,'rgba(0,0,0,0)');p.fillStyle=g;p.fillRect(0,0,1080,300);g=p.createLinearGradient(0,880,0,1350);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.28)');p.fillStyle=g;p.fillRect(0,880,1080,470)}}}
  const Lp=layout(L,th,S);
  // heading, drawn once with its glow
- const hc=canvas(1080,260),h=hc.getContext('2d'),hfont=`${S.lang==='en'?400:700} ${L.hs}px ${L.hf}`,hb=S.lang==='en'?170:160;h.font=hfont;h.textAlign='center';
- const hw=Math.min(980,h.measureText(L.head).width);h.fillStyle=th.head;h.shadowColor=th.glow;h.shadowBlur=30;h.fillText(L.head,540,hb,980);h.shadowBlur=8;h.shadowColor=th.light?'rgba(255,255,255,.8)':'rgba(0,0,0,.5)';h.fillText(L.head,540,hb,980);
+ const HL=LANG.en,hc=canvas(1080,260),h=hc.getContext('2d'),hfont=`400 ${HL.hs}px ${HL.hf}`,hb=170;/* the festive title is always the English Merry Christmas; only the wish follows the language */h.font=hfont;h.textAlign='center';
+ const hw=Math.min(980,h.measureText(HL.head).width);h.fillStyle=th.head;h.shadowColor=th.glow;h.shadowBlur=30;h.fillText(HL.head,540,hb,980);h.shadowBlur=8;h.shadowColor=th.light?'rgba(255,255,255,.8)':'rgba(0,0,0,.5)';h.fillText(HL.head,540,hb,980);
  // lights in drawing order, with glow sprites per colour
  const glow={},bul=[],wires=[];let k=0;
  for(const ls of S.li){const cs=SCH[ls.c].c;wires.push(ls.p);ls.p.forEach((p,i)=>{const col=cs[i%cs.length];glow[col]=glow[col]||glowSprite(col);bul.push({x:p[0],y:p[1],col,dim:shade(col,-.55),k:k,ph:(k*2.39)%6.28,sp:2+(k%5)*.45});k++})}
@@ -98,7 +98,7 @@ function drawScene(x,W,H,t,A,o={}){
  // Scene 5: logo and heading
  const lg=ease(clamp((t-6.5)/.6));if(lg>0&&A.logo){const h=104,w=A.logo.width*h/A.logo.height;x.globalAlpha=lg;x.drawImage(A.logo,540-w/2,62+(1-lg)*16,w,h)}
  const hq=clamp((t-6.75)/.85);if(hq>0){const oy=(1-ease(hq))*18,x0=540-A.hw/2-40;
-  if(S.lang==='en'&&hq<1){const rw=x0+(A.hw+90)*ease(hq);x.globalAlpha=Math.min(1,hq*2);x.drawImage(A.hc,0,0,rw,260,0,HEAD_Y+oy,rw,260);for(let j=0;j<6;j++){const sx=rw+j*10;if(sx>=1080)break;x.globalAlpha=Math.min(1,hq*2)*(1-(j+1)/6);x.drawImage(A.hc,sx,0,10,260,sx,HEAD_Y+oy,10,260)}}
+  if(hq<1){const rw=x0+(A.hw+90)*ease(hq);x.globalAlpha=Math.min(1,hq*2);x.drawImage(A.hc,0,0,rw,260,0,HEAD_Y+oy,rw,260);for(let j=0;j<6;j++){const sx=rw+j*10;if(sx>=1080)break;x.globalAlpha=Math.min(1,hq*2)*(1-(j+1)/6);x.drawImage(A.hc,sx,0,10,260,sx,HEAD_Y+oy,10,260)}}
   else{x.globalAlpha=ease(hq);x.drawImage(A.hc,0,HEAD_Y+oy)}
   const sweep=(q,a)=>{if(q<=0||q>=1)return;const cx=x0-150+(A.hw+380)*q,g=A.sheen.getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,1080,260);g.drawImage(A.hc,0,0);g.globalCompositeOperation='source-in';const gr=g.createLinearGradient(cx-130,0,cx+130,0);gr.addColorStop(0,'rgba(255,248,220,0)');gr.addColorStop(.5,'rgba(255,250,228,.95)');gr.addColorStop(1,'rgba(255,248,220,0)');g.fillStyle=gr;g.fillRect(0,0,1080,260);x.globalCompositeOperation='lighter';x.globalAlpha=a;x.drawImage(A.sheen,0,HEAD_Y+oy);x.globalCompositeOperation='source-over'};
   sweep(clamp((t-7.3)/1),1);sweep(clamp((t-10.2)/1.2),.5)}
