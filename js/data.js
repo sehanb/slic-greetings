@@ -18,7 +18,7 @@ const LANG={
  en:{n:'English',s:'EN',head:'Merry Christmas',hf:'"Great Vibes", cursive',hs:150,bf:'Nunito',dear:n=>`Dear ${n},`,
   /* card footer [main line, company greeting, small label] and the localized share caption */
   foot:["A season of love. A lifetime of care.","Warm wishes from Sri Lanka Insurance General","CHRISTMAS 2026"],
-  share:"🎄 A little magic. A wish from the heart.\n\nCelebrate the joy of Christmas with your loved ones. May this festive season bring you happiness, peace and beautiful memories.\n\nWarm Christmas wishes from Sri Lanka Insurance General.\n\n✨ Create your own magical Christmas greeting:\n{websiteUrl}",
+  share:"Let the magic of Christmas bring hearts closer and make every wish a little more special!\n\nThis festive season, create your own Christmas greeting with SLICGL and share it with your loved ones to spread the joy of Christmas.\n\nCreate your Christmas greeting here:\n\n{websiteUrl}\n\nSri Lanka Insurance General wishes you and your loved ones a Merry Christmas filled with peace, happiness and joy!",
   p:[
    "May this Christmas bring peace to your heart, love to your home, and happiness to every moment you share.",
    "May your Christmas be filled with laughter, joyful surprises, beautiful memories, and a heart full of beautiful moments.",
@@ -27,7 +27,7 @@ const LANG={
  si:{n:'සිංහල',s:'සිං',head:'සුබ නත්තලක්!',hf:'"Noto Sans Sinhala"',hs:104,bf:'Nunito, "Noto Sans Sinhala"',dear:n=>`ආදරණීය ${n},`,
   /* card footer [main line, company greeting, small label] and the localized share caption */
   foot:["සෙනෙහස පිරුණු නත්තලක්. දිවි පුරා රැකවරණයක්.","ශ්‍රී ලංකා ඉන්ෂුවරන්ස් ජෙනරල් වෙතින් උණුසුම් සුබ පැතුම්","නත්තල 2026"],
-  share:"🎄 නත්තලේ අසිරිය ආදරණීයයන් සමඟ බෙදාගන්න.\n\nඔබේ ජීවිතය සතුටින්, සාමයෙන් සහ ආදරයෙන් පිරෙන අසිරිමත් නත්තලක් වේවා!\n\nශ්‍රී ලංකා ඉන්ෂුවරන්ස් ජෙනරල් වෙතින් ඔබට උණුසුම් නත්තල් සුබ පැතුම්.\n\n✨ ඔබේම නත්තල් සුබ පැතුමක් නිර්මාණය කරන්න:\n{websiteUrl}",
+  share:"මෙම නත්තල් සමයේ, SLICGL සමග නත්තල් සුබ පැතුමක් නිර්මාණය කර,ආදරණීයන් සමඟ බෙදා ගනිමින් ඔබගේ සුබ පැතුම් අර්ථවත් කරගන්න.\n\nඔබේම නත්තල් සුබ පැතුම මෙතැනින් නිර්මාණය කරන්න.\n\n{websiteUrl}\n\nශ්‍රී ලංකා ඉන්ෂුවරන්ස් ජෙනරල් වෙතින් ඔබ සැමට සාමය, සතුට පිරි සුබ නත්තලක් වේවා!",
   p:[
    "මෙම නත්තල ඔබේ සිතට සාමයත්, ඔබේ නිවසට සැනසීමත්, ඔබ ආදරය කරන අය සමඟ බෙදාගන්නා සෑම මොහොතකටම සතුටත් ගෙනෙන සුභ නත්තලක් වේවා!",
    "ආදරණීයයන්ගේ සිනහවෙන්, සෙනෙහසින් සහ සුන්දර මතකයන්ගෙන් පිරුණු ප්‍රීතිමත් නත්තලක් ඔබටත් ඔබේ පවුලේ සැමටත් උදා වේවා!",
@@ -36,7 +36,7 @@ const LANG={
  ta:{n:'தமிழ்',s:'தமிழ்',head:'இனிய கிறிஸ்துமஸ்',hf:'"Noto Sans Tamil"',hs:82,bf:'Nunito, "Noto Sans Tamil"',dear:n=>`அன்புள்ள ${n},`,
   /* card footer [main line, company greeting, small label] and the localized share caption */
   foot:["அன்பு நிறைந்த பண்டிகைக் காலம். வாழ்நாள் முழுவதும் அரவணைப்பு.","ஸ்ரீலங்கா இன்ஷூரன்ஸ் ஜெனரலின் அன்பான வாழ்த்துகள்","கிறிஸ்துமஸ் 2026"],
-  share:"🎄 கிறிஸ்துமஸின் மகிழ்ச்சியை உங்கள் அன்புக்குரியவர்களுடன் பகிர்ந்து கொள்ளுங்கள்.\n\nஅன்பும், அமைதியும், மகிழ்ச்சியும் நிறைந்த இனிய கிறிஸ்துமஸ் நல்வாழ்த்துகள்!\n\nஸ்ரீலங்கா இன்ஷூரன்ஸ் ஜெனரலின் அன்பான கிறிஸ்துமஸ் வாழ்த்துகள்.\n\n✨ உங்கள் சொந்த கிறிஸ்துமஸ் வாழ்த்து அட்டையை உருவாக்குங்கள்:\n{websiteUrl}",
+  share:"இந்தக் கிறிஸ்துமஸில் உங்கள் வாழ்த்துகளுக்குத் தனித்துவம் சேர்த்திடுங்கள்!\n\nஇந்தப் பண்டிகைக் காலத்தில், SLICGL உடன் இணைந்து உங்களுக்கெனத் தனித்துவமான கிறிஸ்துமஸ் வாழ்த்துச் செய்தியை உருவாக்கி, அதனை உங்கள் அன்புக்குரியவர்களுடன் பகிர்ந்து, கிறிஸ்துமஸின் மகிழ்ச்சியைப் பரப்புங்கள்.\n\nஉங்களுக்கான கிறிஸ்துமஸ் வாழ்த்துச் செய்தியை இங்கே உருவாக்குங்கள்:\n\n{websiteUrl}\n\nஅமைதியும் அன்பும் மகிழ்ச்சியும் நிறைந்த இனிய கிறிஸ்துமஸ் நல்வாழ்த்துகளை ஸ்ரீ லங்கா இன்ஷுரன்ஸ் ஜெனரல் (Sri Lanka Insurance General) உங்கள் அனைவருக்கும் அன்புடன் தெரிவித்துக் கொள்கிறது!",
   p:[
    "இந்தக் கிறிஸ்துமஸ் உங்கள் மனதில் அமைதியையும், உங்கள் இல்லத்தில் மகிழ்ச்சியையும், அன்புக்குரியவர்களுடன் பகிர்ந்துகொள்ளும் ஒவ்வொரு தருணத்திலும் ஆனந்தத்தையும் கொண்டுவரட்டும்!",
    "அன்புக்குரியவர்களின் புன்னகை, அன்பு மற்றும் அழகிய நினைவுகளால் நிறைந்த மகிழ்ச்சியான கிறிஸ்துமஸ் உங்களுக்கும் உங்கள் குடும்பத்தினருக்கும் அமையட்டும்!"

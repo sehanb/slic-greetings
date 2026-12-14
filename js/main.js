@@ -16,9 +16,12 @@ let noteMsg='';function note(m){noteMsg=m||''}
 let posterURL='';
 function resetVideo(){vidBlob=null;if(vidURL)URL.revokeObjectURL(vidURL);vidURL='';const v=$('#vid');v.pause();v.removeAttribute('src');if(posterURL){URL.revokeObjectURL(posterURL);posterURL=''}v.removeAttribute('poster');setPre(true);v.load();$('#vbox').hidden=true;markAvail();note('')}
 /* Generate: card image, then straight into the full-screen video build, then the video with share options */
-$('#to3').onclick=()=>{if(busy)return;unlockAudio(); /* inside the tap: Safari only records audio from a context started by a gesture */if(!LANG[S.lang].p.includes(S.msg)){toast('Please pick a wish');return}createGreeting()};
+$('#to3').onclick=()=>{if(busy)return;unlockAudio(); /* inside the tap: Safari only records audio from a context started by a gesture */if(!LANG[S.lang].p.includes(S.msg)){toast('Please pick a wish');return}
+ recordGreetingGeneration({from:S.from,to:S.to,language:LANG_NAMES[S.lang],message:S.msg}); /* one row per accepted tap; not awaited */
+ createGreeting()};
 /* Create: full-screen creation overlay → card image → video → reveal the finished greeting */
-async function createGreeting(){if(busy)return;busy=true;const b=$('#to3');b.disabled=true;genOpen();genStage('Preparing your Christmas background…',null);
+let genLang=''; // language of the last generated greeting (drives the share caption)
+async function createGreeting(){if(busy)return;busy=true;genLang=S.lang;const b=$('#to3');b.disabled=true;genOpen();genStage('Preparing your Christmas background…',null);
  try{CA=await buildAssets();genStage('Arranging your decorations…',null);cardBlob=await makeCard(CA);genCard(cardBlob);resetVideo()}
  catch(e){console.error(e);busy=false;b.disabled=false;genFail();return}
  busy=false;b.disabled=false;if(await canMakeVideo(CA.fmt)){await genVideo();return}

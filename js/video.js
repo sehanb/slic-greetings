@@ -125,7 +125,11 @@ function checkVideo(blob,A,W,H){return new Promise(ok=>{if(!blob||!blob.size)ret
 /* ---------- share ---------- */
 const baseURL=()=>CONFIG.site||location.href.split(/[?#]/)[0];
 /* localized share caption; its link is the campaign site itself (the configured site, else the current address) */
-const campaignURL=()=>baseURL();
-const shareText=()=>(LANG[S.lang]||LANG.en).share.replace('{websiteUrl}',campaignURL());
+/* the site's own address: origin + folder, without index.html, query or hash (e.g. https://greetings.slicgeneral.com) */
+const siteURL=()=>(location.origin+location.pathname.replace(/[^/]*$/,'')).replace(/\/$/,'');
+const campaignURL=()=>CONFIG.shareURL||siteURL();
+/* the share caption follows the language of the greeting that was generated (English if unknown) */
+const getSharingMessage=lang=>(LANG[lang]||LANG.en).share.replace('{websiteUrl}',campaignURL());
+const shareText=()=>getSharingMessage(genLang||S.lang);
 function saveFile(blob,name,msg){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000);toast(msg||'Saved to your device')} // keep the link alive: some browsers ask before downloading
 
