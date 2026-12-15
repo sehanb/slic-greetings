@@ -19,6 +19,9 @@ header{flex:none;display:flex;align-items:center;justify-content:space-between;g
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:inherit;text-decoration:none}
 .brand img{height:48px;width:auto;object-fit:contain}.brand svg{width:30px;height:30px}
 main{flex:1;min-height:0;position:relative}
+/* developer credit: website only (never drawn into exported media) */
+.credit{flex:none;margin:0;padding:2px 16px max(4px,var(--sb));text-align:center;font-size:11px;line-height:1.3;font-weight:600;letter-spacing:.02em;color:var(--mute);opacity:.6;pointer-events:none;user-select:none;-webkit-user-select:none;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+body.home .credit{text-align:right;color:#0a4752;opacity:.72;text-shadow:0 1px 0 rgba(255,255,255,.45)} /* light welcome background */
 .view{position:absolute;inset:0;display:none;flex-direction:column}
 .view.on{display:flex;animation:fade .45s ease}
 @keyframes fade{from{opacity:0}}
