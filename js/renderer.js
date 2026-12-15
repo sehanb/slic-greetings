@@ -8,6 +8,8 @@ const R2=2;
 function svgImg(s){return new Promise((ok,no)=>{const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=e=>{URL.revokeObjectURL(u);no(e)};i.src=u})}
 const IMG={};function loadImg(src){return IMG[src]||(IMG[src]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src}))}
 function wrap(x,t,w){const out=[];let line='';const push=()=>{if(line){out.push(line);line=''}};for(const para of t.split(/\n/)){for(const word of para.split(/\s+/).filter(Boolean)){const tl=line?line+' '+word:word;if(x.measureText(tl).width<=w){line=tl;continue}push();if(x.measureText(word).width<=w){line=word;continue}const chars=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(word),v=>v.segment):Array.from(word);for(const ch of chars){if(line&&x.measureText(line+ch).width>w)push();line+=ch}}push()}return out.length?out:['']}
+/* centred text drawn left-aligned from a measured start: iOS WebKit misplaces textAlign=center for Sinhala/Tamil */
+function ctext(x,t,cx,y,max){const w=x.measureText(t).width,a=x.textAlign;x.textAlign='left';if(max&&w>max){x.save();x.translate(cx,y);x.scale(max/w,1);x.fillText(t,-w/2,0);x.restore()}else x.fillText(t,cx-w/2,y);x.textAlign=a}
 const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c};
 /* Rasterise an SVG part once, optionally washing it with the theme's light colour. */
 async function bake(svg,w,h,tint){const img=await svgImg(svg),c=canvas(w,h),g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height);
@@ -163,9 +165,9 @@ function drawPanel(x,A,t){const th=A.th,P=A.P,L=A.L,{px,py,pw,ph}=P,e=ease(clamp
  x.fillStyle=th.accent;for(const [cx,cy] of [[px+26,py+26],[px+pw-26,py+26],[px+26,py+ph-26],[px+pw-26,py+ph-26]]){x.beginPath();x.moveTo(cx,cy-5);x.lineTo(cx+5,cy);x.lineTo(cx,cy+5);x.lineTo(cx-5,cy);x.fill()}
  let y=py+40;x.textAlign='center';x.font='26px Georgia, serif';x.fillText('✦',540,y+21);x.strokeStyle=th.accent;x.lineWidth=1.3;x.globalAlpha=e*.7;x.beginPath();x.moveTo(420,y+12);x.lineTo(514,y+12);x.moveTo(566,y+12);x.lineTo(660,y+12);x.stroke();y+=38;
  const show=a=>ease(clamp((t-a)/.45));
- if(S.to){const q=show(8);x.globalAlpha=e*q;x.fillStyle=th.text;x.font=`700 40px ${L.bf}`;x.fillText(L.dear(S.to),540,y+42+(1-q)*10,820);y+=60}
- x.font=`400 ${P.fs}px ${L.bf}`;x.fillStyle=th.text;P.lines.forEach((l,i)=>{const q=show(8.2+i*.14);x.globalAlpha=e*q;x.fillText(l,540,y+P.fs*.84+(1-q)*10,820);y+=P.lh});
- if(S.from){const q=show(8.3+P.lines.length*.14);x.globalAlpha=e*q;x.fillStyle=th.accent;x.font=`italic 600 42px "Playfair Display", ${L.bf}`;x.fillText('— '+S.from,540,y+64+(1-q)*10,820)}
+ if(S.to){const q=show(8);x.globalAlpha=e*q;x.fillStyle=th.text;x.font=`700 40px ${L.bf}`;ctext(x,L.dear(S.to),540,y+42+(1-q)*10,820);y+=60}
+ x.font=`400 ${P.fs}px ${L.bf}`;x.fillStyle=th.text;P.lines.forEach((l,i)=>{const q=show(8.2+i*.14);x.globalAlpha=e*q;ctext(x,l,540,y+P.fs*.84+(1-q)*10,820);y+=P.lh});
+ if(S.from){const q=show(8.3+P.lines.length*.14);x.globalAlpha=e*q;x.fillStyle=th.accent;x.font=`italic 600 42px "Playfair Display", ${L.bf}`;ctext(x,'— '+S.from,540,y+64+(1-q)*10,820)}
  x.restore()}
 /* Branded footer: a thin gold divider with a sparkle, then the main line, the company greeting and a small label.
    Same function for the preview, the image and every video frame, in 9:16 and (scaled) 4:5. Appears after the wish. */
@@ -182,9 +184,9 @@ function drawFooter(x,A,t){const F=A.P.F,lt=!!A.th.light,q=a=>ease(clamp((t-a)/.
   x.globalAlpha=d;x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(a,y);x.lineTo(b,y);x.stroke()}
  x.globalCompositeOperation='lighter';spr(x,A.glow.gold,540,y,34,(.35+.12*Math.sin(t*3.2))*d);flare(x,540,y,(12+1.5*Math.sin(t*2.4))*d,d);x.globalCompositeOperation='source-over';
  x.shadowColor=C.sh;x.shadowBlur=12;y+=26;
- const m=q(9.35);x.globalAlpha=m;x.fillStyle=C.main;x.font=F.mf;F.main.forEach(l=>{y+=F.mlh;x.fillText(l,540,y-10+(1-m)*8,900)});
- const c=q(9.65);y+=6;x.globalAlpha=c;x.fillStyle=C.co;x.font=F.cf;F.co.forEach(l=>{y+=F.clh;x.fillText(l,540,y-8+(1-c)*8,920)});
- const lb=q(9.9);y+=10+22;x.globalAlpha=lb;x.fillStyle=C.lab;x.font=F.lf;if('letterSpacing' in x)x.letterSpacing=F.latin?'5px':'1px';x.fillText(F.lab,540,y-4,600);if('letterSpacing' in x)x.letterSpacing='0px';
+ const m=q(9.35);x.globalAlpha=m;x.fillStyle=C.main;x.font=F.mf;F.main.forEach(l=>{y+=F.mlh;ctext(x,l,540,y-10+(1-m)*8,900)});
+ const c=q(9.65);y+=6;x.globalAlpha=c;x.fillStyle=C.co;x.font=F.cf;F.co.forEach(l=>{y+=F.clh;ctext(x,l,540,y-8+(1-c)*8,920)});
+ const lb=q(9.9);y+=10+22;x.globalAlpha=lb;x.fillStyle=C.lab;x.font=F.lf;if('letterSpacing' in x)x.letterSpacing=F.latin?'5px':'1px';ctext(x,F.lab,540,y-4,600);if('letterSpacing' in x)x.letterSpacing='0px';
  x.restore()}
 
 /* ---------- output formats ----------
